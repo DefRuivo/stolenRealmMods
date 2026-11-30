@@ -50,8 +50,8 @@
     {
       "nome": "BetterPortuguese",
       "publicar": true,
-      "versao_publicada": "0.2.1",
-      "publicado_em": "2026-11-24T02:11:39.000000Z",
+      "versao_publicada": "0.2.7",
+      "publicado_em": "2026-11-30T20:28:51.562819Z",
       "motivo": "Atualizacao nominal 0.2.7 autorizada pelo mantenedor em 30/11/2026: correcoes de traducao PT-BR acumuladas desde a 0.2.1 (0.2.2 a 0.2.7). Pacote gumatos-BetterPortuguese-0.2.7.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
     },
     {
