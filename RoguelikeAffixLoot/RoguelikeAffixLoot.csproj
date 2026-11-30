@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>10</LangVersion>
+    <AssemblyName>RoguelikeAffixLoot</AssemblyName>
+    <RootNamespace>RoguelikeAffixLoot</RootNamespace>
+    <Version>0.1.0</Version>
+    <CommonLibDir Condition="'$(CommonLibDir)' == ''">$(MSBuildThisFileDirectory)../lib</CommonLibDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx;0Harmony;UnityEngine;UnityEngine.CoreModule;Assembly-CSharp;Sirenix.Serialization">
+      <HintPath>$(CommonLibDir)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="DeployToBepInEx" AfterTargets="Build" Condition="'$(DeployToBepInEx)' == 'true'">
+    <PropertyGroup>
+      <PluginsDir>$(APPDATA)/r2modmanPlus-local/StolenRealm/profiles/Default/BepInEx/plugins/$(AssemblyName)/</PluginsDir>
+    </PropertyGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginsDir)" />
+  </Target>
+</Project>
