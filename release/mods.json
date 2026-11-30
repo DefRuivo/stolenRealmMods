@@ -108,16 +108,16 @@
       "nome": "RoguelikeUnlimitedLevelProgression",
       "publicar": true,
       "somente_nominal": true,
-      "versao_publicada": "0.1.3",
-      "publicado_em": "2026-11-24T02:11:39.000000Z",
+      "versao_publicada": "0.1.5",
+      "publicado_em": "2026-11-30T17:44:58.246272Z",
       "motivo": "Atualizacao nominal 0.1.5 autorizada pelo mantenedor em 30/11/2026: progressao acima de 20 no Roguelike cooperativo. Aprovacao no Environment thunderstore."
     },
     {
       "nome": "BetterRiskRewardLoot",
       "publicar": true,
       "somente_nominal": true,
-      "versao_publicada": null,
-      "publicado_em": null,
+      "versao_publicada": "0.1.0",
+      "publicado_em": "2026-11-30T17:45:06.596054Z",
       "motivo": "Primeira publicacao 0.1.0 autorizada pelo mantenedor (30/11/2026): raridade da recompensa pos-vitoria escala com os modificadores dos inimigos derrotados no Roguelike solo. Pacote gumatos-BetterRiskRewardLoot-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
     }
   ]
