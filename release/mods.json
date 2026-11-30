@@ -86,8 +86,8 @@
       "nome": "RoguelikeCharacterSearchBar",
       "publicar": true,
       "somente_nominal": true,
-      "versao_publicada": null,
-      "publicado_em": null,
+      "versao_publicada": "0.1.0",
+      "publicado_em": "2026-11-30T17:18:20.928879Z",
       "motivo": "Primeira publicacao 0.1.0 autorizada pelo mantenedor: busca nas telas de criacao e selecao de personagens do Roguelike. Envio nominal pelo Environment thunderstore."
     },
     {
