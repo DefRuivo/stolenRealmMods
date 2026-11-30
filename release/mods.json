@@ -106,10 +106,11 @@
     },
     {
       "nome": "RoguelikeUnlimitedLevelProgression",
-      "publicar": false,
+      "publicar": true,
+      "somente_nominal": true,
       "versao_publicada": "0.1.3",
       "publicado_em": "2026-11-24T02:11:39.000000Z",
-      "motivo": "Fora do lote 1.4.9: nenhuma nova versão selecionada. PUBLICAR 0.1.2 (lote de 19/10): versao nova com o bloco de fonte/contribuicao no README. Autorizado pelo dono (verbatim: 'nao precisa mostrar a tabela so suba a nova release'). | Compatibilidade com a build beta 1.4.8 (Bard Pack), buildid 26767595, publicada em 24/11/2026."
+      "motivo": "Atualizacao nominal 0.1.5 autorizada pelo mantenedor em 30/11/2026: progressao acima de 20 no Roguelike cooperativo. Aprovacao no Environment thunderstore."
     },
     {
       "nome": "BetterRiskRewardLoot",

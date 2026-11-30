@@ -1,8 +1,8 @@
 {
   "name": "RoguelikeUnlimitedLevelProgression",
-  "version_number": "0.1.4",
+  "version_number": "0.1.5",
   "website_url": "https://github.com/DefRuivo/stolenRealmMods",
-  "description": "Removes the level 20 cap of the Roguelike mode in singleplayer: one level per victory, extended XP past 20 and Skills/Items/Attributes rewards that keep working when a pool runs out. Singleplayer only.",
+  "description": "Progress past Roguelike level 20 in solo and co-op. Each player earns levels and rewards for their own characters. Use the same mod version and settings on all co-op players.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2305"
   ],

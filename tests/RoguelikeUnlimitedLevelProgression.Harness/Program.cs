@@ -36,6 +36,9 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
         public const string OpenBetaAssemblySha256 =
             "6e97d5f543b631443af6b5c9b4737c46ce72bf3b4b2bd909abc8f478b2782d7a";
 
+        public const string Public149AssemblySha256 =
+            "f3f0069b3a21e7939ed85d9d31ec5ec7cb4c24015811e25350ed2239a25ed182";
+
         private static string _libDir = @"C:\dev\stolen-realm\lib";
         private static readonly List<string> _probeDirs = new List<string>();
         private static string _outDir;
@@ -224,12 +227,12 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
             }
             catch (Exception ex) { Fail("assemblies.hash", ex.Message); return; }
 
-            bool known = hash == ExpectedAssemblySha256 || hash == OpenBetaAssemblySha256;
-            Check(known, "assembly.sha256_matches_spec",
-                "sha256 da Assembly-CSharp.dll de referencia = " + hash
-                + (hash == OpenBetaAssemblySha256 ? " (open_beta 1.4.8 / buildid 26767595)" : " (build 1.3.1)"),
-                "hash divergente: obtido " + hash + " esperado " + ExpectedAssemblySha256
-                + " (1.3.1) ou " + OpenBetaAssemblySha256 + " (open_beta 1.4.8)");
+            string build = hash == Public149AssemblySha256 ? "public 1.4.9 / buildid 26878331"
+                         : hash == OpenBetaAssemblySha256 ? "open_beta 1.4.8 / buildid 26767595"
+                         : hash == ExpectedAssemblySha256 ? "1.3.1" : null;
+            Check(build != null, "assembly.sha256_matches_spec",
+                "sha256 da Assembly-CSharp.dll de referencia = " + hash + " (" + build + ")",
+                "hash nao pertence a nenhuma build de referencia pinada: " + hash);
         }
 
         private static void TestIdentityAndIl()
@@ -640,7 +643,7 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 ModEnabled = true,
                 IsAi = false,
                 IsRoguelikeCharacter = true,
-                IsMultiplayer = false,
+                NetworkKnown = true,
                 IsRoguelikeMode = true,
                 Level = level,
                 VanillaCap = 20,
@@ -699,11 +702,14 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
             }
             {
                 var i = BaseInputs(25); i.IsMultiplayer = true;
-                AdvanceDenial d;
-                bool can = PolicyCore.CanAdvance(in i, out d);
-                Check(!can && d == AdvanceDenial.VanillaScope, "policy.multiplayer_out_of_scope",
-                    "multiplayer fora do escopo: branch vanilla mantido (denial=" + d + ")",
-                    "multiplayer entrou no escopo (can=" + can + ")");
+                bool can = PolicyCore.CanAdvance(in i, out AdvanceDenial d);
+                Check(can && d == AdvanceDenial.None, "policy.multiplayer_extended_progression",
+                    "Roguelike co-op permite avanco acima do 20, sem ignorar o teto voluntario",
+                    "Roguelike co-op permaneceu bloqueado: " + d);
+                i.VoluntaryCap = 25;
+                can = PolicyCore.CanAdvance(in i, out d);
+                Check(!can && d == AdvanceDenial.VoluntaryCap, "policy.multiplayer_honors_cap",
+                    "co-op respeita o teto voluntario", "co-op ignorou o teto voluntario: " + d);
             }
             {
                 var i = BaseInputs(25); i.IsRoguelikeMode = false;
@@ -891,7 +897,7 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 ModEnabled = true,
                 IsAi = false,
                 IsRoguelikeCharacter = true,
-                IsMultiplayer = false,
+                NetworkKnown = true,
                 IsRoguelikeMode = true,
                 Level = 1,
                 VanillaCap = 20,
@@ -1119,13 +1125,13 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 "build code 18 (abaixo do teto vanilla): nada foi rebaixado, nenhuma escrita (motivo=" + d + ")",
                 "escreveu sem rebaixamento: keep=" + keep + " motivo=" + d);
 
-            var mp = DefaultBuildCodeInputs();
-            mp.VoluntaryCap = 25; mp.BuildCodeLevel = 30d; mp.AssignedLevel = 20d; mp.IsMultiplayer = true;
-            keep = BuildCodePolicyCore.ShouldPreserve(in mp, out d);
-            Check(!keep && d == BuildCodeDenial.Multiplayer,
-                "buildcode.multiplayer_refuses",
-                "multiplayer efetivo: nivel NAO restaurado (mesma regra do escopo do mod)",
-                "multiplayer restaurou: keep=" + keep + " motivo=" + d);
+            var unknown = DefaultBuildCodeInputs();
+            unknown.VoluntaryCap = 25; unknown.BuildCodeLevel = 30d; unknown.AssignedLevel = 20d; unknown.NetworkKnown = false;
+            keep = BuildCodePolicyCore.ShouldPreserve(in unknown, out d);
+            Check(!keep && d == BuildCodeDenial.NetworkUnavailable,
+                "buildcode.unknown_session_refuses",
+                "sem contexto de rede: clamp vanilla intacto (motivo=" + d + ")",
+                "restaurou sem sessao conhecida: keep=" + keep + " motivo=" + d);
 
             var off = DefaultBuildCodeInputs();
             off.VoluntaryCap = 25; off.BuildCodeLevel = 30d; off.AssignedLevel = 20d; off.ModEnabled = false;
@@ -1159,7 +1165,7 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 "build code 5000 acima do teto de representacao (4000): NAO restaura (fail-closed), clamp vanilla mantido",
                 "restaurou nivel nao representavel: keep=" + keep + " motivo=" + d);
 
-            // ---- face "jogo" sem jogo carregado: fail-closed (GameState.IsMultiplayer()=true) ----
+            // ---- face "jogo" sem jogo carregado: fail-closed (contexto de rede indisponivel) ----
             try
             {
                 PluginState.Reset();
@@ -1168,7 +1174,7 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 PluginState.GameplayGroupApplied = true;
                 double? runtime = Policy.BuildCodeLevelOverride(30d, 20d);
                 Check(!runtime.HasValue, "buildcode.runtime_offline_refuses",
-                    "Policy.BuildCodeLevelOverride com config 25 e build code 30 devolve nulo sem jogo carregado (GameState.IsMultiplayer()=true): o postfix nao escreve nada",
+                    "Policy.BuildCodeLevelOverride com config 25 e build code 30 devolve nulo sem jogo carregado (contexto de rede indisponivel): o postfix nao escreve nada",
                     "runtime restaurou sem jogo: " + (runtime.HasValue ? runtime.Value.ToString() : "nulo"));
 
                 BuildCodePatches.Postfix(null, null);
@@ -1192,7 +1198,7 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 ModEnabled = true,
                 TargetsPresent = true,
                 CurveUsable = true,
-                IsMultiplayer = false,
+                NetworkKnown = true,
                 IsRoguelikeMode = true,
                 VanillaCap = 20,
                 VoluntaryCap = 0,
@@ -1611,7 +1617,7 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 input = BaseInputs(20); input.IsAi = true; variants.Add("ai", input);
                 input = BaseInputs(20); input.IsRoguelikeCharacter = false; variants.Add("character", input);
                 input = BaseInputs(20); input.IsRoguelikeMode = false; variants.Add("mode", input);
-                input = BaseInputs(20); input.IsMultiplayer = true; variants.Add("multiplayer", input);
+                input = BaseInputs(20); input.NetworkKnown = false; variants.Add("unknown_network", input);
                 input = BaseInputs(20); input.TargetsPresent = false; variants.Add("targets", input);
                 input = BaseInputs(20); input.CurveUsable = false; variants.Add("curve", input);
                 input = BaseInputs(20); input.NextLevelRepresentable = false; variants.Add("representable", input);
@@ -1653,8 +1659,8 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 FailsafeCase("group_missing", true, new List<Character>(), true, false, "GameplayGroupApplied=False");
 
                 captured.Clear(); Log.ResetSeenForTests();
-                bool network = GameState.IsMultiplayer();
-                Check(network && captured.Exists(l => l.Contains("[rede]") && l.Contains("fail-closed")),
+                bool network = GameState.TryGetMultiplayer(out _);
+                Check(!network && captured.Exists(l => l.Contains("[rede]") && l.Contains("fail-closed")),
                     "diagnostics.unknown_network_verbose_false", "rede indisponivel recusou com fonte e fail-closed", "rede desconhecida sem log");
                 captured.Clear(); Log.ResetSeenForTests();
                 bool mode = GameState.IsRoguelikeMode();
@@ -1705,10 +1711,9 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                     "escopo inativo por padrao, Push(null) recusado, CurrentExtended() nulo e AppliesTo(null)=false (fail-closed)",
                     "invariantes do escopo violadas");
 
-                // GameState sem rede/jogo: deve tratar como multiplayer (nao ampliar)
-                Check(GameState.IsMultiplayer(), "gamestate.no_network_means_multiplayer",
-                    "sem NetworkingManager disponivel GameState.IsMultiplayer()=true: o mod NAO amplia escopo (fail-closed)",
-                    "GameState.IsMultiplayer() retornou false sem jogo carregado");
+                Check(!GameState.TryGetMultiplayer(out _), "gamestate.no_network_refuses_extension",
+                    "sem NetworkingManager, o contexto desconhecido NAO amplia o escopo",
+                    "GameState aceitou uma sessao sem NetworkingManager");
             }
             catch (Exception ex)
             {
@@ -1733,8 +1738,8 @@ namespace RoguelikeUnlimitedLevelProgression.Harness
                 "PostfixNeededCount precisa de Character real; a contagem equivalente por guid foi exercitada no ledger");
             NotExercised("ui.inventory_and_skillbar",
                 "InventoryManager.RefreshHealthbars/Skillbar.UpdateExpBar exigem instancias Unity e textos TMP; apenas as guardas de escopo e o teto efetivo (PolicyCore) foram exercitados");
-            NotExercised("multiplayer.branch_vanilla",
-                "branch multiplayer e decidido por Root.PlayingMultiplayer em rede real; a politica foi exercitada com IsMultiplayer=true (PolicyCore)");
+            NotExercised("multiplayer.real_host_and_guest",
+                "A politica e a concessao por dono foram exercitadas offline. Replicacao em lobby real e save/reload com host e convidado ainda precisam de duas instancias.");
             NotExercised("save.owner_profile_roundtrip",
                 "backup/restauracao de save+sidecar no perfil do dono esta fora do escopo autorizado desta fase");
             NotExercised("xp.real_serialized_parameters",

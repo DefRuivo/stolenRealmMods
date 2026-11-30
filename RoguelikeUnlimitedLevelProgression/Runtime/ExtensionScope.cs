@@ -1,5 +1,4 @@
 using System;
-using HarmonyLib;
 
 namespace RoguelikeUnlimitedLevelProgression.Runtime
 {
@@ -11,13 +10,13 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
     {
         private static bool UnknownNetwork(string reason)
         {
-            Log.Refuse("rede", reason + "; multiplayer efetivo=True (fail-closed)");
-            return true;
+            return Log.Refuse("rede", reason + "; sessao indeterminada (fail-closed)");
         }
 
-        /// <summary>Root.PlayingMultiplayer. Sem certeza devolve true (= nao ampliar).</summary>
-        public static bool IsMultiplayer()
+        /// <summary>Solo e co-op sao validos; so a falta de um contexto de rede recusa a extensao.</summary>
+        public static bool TryGetMultiplayer(out bool multiplayer)
         {
+            multiplayer = false;
             try
             {
                 var nm = NetworkingManager.Instance;
@@ -26,10 +25,9 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
                 if (networkManager == null) return UnknownNetwork("NetworkManager=null");
                 var root = networkManager.Root;
                 if (root == null) return UnknownNetwork("Root=null");
-                bool multiplayer = root.PlayingMultiplayer;
+                multiplayer = root.PlayingMultiplayer;
                 Log.InfoOnce("estado de rede: Root.PlayingMultiplayer=" + multiplayer);
-                if (multiplayer) Log.Refuse("rede", "Root.PlayingMultiplayer=True");
-                return multiplayer;
+                return true;
             }
             catch (Exception ex)
             {
@@ -143,9 +141,15 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
         public static Character Owner { get { return _owner; } }
         public static int Depth { get { return _depth; } }
 
-        /// <summary>Amplia para este personagem? (singleplayer, roguelike, nao-IA, mod ligado)</summary>
+        /// <summary>Escopo de leitura, inclusive para a replica de um personagem de outro jogador.</summary>
         public static bool AppliesTo(Character c)
         {
+            return TryGetSession(c, out _);
+        }
+
+        public static bool TryGetSession(Character c, out bool multiplayer)
+        {
+            multiplayer = false;
             if (c == null) return Log.Refuse("escopo", "character=null");
             try
             {
@@ -158,8 +162,7 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
                 return Log.Refuse("escopo", "leitura do personagem falhou: " + ex.GetType().Name + ": " + ex.Message);
             }
             if (!GameState.IsRoguelikeMode()) return Log.Refuse("escopo", "modo roguelike=False");
-            if (GameState.IsMultiplayer()) return Log.Refuse("escopo", "multiplayer efetivo=True");
-            return true;
+            return GameState.TryGetMultiplayer(out multiplayer);
         }
 
         /// <summary>Empilha o escopo. Devolve true se esta chamada realmente empilhou.</summary>

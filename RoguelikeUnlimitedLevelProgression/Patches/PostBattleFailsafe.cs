@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using HarmonyLib;
 using RoguelikeUnlimitedLevelProgression.Runtime;
 
 namespace RoguelikeUnlimitedLevelProgression.Patches
@@ -29,30 +28,11 @@ namespace RoguelikeUnlimitedLevelProgression.Patches
     /// promoveu (personagem ausente de `roguelikeCharactersToLevel`). A decisao continua sendo a
     /// MESMA politica (Policy.CanAdvance) — nada e concedido fora do escopo ampliado.
     ///
-    /// Fora do escopo ampliado (campanha, IA, multiplayer, mod desligado) este prefix nao faz nada.
+    /// Em co-op, cada jogador concede nivel somente aos proprios personagens, como no vanilla.
     /// </summary>
     public static class PostBattleFailsafePatches
     {
         private static void Deny(string reason) { Log.Refuse("pos-batalha", reason, once: false); }
-
-        /// <summary>Paridade com <c>FastLinqExtensions::FastContains(GameLogic.AllMyCharacters, c)</c>.
-        /// Se o membro nao existir na build, aceita (fail-open SO' nesta guarda de escopo: a lista
-        /// nativa e' a fonte; sem ela o comportamento continua o do prefix anterior).</summary>
-        private static bool AllMyCharactersFastContains(Character character)
-        {
-            try
-            {
-                var logic = GameLogic.instance;
-                if (logic == null) return false;
-                var all = logic.AllMyCharacters;
-                return all != null && all.Contains(character);
-            }
-            catch (Exception ex)
-            {
-                Log.WarnOnce("pos-batalha: AllMyCharacters indisponivel (" + ex.GetType().Name + "); guarda pulada");
-                return true;
-            }
-        }
 
         public static void Prefix(bool victory, List<Character> roguelikeCharactersToLevel)
         {
@@ -70,12 +50,14 @@ namespace RoguelikeUnlimitedLevelProgression.Patches
 
                 // Os gates continuam fail-closed; toda recusa agora tem motivo incondicional.
                 if (!GameState.IsRoguelikeMode()) { Deny("IsRoguelikeMode=False"); return; }
-                if (GameState.IsMultiplayer()) { Deny("IsMultiplayer=True (inclui rede incerta)"); return; }
+                if (!GameState.TryGetMultiplayer(out _)) { Deny("sessao de rede indeterminada"); return; }
 
                 var logic = GameLogic.instance;
                 if (logic == null) { Deny("GameLogic.instance=null"); return; }
                 var controlled = logic.ControlledCharacters;
                 if (controlled == null) { Deny("ControlledCharacters=null"); return; }
+                var localRoster = logic.AllMyCharacters;
+                if (localRoster == null) { Deny("AllMyCharacters=null"); return; }
                 var characters = new List<Character>(controlled);
                 if (characters.Count == 0) { Deny("ControlledCharacters vazio"); return; }
 
@@ -91,9 +73,9 @@ namespace RoguelikeUnlimitedLevelProgression.Patches
 
                     // Paridade com a 1a guarda do loop nativo (IL_0079): personagem fora de
                     // AllMyCharacters e' pulado pelo jogo, entao tambem e' pulado aqui.
-                    if (!AllMyCharactersFastContains(character))
+                    if (!localRoster.Contains(character) || !character.Owned)
                     {
-                        Deny("fora de GameLogic.AllMyCharacters (paridade com o loop nativo): " + character.CharacterName);
+                        Deny("fora da propriedade local (AllMyCharacters / Owned): " + character.CharacterName);
                         continue;
                     }
 
@@ -111,6 +93,11 @@ namespace RoguelikeUnlimitedLevelProgression.Patches
 
                     int before = character.Level;
                     character.GiveExperience(character.ExpForNextLevel);
+                    if (character.Level <= before)
+                    {
+                        Deny("XP nao aumentou o nivel; sem recompensa adicional: " + character.CharacterName);
+                        continue;
+                    }
                     roguelikeCharactersToLevel.Add(character);
                     Log.Info("pos-batalha (failsafe): nivel estendido concedido a " + character.CharacterName
                              + " (" + before + " -> " + character.Level + "); janela vanilla nao havia promovido");

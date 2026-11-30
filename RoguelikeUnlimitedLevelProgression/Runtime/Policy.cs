@@ -103,7 +103,7 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
             i.ModEnabled = PluginState.Enabled;
             i.IsAi = character.IsAI;
             i.IsRoguelikeCharacter = character.IsRoguelikeCharacter;
-            i.IsMultiplayer = GameState.IsMultiplayer();
+            i.NetworkKnown = GameState.TryGetMultiplayer(out i.IsMultiplayer);
             i.IsRoguelikeMode = GameState.IsRoguelikeMode();
             i.Level = character.Level;
             i.VanillaCap = vanillaCap;
@@ -138,7 +138,7 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
             Log.Info("politica: allow=" + allow + " motivo=" + denial + " enabled=" + i.ModEnabled
                          + " nivel=" + i.Level + " capVanilla=" + i.VanillaCap
                          + " personagemRoguelike=" + i.IsRoguelikeCharacter + " modoRoguelike=" + i.IsRoguelikeMode
-                         + " ia=" + i.IsAi + " multiplayer=" + i.IsMultiplayer
+                         + " ia=" + i.IsAi + " redeConhecida=" + i.NetworkKnown + " multiplayer=" + i.IsMultiplayer
                          + " alvos=" + i.TargetsPresent + " curva=" + i.CurveUsable
                          + " proximoRepresentavel=" + i.NextLevelRepresentable + " orcamentoPontos=" + i.StatBudgetOk
                          + " tetoVoluntario=" + i.VoluntaryCap + " tetoRepresentacao=" + i.SafetyBound);
@@ -160,7 +160,7 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
         /// do getter nao cobre o nivel salvo. Enquanto o personagem nao esta carregado
         /// (IsLoaded == false) o getter nunca devolve valor abaixo de
         /// CharacterSaveFile.ExperienceLevel — inclusive no caminho de fallback vanilla (grupo nao
-        /// aplicado / multiplayer / backend indisponivel), para nao truncar saves acima de 30.
+        /// aplicado / sessao indeterminada / backend indisponivel), para nao truncar saves acima de 30.
         /// </summary>
         public static double EffectiveMaxLevel(Character character, double vanillaValue)
         {
@@ -182,7 +182,7 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
 
                 if (!PluginState.GameplayGroupApplied) Log.Refuse("MaxLevel", "GameplayGroupApplied=False");
                 bool extended = PluginState.GameplayGroupApplied
-                                && !GameState.IsMultiplayer()
+                                && GameState.TryGetMultiplayer(out _)
                                 && XpBackend.EnsureReady();
                 if (!extended) Log.Refuse("MaxLevel", "extensao indisponivel; usando teto vanilla com piso de carga");
 
@@ -191,7 +191,6 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
                     ModEnabled = PluginState.Enabled,
                     IsAi = false,
                     IsRoguelikeCharacter = true,
-                    IsMultiplayer = false,
                     IsRoguelikeMode = true,
                     Level = character.Level,
                     VanillaCap = XpCurve.VanillaCapLevel,
@@ -239,7 +238,7 @@ namespace RoguelikeUnlimitedLevelProgression.Runtime
                 {
                     ModEnabled = PluginState.Enabled,
                     TargetsPresent = PluginState.GameplayGroupApplied,
-                    IsMultiplayer = GameState.IsMultiplayer(),
+                    NetworkKnown = GameState.TryGetMultiplayer(out _),
                     IsRoguelikeMode = GameState.IsRoguelikeMode(),
                     VanillaCap = XpCurve.VanillaCapLevel,
                     VoluntaryCap = PluginState.MaxLevelConfig,

@@ -8,17 +8,16 @@ using RoguelikeUnlimitedLevelProgression.Runtime;
 namespace RoguelikeUnlimitedLevelProgression
 {
     /// <summary>
-    /// Roguelike Unlimited Level Progression — remove o teto de nivel 20 do modo Roguelike em singleplayer.
+    /// Roguelike Unlimited Level Progression — remove o teto de nivel 20 do Roguelike solo e co-op.
     /// Um nivel por vitoria; XP estendido apos o 20 com F20/D20 lidos do proprio jogo; recompensas
     /// Skills -> Itens -> Atributos com recibo duravel quando o pool de skills esgota.
-    /// v0.1: em multiplayer a progressao ampliada NAO e habilitada (branch vanilla preservado).
     /// </summary>
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
     public class Plugin : BaseUnityPlugin
     {
         public const string PluginGuid = "com.gumatos.roguelikeunlimitedlevelprogression";
         public const string PluginName = "Roguelike Unlimited Level Progression";
-        public const string PluginVersion = "0.1.4";
+        public const string PluginVersion = "0.1.5";
 
         internal static Plugin Instance { get; private set; }
 
@@ -63,8 +62,7 @@ namespace RoguelikeUnlimitedLevelProgression
             Log.Info("politica efetiva: MaxLevel(config)=" + (PluginState.MaxLevelConfig == 0 ? "0 (sem teto voluntario)" : PluginState.MaxLevelConfig.ToString())
                      + " RewardQueryLevel=" + PluginState.RewardQueryLevel
                      + " Verbose=" + PluginState.Verbose + " diagnostico=RLP-2 (recusas sempre visiveis)");
-            Log.Warn("v0.1 singleplayer: em PlayingMultiplayer a progressao ampliada permanece desligada e "
-                     + "saves/ledgers estendidos NAO sao suportados em sessao multiplayer");
+            Log.Info("Roguelike solo e co-op: XP concedido por dono. Em co-op, use a mesma versao e configuracao em todos os jogadores.");
         }
 
         private void BindConfiguration()

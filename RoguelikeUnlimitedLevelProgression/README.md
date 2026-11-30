@@ -1,24 +1,21 @@
 # RoguelikeUnlimitedLevelProgression
 
-Lets a Roguelike run go past level 20 — **tested on singleplayer; multiplayer is not yet tested**.
+Lets a Roguelike run go past level 20 in solo and co-op. Host and guest paths have offline coverage; a live Steam co-op session has not yet been verified.
 
 - **GUID:** `com.gumatos.roguelikeunlimitedlevelprogression`
 - **Harmony owner id:** the same GUID (the mod unpatches by id, never by type).
-- **Version:** 0.1.4
+- **Version:** 0.1.5
 - **Works with:** Stolen Realm (Roguelike mode).
 - **Needs:** BepInEx 5 (r2modman installs it for you) and nothing else — no ModAPI, no BetterStats.
 - **BepInEx display name:** `Roguelike Unlimited Level Progression`
 
 ## What it does
 
-In the Roguelike mode the game stops granting a level once
-`character.Level < settings.RoguelikeMaxLevel` is false (`RoguelikeSettings.RoguelikeMaxLevel`
-ships as **20** in the game's asset). This mod replaces that single comparison and keeps the
-rest of the flow — the XP curve, the level-up queue, the UI — coherent above 20.
+In Roguelike mode the game normally stops awarding levels at **20**. The mod continues that
+progression through the native post-battle reward menu without rewriting the battle-result method.
 
-- **One level per victory.** Above 20 the reward stage is still one entry per victory: the
-  comparison that decides whether the character levels becomes
-  `Policy.CanAdvance(Character, RoguelikeSettings)`.
+- **One level per victory.** The mod grants XP to eligible characters the game did not already
+  level up. It only adds them to the reward list after the XP actually increases their level.
 - **Loading a saved character never loses levels.** `Character.Load(int)` clamps the saved level
   with `Mathf.Min(Character.MaxLevel, CharacterSaveFile.ExperienceLevel)`, and `Character.MaxLevel`
   is exactly the getter this mod patches — before that assignment the character's own level is
@@ -55,16 +52,12 @@ update), no forced achievements, no campaign changes.
 
 ## Scope and fail-closed behaviour
 
-- **Tested on singleplayer, not yet tested for multiplayer.** In a network session this is *not* a
-  party feature: the mod keeps the vanilla progression branch whenever the game reports
-  `PlayingMultiplayer` and logs a refusal (`refuse("rede", …)`), so **no party-wide extension
-  happens**: the game grants level/XP per owner, and a peer only ever writes **its own**
-  characters — never the host's party state.
-  If a network session does extend anything (for example, if that instance does not report
-  `PlayingMultiplayer`), it applies **only to the characters of the player running the mod**, in
-  that player's own instance; players without the mod keep vanilla behaviour, and extended
-  saves/ledger are not carried across peers. Testing multiplayer — whole party on the same mod
-  version, authority and save/reload across peers — is pending (`MP-BENCH-1` is the bench).
+- **Co-op:** Install the same version with matching settings on the host and every guest before
+  using extended characters. Each player grants XP and rewards only to their own characters.
+  The game still syncs character levels; reward receipts stay local to the owner. A host-only
+  install does not enable guest progression. Mixed lobbies are not supported by this release.
+- **No session context:** if the game has not established its network context, progression is not
+  extended. The existing protection against lowering saved levels remains in place.
 - **Campaign and AI characters are outside the extended scope** and keep the exact vanilla
   comparison.
 - The gameplay patch group is **all-or-nothing**: if any Harmony target is missing, if any
@@ -109,21 +102,18 @@ Never copy the game DLLs into the repository or into a worktree to satisfy a bui
 Deploying into the r2modman profile is **opt-in**: `dotnet build -p:DeployToBepInEx=true`
 copies the DLL to `.../profiles/Default/BepInEx/plugins/RoguelikeUnlimitedLevelProgression/`.
 
-## Not exercised yet
+## Verification
 
-The v0.1 code was built and exercised in an isolated harness (the mod's own sources compiled
-into a test executable that locates the cap window in the **real IL** of
-`Root.SendGameCompleteFromServer` read from the reference `Assembly-CSharp.dll`, and asserts that
-this method carries no patch at all), plus the
-policy/XP/ledger suites. It has **not** been run inside the game yet: applying the patches at
-runtime, gameplay at levels 21..31, the real runtime `F20`/`D20`, the owner's save/reload and
-multiplayer remain to be verified in game.
+The offline tests exercise the production progression policy and reward hook with simulated host
+and guest roles, including the level 20 → 21 transition and protection against duplicate rewards.
+The reference-assembly tests also check that the battle-result method remains unpatched. Live
+replication and save/reload across two Steam players have not yet been verified for this release.
 
 ---
 
 # RoguelikeUnlimitedLevelProgression (português)
 
-Remove o teto de nível 20 do modo Roguelike **em singleplayer (v0.1)**: um nível por vitória,
+Remove o teto de nível 20 do modo Roguelike **solo e cooperativo**: um nível por vitória,
 XP estendido depois do 20 (linear, `F(L) = F20 + D20·(L-20)`, com `F20`/`D20` lidos do próprio
 jogo) e recompensas de Skills/Itens/Atributos que continuam funcionando quando um pool esgota
 — o skill pulado vira um **recibo durável** (sidecar JSON por personagem) e é subtraído da
@@ -131,9 +121,9 @@ contagem da fila, para não ser perdido em silêncio.
 
 Nada mais muda: sem áreas novas, sem endless, sem ouro inventado, sem remover teto de item ou
 de fortune, sem Bard/música, sem conquista forçada e sem alteração de campanha. Campanha e IA
-ficam **fora** do escopo ampliado e mantêm a comparação vanilla. **Testado em singleplayer; multiplayer ainda não testado.** No multiplayer o
-branch vanilla é preservado com aviso e **não existe ampliação para a party**: cada jogador só escreve
-os próprios personagens, nunca o estado da partida do host; a medição de rede ainda está pendente. O grupo de patches de gameplay é **tudo-ou-nada**: qualquer
+ficam **fora** do escopo ampliado e mantêm a comparação vanilla. No co-op, anfitrião e convidados devem
+usar a mesma versão e configuração: cada jogador concede XP só aos próprios personagens. O caminho de
+ambos foi testado offline; falta verificar replicação e saves numa sala Steam real. O grupo de patches de gameplay é **tudo-ou-nada**: qualquer
 alvo ausente, exceção ou prefix de pós-batalha ausente reverte o mod inteiro. O método de
 resultado (`Root.SendGameCompleteFromServer`) **não** recebe patch: o HarmonyX reemite o corpo e o
 emissor desloca o `leave` do banter para dentro do `else`, o que duplicava a fala no herói e travava
@@ -145,11 +135,6 @@ sem caminho absoluto do computador do dono. Um clone/worktree isolado sem `lib/`
 `LEVEL-LIB: lib de referencias nao encontrada em '<...>\lib'` e exige o override autorizado
 `-p:CommonLibDir=<caminho absoluto>`; não existe fallback silencioso.
 
-O código foi **compilado e exercitado** em bancada isolada (harness que compila os fontes reais
-do mod, que localiza a janela de teto na IL real de `Root.SendGameCompleteFromServer` e prova que
-esse método não recebe patch nenhum). A
-execução dentro do jogo — aplicar os patches, jogar nos níveis 21..31, `F20`/`D20` reais,
-save/reload do dono e multiplayer — ainda é **NAO_EXERCITADO** nesta fase.
 
 ---
 

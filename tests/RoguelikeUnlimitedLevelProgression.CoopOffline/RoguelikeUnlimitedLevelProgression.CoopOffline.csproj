@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>10</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../RoguelikeUnlimitedLevelProgression/Core/PolicyCore.cs" />
+    <Compile Include="../../RoguelikeUnlimitedLevelProgression/Core/XpCurve.cs" />
+    <Compile Include="../../RoguelikeUnlimitedLevelProgression/Runtime/ExtensionScope.cs" />
+    <Compile Include="../../RoguelikeUnlimitedLevelProgression/Runtime/Policy.cs" />
+    <Compile Include="../../RoguelikeUnlimitedLevelProgression/Runtime/XpBackend.cs" />
+    <Compile Include="../../RoguelikeUnlimitedLevelProgression/Patches/PostBattleFailsafe.cs" />
+  </ItemGroup>
+</Project>

@@ -1,3 +1,9 @@
+## 0.1.5
+
+- Lift the solo-only restriction in Roguelike. Hosts and guests grant extended XP only to their own characters. The mod adds a reward recipient only if its XP grant increases the character's level; vanilla rewards are unchanged.
+- Keep the existing XP and save protections in co-op. Install this release with matching settings on every player; mixed or unmodded lobbies have not been validated.
+- Host and guest paths are covered by offline tests. Replication and save/reload in a live Steam lobby are not yet verified.
+
 ## 0.1.4 — 2026-11-25
 - **No Harmony patch on the battle-result method.** `Root.SendGameCompleteFromServer` is now left untouched. HarmonyX rebuilds any patched method with its ILManipulator, and that emitter drops the `leave` that ends the banter `if` and re-emits it against the end of the handler: the branch retargets from `#410` to `#322`, so the `else` branch runs *in addition to* the `if`. In game that showed as a second defeat line placed on the player's hero, followed by a click-to-continue wait before the reward window. Even an identity transpiler reproduced it.
 - **Post-battle prefix is now the granting point and part of the fail-closed group.** It receives the same list instance the game passes to the reward window, grants with the same expression the vanilla loop used (`GiveExperience(ExpForNextLevel)`) and still consults `Policy.CanAdvance`; the duplicate-guard keeps one grant per battle. Failure to apply it now rolls the whole group back instead of leaving an extended cap without a granting hook.

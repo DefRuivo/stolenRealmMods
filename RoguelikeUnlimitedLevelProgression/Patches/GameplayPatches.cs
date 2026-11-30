@@ -91,9 +91,12 @@ namespace RoguelikeUnlimitedLevelProgression.Patches
         {
             if (__instance == null) return Log.Vanilla("CharacterOwner", "character=null");
             if (val <= XpCurve.VanillaCapLevel) return Log.Vanilla("Mirror", "nivel <= 20 (mirror vanilla)");
-            if (!ExtensionScope.AppliesTo(__instance)) return true;
+            if (!ExtensionScope.TryGetSession(__instance, out bool multiplayer)) return true;
             try
             {
+                // The owner writes the finite legacy value to the observable SavedMap.
+                // The receiving peer must not recompute it or enqueue a local save of that replica.
+                if (multiplayer && !__instance.Owned) return false;
                 if (__instance.IsLoaded)
                 {
                     __instance.OldExperience = OldExperienceConverter.GetOldExperienceFromLevel(XpCurve.VanillaCapLevel);

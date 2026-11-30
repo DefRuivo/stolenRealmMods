@@ -9,7 +9,6 @@ namespace RoguelikeUnlimitedLevelProgression.Core
         VanillaScope = 1,
         ModDisabled = 2,
         WrongCharacterScope = 3,
-        Multiplayer = 4,
         VoluntaryCap = 5,
         NumericGuard = 6,
         SafetyBound = 7,
@@ -25,6 +24,8 @@ namespace RoguelikeUnlimitedLevelProgression.Core
         public bool ModEnabled;
         public bool IsAi;
         public bool IsRoguelikeCharacter;
+        public bool NetworkKnown;
+        /// <summary>Somente para diagnostico; nao restringe progressao.</summary>
         public bool IsMultiplayer;
         public bool IsRoguelikeMode;
         /// <summary>Nivel atual do personagem (int, Character.Level).</summary>
@@ -37,7 +38,7 @@ namespace RoguelikeUnlimitedLevelProgression.Core
         public int SafetyBound;
         /// <summary>
         /// Valor observado do getter vanilla Character.MaxLevel (GlobalSettings.MaxLevel) — teto
-        /// usado quando a extensao NAO esta ativa (grupo nao aplicado / multiplayer / backend
+        /// usado quando a extensao NAO esta ativa (grupo nao aplicado / sessao indeterminada / backend
         /// indisponivel). 0 = desconhecido. Nao e um cap ampliado: e o proprio valor vanilla.
         /// </summary>
         public double VanillaMaxLevel;
@@ -70,12 +71,12 @@ namespace RoguelikeUnlimitedLevelProgression.Core
     {
         public static bool InExtendedScope(in AdvanceInputs i)
         {
-            return i.ModEnabled && !i.IsAi && i.IsRoguelikeCharacter && i.IsRoguelikeMode && !i.IsMultiplayer;
+            return i.ModEnabled && !i.IsAi && i.IsRoguelikeCharacter && i.IsRoguelikeMode && i.NetworkKnown;
         }
 
         /// <summary>
         /// Verdadeiro quando o avanco e permitido. Fora do escopo ampliado, reproduz a comparacao
-        /// vanilla exata, para nao regredir campanha, IA nem multiplayer.
+        /// vanilla exata, para nao regredir campanha, IA nem sessoes indeterminadas.
         /// </summary>
         public static bool CanAdvance(in AdvanceInputs i, out AdvanceDenial denial)
         {
@@ -153,8 +154,8 @@ namespace RoguelikeUnlimitedLevelProgression.Core
         TargetMissing = 2,
         /// <summary>Curva/backend indisponivel ou nivel nao numerico.</summary>
         NumericGuard = 3,
-        /// <summary>Multiplayer efetivo: o mod nao amplia escopo.</summary>
-        Multiplayer = 4,
+        /// <summary>Contexto de rede indisponivel: o mod nao amplia escopo.</summary>
+        NetworkUnavailable = 4,
         /// <summary>Fora do modo roguelike: o clamp vanilla decide.</summary>
         WrongMode = 5,
         /// <summary>Progression.MaxLevel ausente/abaixo do teto vanilla: nada muda (default).</summary>
@@ -176,7 +177,7 @@ namespace RoguelikeUnlimitedLevelProgression.Core
         public bool TargetsPresent;
         /// <summary>Curva de XP real disponivel (XpBackend.EnsureReady).</summary>
         public bool CurveUsable;
-        public bool IsMultiplayer;
+        public bool NetworkKnown;
         public bool IsRoguelikeMode;
         /// <summary>Teto vanilla (XpCurve.VanillaCapLevel / RoguelikeSettings.RoguelikeMaxLevel).</summary>
         public int VanillaCap;
@@ -196,7 +197,7 @@ namespace RoguelikeUnlimitedLevelProgression.Core
     /// instante, e o getter patcheado devolve o valor vanilla), entao um build code acima do teto
     /// vanilla nasce rebaixado em silencio. Verdadeiro = restaurar o nivel declarado pelo build code.
     ///
-    /// Fail-closed: sem configuracao do dono acima do teto vanilla (default = 0), em multiplayer,
+    /// Fail-closed: sem configuracao do dono acima do teto vanilla (default = 0), sem contexto de rede,
     /// fora do modo roguelike, sem o grupo aplicado ou com nivel nao representavel, devolve false e
     /// o clamp vanilla fica INTACTO (nada muda).
     /// </summary>
@@ -213,7 +214,7 @@ namespace RoguelikeUnlimitedLevelProgression.Core
                 denial = BuildCodeDenial.NumericGuard;
                 return false;
             }
-            if (i.IsMultiplayer) { denial = BuildCodeDenial.Multiplayer; return false; }
+            if (!i.NetworkKnown) { denial = BuildCodeDenial.NetworkUnavailable; return false; }
             if (!i.IsRoguelikeMode) { denial = BuildCodeDenial.WrongMode; return false; }
 
             // Default (MaxLevel=0) ou teto abaixo/igual ao vanilla: o dono NAO pediu nivel acima do
