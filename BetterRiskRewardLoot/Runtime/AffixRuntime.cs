@@ -16,7 +16,7 @@ internal static class RuntimeStatus
 
     internal static void Fault(Exception ex)
     {
-        try { Warn("RAL: mantendo comportamento nativo: " + ex.GetType().Name + ": " + ex.Message); }
+        try { Warn("BRRL: mantendo comportamento nativo: " + ex.GetType().Name + ": " + ex.Message); }
         catch { /* Diagnostics cannot interrupt the game. */ }
     }
 }
@@ -77,7 +77,7 @@ internal static class BattleHooks
             int n = victory && roguelikeCharactersToLevel != null && roguelikeCharactersToLevel.Count != 0 ? CountAffixes(game) : 0;
             var ticket = Flow.Finish(identity, battle, victory, n, roguelikeCharactersToLevel);
             if (ticket == null) return;
-            RuntimeStatus.Detail("RAL: victoria com afixos=" + ticket.Affixes);
+            RuntimeStatus.Detail("BRRL: victoria com afixos=" + ticket.Affixes);
             __result = new RewardSequence(__result, ticket);
         }
         catch (Exception ex) { Flow.Clear(); RuntimeStatus.Fault(ex); }

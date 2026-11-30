@@ -24,12 +24,12 @@ public sealed class Plugin : BaseUnityPlugin
         {
             int targets = NativePatches.Install(harmony);
             RuntimeStatus.Ready = true;
-            Logger.LogInfo($"Better Risk Reward Loot {Version} carregado. RAL: {targets}/9 alvos, 2/2 chamadas; somente Roguelike solo.");
+            Logger.LogInfo($"Better Risk Reward Loot {Version} carregado. BRRL: {targets}/9 alvos, 2/2 chamadas; somente Roguelike solo.");
         }
         catch (Exception ex)
         {
             RuntimeStatus.Ready = false;
-            Logger.LogWarning("RAL: desativado; nenhum ajuste de recompensa: " + ex.GetType().Name + ": " + ex.Message);
+            Logger.LogWarning("BRRL: desativado; nenhum ajuste de recompensa: " + ex.GetType().Name + ": " + ex.Message);
             try { harmony.UnpatchSelf(); }
             catch (Exception rollback) { RuntimeStatus.Fault(rollback); }
         }
