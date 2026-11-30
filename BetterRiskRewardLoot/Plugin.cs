@@ -1,14 +1,14 @@
 using System;
 using BepInEx;
 using HarmonyLib;
-using RoguelikeAffixLoot.Runtime;
+using BetterRiskRewardLoot.Runtime;
 
-namespace RoguelikeAffixLoot;
+namespace BetterRiskRewardLoot;
 
-[BepInPlugin(Guid, "Roguelike Affix Loot", Version)]
+[BepInPlugin(Guid, "Better Risk Reward Loot", Version)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    public const string Guid = "com.gumatos.roguelikeaffixloot";
+    public const string Guid = "com.gumatos.betterriskrewardloot";
     public const string Version = "0.1.0";
 
     private void Awake()
@@ -24,7 +24,7 @@ public sealed class Plugin : BaseUnityPlugin
         {
             int targets = NativePatches.Install(harmony);
             RuntimeStatus.Ready = true;
-            Logger.LogInfo($"Roguelike Affix Loot {Version} carregado. RAL: {targets}/9 alvos, 2/2 chamadas; somente Roguelike solo.");
+            Logger.LogInfo($"Better Risk Reward Loot {Version} carregado. RAL: {targets}/9 alvos, 2/2 chamadas; somente Roguelike solo.");
         }
         catch (Exception ex)
         {

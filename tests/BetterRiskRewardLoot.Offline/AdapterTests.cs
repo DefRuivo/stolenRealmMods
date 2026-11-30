@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using RoguelikeAffixLoot.Runtime;
+using BetterRiskRewardLoot.Runtime;
 
 internal static partial class Tests
 {

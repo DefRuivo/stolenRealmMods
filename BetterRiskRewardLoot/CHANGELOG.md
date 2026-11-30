@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0
+
+- First release. Scale post-victory item rarity in solo Roguelike by the modifiers carried by the enemies you defeated.
+- Count distinct modifiers per enemy, add them across enemies, cap at 12 and ignore summons.
+- Lower Common and Uncommon rolls and raise eligible Rare, Legendary and Mythic rolls.
+- Keep native level requirements, item pools, Treasure Find, boss tables and Mischievous Familiar drops untouched.
+- Leave defeat, campaign, co-op and skill rerolls exactly as the game does.
+- Document the measured example table of modifiers versus difficulty and the resulting per-rarity roll chance.

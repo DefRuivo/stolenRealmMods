@@ -17,7 +17,8 @@
       "RoguelikeDebugger",
       "RoguelikeSkillTreeVisualizer",
       "FollowUpMod",
-      "RoguelikeCharacterSearchBar"
+      "RoguelikeCharacterSearchBar",
+      "BetterRiskRewardLoot"
     ],
     "caso_de_hoje": "RealmApi sobe PRIMEIRO (RSTV 0.3.4 declara DefRuivo_StolenRealmMods-RealmApi-0.1.0). ULLP sobe DEPOIS do RealmApi. BetterCombatText 0.1.3 depende de BetterFont-1.0.2 (que ja esta publicado como 1.0.3)."
   },
@@ -109,6 +110,14 @@
       "versao_publicada": "0.1.3",
       "publicado_em": "2026-11-24T02:11:39.000000Z",
       "motivo": "Fora do lote 1.4.9: nenhuma nova versão selecionada. PUBLICAR 0.1.2 (lote de 19/10): versao nova com o bloco de fonte/contribuicao no README. Autorizado pelo dono (verbatim: 'nao precisa mostrar a tabela so suba a nova release'). | Compatibilidade com a build beta 1.4.8 (Bard Pack), buildid 26767595, publicada em 24/11/2026."
+    },
+    {
+      "nome": "BetterRiskRewardLoot",
+      "publicar": true,
+      "somente_nominal": true,
+      "versao_publicada": null,
+      "publicado_em": null,
+      "motivo": "Primeira publicacao 0.1.0 autorizada pelo mantenedor (30/11/2026): raridade da recompensa pos-vitoria escala com os modificadores dos inimigos derrotados no Roguelike solo. Pacote gumatos-BetterRiskRewardLoot-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
     }
   ]
 }

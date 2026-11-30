@@ -5,7 +5,7 @@
     <LangVersion>10</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../RoguelikeAffixLoot/Core/*.cs" />
-    <Compile Include="../../RoguelikeAffixLoot/Runtime/AffixRuntime.cs" />
+    <Compile Include="../../BetterRiskRewardLoot/Core/*.cs" />
+    <Compile Include="../../BetterRiskRewardLoot/Runtime/AffixRuntime.cs" />
   </ItemGroup>
 </Project>

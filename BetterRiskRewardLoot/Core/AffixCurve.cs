@@ -1,6 +1,6 @@
 using System;
 
-namespace RoguelikeAffixLoot.Core;
+namespace BetterRiskRewardLoot.Core;
 
 internal enum LootRank { Common, Uncommon, Rare, Legendary, Mythic }
 

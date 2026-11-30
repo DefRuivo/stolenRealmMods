@@ -2,8 +2,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>10</LangVersion>
-    <AssemblyName>RoguelikeAffixLoot</AssemblyName>
-    <RootNamespace>RoguelikeAffixLoot</RootNamespace>
+    <AssemblyName>BetterRiskRewardLoot</AssemblyName>
+    <RootNamespace>BetterRiskRewardLoot</RootNamespace>
     <Version>0.1.0</Version>
     <CommonLibDir Condition="'$(CommonLibDir)' == ''">$(MSBuildThisFileDirectory)../lib</CommonLibDir>
   </PropertyGroup>

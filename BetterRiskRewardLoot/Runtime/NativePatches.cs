@@ -7,7 +7,7 @@ using System.Reflection.Emit;
 using Burst2Flame;
 using HarmonyLib;
 
-namespace RoguelikeAffixLoot.Runtime;
+namespace BetterRiskRewardLoot.Runtime;
 
 internal static class NativePatches
 {

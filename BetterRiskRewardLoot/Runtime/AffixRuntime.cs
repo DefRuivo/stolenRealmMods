@@ -2,9 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Burst2Flame;
-using RoguelikeAffixLoot.Core;
+using BetterRiskRewardLoot.Core;
 
-namespace RoguelikeAffixLoot.Runtime;
+namespace BetterRiskRewardLoot.Runtime;
 
 internal static class RuntimeStatus
 {
