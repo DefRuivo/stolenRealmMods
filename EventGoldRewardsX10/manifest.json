@@ -1,0 +1,9 @@
+{
+  "name": "EventGoldRewardsX10",
+  "version_number": "0.1.0",
+  "website_url": "",
+  "description": "Get ten times the gold from event rewards in Campaign and Roguelike. Prices, gold losses, XP, items, and battle and quest payouts are unchanged.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305"],
+  "categories": ["mods"],
+  "extra": { "author": "gumatos" }
+}
