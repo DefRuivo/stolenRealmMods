@@ -362,20 +362,18 @@ O pipeline tem **dois modos**, e os dois custam **um único clique** no Environm
 
 | modo | como disparar | o que sobe | quando usar |
 |---|---|---|---|
-| **lote** | `mod=todos` (default) | **exatamente** os mods com `publicar:true` em `release/mods.json` | várias versões novas de uma vez |
+| **lote** | `mod=todos` (default) | os mods com `publicar:true` e sem `somente_nominal:true` em `release/mods.json` | várias versões novas de uma vez |
 | **um mod** | `mod=<Nome do mod>` | só aquele mod, mesmo que outros estejam liberados | correção pontual |
 
-O **seletor é o ledger**: `publicar:true` significa "esta versão entra no próximo envio". Para entregar
-três de nove, deixe `publicar:true` só nesses três e dispare `todos` — os outros nem são tocados. Não
-existe caminho de "um clique sem gate": o Environment continua sendo aprovado pelo dono, uma vez por
-run, independentemente de o run levar 1 ou 9 pacotes.
+O **seletor é o ledger**: `publicar:true` libera o pacote. Com `somente_nominal:true`, o pacote fica
+fora de `todos` e exige `mod=<Nome do mod>`; use isso para uma estreia sem mudar os lotes existentes.
+O Environment continua sendo aprovado pelo dono, uma vez por run, independentemente do número de pacotes.
 
 **Duas travas do modo lote, medidas na fonte (`publish.yml`, §4.3):**
 
 1. o pre-flight lê a versão do `<Version>` do `.csproj` de **cada** alvo e exige
-   `dist/gumatos-<Nome>-<versão>.zip` **presente no runner** — o zip vem da GitHub Release apontada por
-   `release_tag`, então **a Release precisa carregar o ZIP de todo mod com `publicar:true`**, mesmo os
-   que já estão naquela versão;
+   `dist/gumatos-<Nome>-<versão>.zip` **presente no runner** — a Release apontada por `release_tag`
+   precisa carregar o ZIP de **cada alvo selecionado**, mesmo que a versão já esteja publicada;
 2. versão **já publicada é pulada** (`nada a enviar - todos os alvos ja estao publicados nesta versao`),
    então repetir o disparo não duplica nada.
 
