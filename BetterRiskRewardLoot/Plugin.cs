@@ -24,7 +24,7 @@ public sealed class Plugin : BaseUnityPlugin
         {
             int targets = NativePatches.Install(harmony);
             RuntimeStatus.Ready = true;
-            Logger.LogInfo($"Better Risk Reward Loot {Version} carregado. BRRL: {targets}/9 alvos, 2/2 chamadas; somente Roguelike solo.");
+            Logger.LogInfo($"Better Risk Reward Loot {Version} carregado. BRRL: {targets}/9 alvos, 2/2 chamadas; Roguelike solo e co-op.");
         }
         catch (Exception ex)
         {
