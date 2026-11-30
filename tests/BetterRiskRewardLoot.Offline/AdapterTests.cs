@@ -17,7 +17,7 @@ internal static partial class Tests
             GameLogic.instance = new GameLogic();
             Root = NetworkingManager.Instance.NetworkManager.Root;
         }
-        internal void Start(int mods)
+        internal void Load(int mods)
         {
             Root.BattleCurrentlyActive = true;
             GameLogic.instance.Enemies.Clear();
@@ -37,6 +37,10 @@ internal static partial class Tests
                 for (int i = 0; i < 12; ++i) bad.EnemyMods.Add(new EnemyMod { Guid = Guid.NewGuid() });
                 GameLogic.instance.Enemies.Add(bad);
             }
+        }
+        internal void Start(int mods)
+        {
+            Load(mods);
             BattleHooks.Started(GameLogic.instance, true);
         }
         internal IEnumerator Result(bool victory, IEnumerator native, bool ran = true)
@@ -124,18 +128,45 @@ internal static partial class Tests
             Equal(2f, f.Offer(earned));
             Equal(1f, f.Offer(synthetic));
         });
-        tests.Add("vanilla-on-defeat-zero-campaign-coop-and-skipped-enqueue", () => {
-            foreach (int i in new[] { 0, 1, 2, 3, 4 })
+        tests.Add("vanilla-on-defeat-zero-campaign-and-skipped-enqueue", () => {
+            foreach (int i in new[] { 0, 1, 2, 3 })
             {
                 var f = new Fixture();
                 if (i == 2) f.Root.PlayingRoguelike = false;
-                if (i == 3) f.Root.PlayingMultiplayer = true;
                 f.Start(i == 0 ? 0 : 6);
                 CharacterLevelUpInfo entry = null;
-                var seq = f.Result(i != 1, EnqueueAfterWait(() => entry = f.Append(ran: i != 4)));
+                var seq = f.Result(i != 1, EnqueueAfterWait(() => entry = f.Append(ran: i != 3)));
                 seq.MoveNext(); seq.MoveNext();
                 Equal(1, f.Offer(entry));
             }
+        });
+        tests.Add("coop-host-with-multiplayer-flag-still-scales", () => {
+            var f = new Fixture(); f.Root.PlayingMultiplayer = true; f.Start(6);
+            CharacterLevelUpInfo earned = null;
+            var seq = f.Result(true, EnqueueAfterWait(() => earned = f.Append()), ran: true);
+            Must(seq.MoveNext() && !seq.MoveNext(), "host sequence still runs");
+            f.Root.PlayingMultiplayer = false;
+            Equal(2.2f, f.Offer(earned));
+        });
+        tests.Add("coop-client-derives-ticket-without-native-battle-start", () => {
+            var f = new Fixture();
+            NetworkingManager.Instance.IsServer = false;
+            f.Root.PlayingMultiplayer = true;
+            f.Load(6);                       // a peer only receives the battle state
+            CharacterLevelUpInfo earned = null;
+            var seq = f.Result(true, EnqueueAfterWait(() => earned = f.Append()));
+            Must(seq.MoveNext() && !seq.MoveNext(), "peer sequence runs");
+            Equal(2.2f, f.Offer(earned));
+            // A later, unrelated entry of the same peer stays vanilla.
+            f.Root.PlayingMultiplayer = false;
+            Equal(1, f.Offer(f.Append()));
+        });
+        tests.Add("coop-host-without-native-battle-start-does-not-invent-ticket", () => {
+            var f = new Fixture(); f.Load(6);
+            CharacterLevelUpInfo earned = null;
+            var seq = f.Result(true, EnqueueAfterWait(() => earned = f.Append()));
+            Must(seq.MoveNext() && !seq.MoveNext(), "host sequence runs");
+            Equal(1, f.Offer(earned));
         });
         tests.Add("native-world-personal-and-fallback-remain-distinct", () => {
             var f = new Fixture(); var earned = Earn(f, 6);

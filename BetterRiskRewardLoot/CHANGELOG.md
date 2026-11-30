@@ -6,5 +6,6 @@
 - Count distinct modifiers per enemy, add them across enemies, cap at 12 and ignore summons.
 - Lower Common and Uncommon rolls and raise eligible Rare, Legendary and Mythic rolls.
 - Keep native level requirements, item pools, Treasure Find, boss tables and Mischievous Familiar drops untouched.
-- Leave defeat, campaign, co-op and skill rerolls exactly as the game does.
+- Leave defeat, campaign and skill rerolls exactly as the game does.
+- Support co-op: each peer rolls its own characters' rewards, so the host and the guests get the same rule independently.
 - Document the measured example table of modifiers versus difficulty and the resulting per-rarity roll chance.

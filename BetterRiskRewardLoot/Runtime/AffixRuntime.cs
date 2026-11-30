@@ -46,8 +46,10 @@ internal static class BattleHooks
         var net = NetworkingManager.Instance;
         root = net?.NetworkManager?.Root;
         identity = default;
-        if (!RuntimeStatus.Active || net == null || root == null || !net.IsServer ||
-            !root.PlayingRoguelike || root.PlayingMultiplayer || root.ObservableQuestData == null) return false;
+        // Co-op is supported: every peer rolls the reward for its own characters, so the
+        // guard cannot depend on IsServer or on PlayingMultiplayer.
+        if (!RuntimeStatus.Active || net == null || root == null ||
+            !root.PlayingRoguelike || root.ObservableQuestData == null) return false;
         identity = new BattleIdentity(root, root.ObservableQuestData, net.SessionGeneration);
         return true;
     }
@@ -72,10 +74,19 @@ internal static class BattleHooks
             if (!TryIdentity(out var root, out var identity) || root.BattleCurrentlyActive || root.FledBattle ||
                 root.LastBattleWasVictory != victory) return;
             var game = GameLogic.instance;
-            var battle = game?.CurrentBattle;
-            if (battle == null || !Flow.IsAwaiting(identity, battle)) return;
+            if (game == null) return;
+            // The host takes its ticket from InitBattleAndStart; a co-op peer never runs that path,
+            // because it only receives the battle state. Derive the ticket here for those peers.
+            object key = game.CurrentBattle ?? (object)game;
+            if (!Flow.IsAwaiting(identity, key))
+            {
+                var net = NetworkingManager.Instance;
+                if (net == null || net.IsServer) return;
+                Flow.Begin(identity, key);
+                if (!Flow.IsAwaiting(identity, key)) return;
+            }
             int n = victory && roguelikeCharactersToLevel != null && roguelikeCharactersToLevel.Count != 0 ? CountAffixes(game) : 0;
-            var ticket = Flow.Finish(identity, battle, victory, n, roguelikeCharactersToLevel);
+            var ticket = Flow.Finish(identity, key, victory, n, roguelikeCharactersToLevel);
             if (ticket == null) return;
             RuntimeStatus.Detail("BRRL: victoria com afixos=" + ticket.Affixes);
             __result = new RewardSequence(__result, ticket);

@@ -3,7 +3,7 @@
 The harder the fight, the better the loot. This mod reads how many modifiers the enemies you defeated were carrying and uses that number to tilt the post-battle item rolls in solo Roguelike: the more modifiers, the better the odds of Rare, Legendary and Mythic items, and the lower the odds of Common and Uncommon ones.
 
 - **Version:** 0.1.0
-- **Game:** Stolen Realm, Roguelike mode. Tested on Steam build 26878331 (1.4.9), single-player.
+- **Game:** Stolen Realm, Roguelike mode, solo and co-op. Built and tested on Steam build 26878331 (1.4.9).
 - **Requires:** `BepInEx-BepInExPack-5.4.2305`. No other mod is required.
 - **BepInEx GUID:** `com.gumatos.betterriskrewardloot`
 
@@ -12,7 +12,8 @@ The harder the fight, the better the loot. This mod reads how many modifiers the
 - Each **distinct** modifier on a defeated enemy counts once; the same modifier on two different enemies counts twice.
 - Summons do not count, and neither do enemies that left the battlefield without rewards.
 - The count is capped at **12** per battle.
-- The bonus applies only to a victory. Defeat, campaign, co-op, skill rerolls and a new battle keep the original rules.
+- The bonus applies only to a victory. Defeat, campaign, skill rerolls and a new battle keep the original rules.
+- Works in co-op. Each player rolls the reward for their **own** characters on their own machine, so install the mod on every player who wants it; it does not need to be on the host for a guest to benefit.
 
 ## What changes
 
@@ -48,6 +49,10 @@ How many modifiers you actually meet is decided by the game, not by this mod: ea
 
 On high difficulties almost every enemy carries a modifier, which is where the mod shows most; on Difficulty I at low level it is a small nudge. The same numbers hold at levels 5, 10 and 15, because the roll chance is a global constant and the eligible item pool is identical once every item meets its level requirement.
 
+## Multiplayer
+
+Stolen Realm builds the post-battle item choices on each player's own machine for that player's characters, so the mod runs the same way in co-op: whoever has it installed gets the improved rolls for their own rewards, and players without it keep vanilla. Nothing is sent to the other players beyond the item the game already hands out, and a guest who joins mid-run still reads the enemy modifiers from the battle state it receives.
+
 ## Configure or remove
 
 `General.Enabled` in `BepInEx/config/com.gumatos.betterriskrewardloot.cfg` turns the bonus off. `General.Verbose` logs the defeated modifier count at each victory.
@@ -69,7 +74,8 @@ Quanto mais modificadores nos inimigos que você derrotou, melhores as opções 
 - Cada modificador **distinto** de cada inimigo conta uma vez; o mesmo modificador em dois inimigos conta duas vezes. Invocações não contam. Teto de 12 por batalha.
 - Com `n` modificadores: comuns/incomuns × máx(0,50 ; 1 − 0,05n), raros × (1 + 0,20n), lendários × (1 + 0,40n), míticos × (1 + 0,60n).
 - É multiplicador da rolagem, não garantia: nível, tabelas, Achado de Tesouro e os drops do Familiar continuam valendo. A quantidade de opções não muda.
-- Derrota, campanha, co-op e reroll de habilidade ficam como no jogo original.
+- Derrota, campanha e reroll de habilidade ficam como no jogo original.
+- Funciona em co-op: cada jogador rola a recompensa dos próprios personagens na própria máquina, então instale o mod em quem quiser o efeito — não precisa estar no host para o convidado se beneficiar.
 
 Tabela de exemplo (chance por rolagem, sem Achado de Tesouro):
 
