@@ -124,8 +124,9 @@
       "nome": "EventGoldRewardsX10",
       "publicar": true,
       "somente_nominal": true,
-      "versao_publicada": null,
-      "motivo": "Primeira publicacao 0.1.0 autorizada pelo mantenedor (30/11/2026): ouro de recompensa de evento vale 10x na Campanha e no Roguelike, com custos, perdas, XP, itens, precos de loja, loot de batalha e ouro de missao intocados. Pacote gumatos-EventGoldRewardsX10-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
+      "versao_publicada": "0.1.0",
+      "motivo": "Primeira publicacao 0.1.0 autorizada pelo mantenedor (30/11/2026): ouro de recompensa de evento vale 10x na Campanha e no Roguelike, com custos, perdas, XP, itens, precos de loja, loot de batalha e ouro de missao intocados. Pacote gumatos-EventGoldRewardsX10-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore.",
+      "publicado_em": "2026-11-30T19:31:54.700843Z"
     }
   ]
 }
