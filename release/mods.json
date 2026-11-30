@@ -119,6 +119,13 @@
       "versao_publicada": "0.1.0",
       "publicado_em": "2026-11-30T17:45:06.596054Z",
       "motivo": "Primeira publicacao 0.1.0 autorizada pelo mantenedor (30/11/2026): raridade da recompensa pos-vitoria escala com os modificadores dos inimigos derrotados no Roguelike solo. Pacote gumatos-BetterRiskRewardLoot-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
+    },
+    {
+      "nome": "EventGoldRewardsX10",
+      "publicar": true,
+      "somente_nominal": true,
+      "versao_publicada": null,
+      "motivo": "Primeira publicacao 0.1.0 autorizada pelo mantenedor (30/11/2026): ouro de recompensa de evento vale 10x na Campanha e no Roguelike, com custos, perdas, XP, itens, precos de loja, loot de batalha e ouro de missao intocados. Pacote gumatos-EventGoldRewardsX10-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
     }
   ]
 }

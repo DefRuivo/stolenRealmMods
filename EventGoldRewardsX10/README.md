@@ -1,21 +1,76 @@
 # Event Gold Rewards x10
 
+Every event reward that pays gold pays ten times as much. If the event would normally hand you 2,500 gold, you get 25,000 instead. The gold amount in the event text is updated to match, so the number you read is the number you receive.
+
 - **Version:** 0.1.0
-- **Game:** Stolen Realm 1.4.9 (Steam build 26878331)
-- **Requires:** BepInEx 5; no other mods required
+- **Game:** Stolen Realm, Campaign and Roguelike. Built and tested on Steam build 26878331 (1.4.9).
+- **Requires:** `BepInEx-BepInExPack-5.4.2305`. No other mod is required.
+- **BepInEx GUID:** `com.gumatos.eventgoldrewardsx10`
 
-Positive gold rewards from events in **Campaign** and **Roguelike** are multiplied by ten. If the event would normally pay 2,500 gold after party bonuses and rounding, it pays 25,000 instead. Dynamic gold reward text shows the boosted payout.
+## What it does
 
-- Event costs and gold losses keep their original amounts. Items, experience, shops, battle loot, and quest completion rewards do not change.
-- When the game itself converts an event's experience reward into gold, that gold is boosted too. The mod does not convert experience on its own.
-- The game still chooses recipients and awards the gold; the mod changes only the amount.
-- **Co-op: every player should install it.** Shared party events (`AllPartyCharacters`, e.g. Heavy Safe) are resolved by the host, so the host's install already covers the whole party. Personal events resolved on the player's own game (the gold piles, Treasure Hoard) only pay 10x to characters whose player has the mod; without it that player keeps the native amount.
-- The mod works independently of Roguelike Better Treasure: one changes event gold, the other changes Treasure equipment.
+- Multiplies the **positive gold payout of an event** by ten, after the game has applied your party's gold bonus and rounded the result up.
+- Rewrites the dynamic `[gold]` text of the event so the reward button shows the boosted amount.
+- Works in Campaign and in Roguelike, for both the shared party events and the personal gold events.
+- Does nothing else: the game still picks the recipient, validates the reward and leaves the event data itself untouched, so a reloaded save reads the same event it always did.
 
-Import the ZIP as a local mod, or place the DLL in `BepInEx/plugins/EventGoldRewardsX10/`. To disable, remove the plugin or set `General.Enabled = false` and restart. Gold already awarded is not removed.
+## Examples measured in game
+
+Level 1 character, no gold bonus. These are real payouts read from the running game, not estimates:
+
+```
+Event                                    Event pays   With this mod
+Large Pile of Gold (personal event)            1,500           15,000
+Heavy Safe (shared party event)                7,500           75,000
+```
+
+Other events that pay gold and are multiplied the same way, with the amount the game authored for them (some events scale their reward with island level, so your run can differ):
+
+```
+Small Pile of Gold                                  175
+Pile of Gold                                        600
+Unidentified Remains (Search)                       300
+Shrine to the Seraph (Steal)                      1,000
+Ogre Debt Collector Battle Victory (Loot)         1,800
+Treasure Hoard                                   14,000
+```
+
+## What does not change
+
+- **Costs and losses.** `Shrine to the Seraph` still asks 100 gold to donate and `Ogre Debt Collector` still charges 4,500 to pay him off.
+- **Experience, items and shop prices.** Only gold that comes out of an event reward is scaled.
+- **Battle and quest payouts.** Gold from finishing a battle or a quest keeps its native amount; the mod scales the event reward only.
+- **How much you get.** The mod changes the amount, never the number of rewards, the recipients or the eligibility rules.
+
+## Multiplayer
+
+Tested in solo runs (Campaign and Roguelike). The code has no host-only gate, but the game resolves the two kinds of event differently, so the practical rule is:
+
+- **Shared party events** (`AllPartyCharacters`, e.g. `Heavy Safe`) are resolved by the **host**. With the mod on the host, the whole party receives the boosted payout.
+- **Personal events** (the gold piles, `Treasure Hoard`) are resolved on **each player's own game**. A player without the mod keeps the native amount on their own characters.
+
+So install it on **every player** for a consistent run. A two-player session with real Steam peers has not been tested by the author yet; the solo runs cover both code paths the game uses.
+
+## Configure or remove
+
+- `General.Enabled` in `BepInEx/config/com.gumatos.eventgoldrewardsx10.cfg` turns the mod off without uninstalling.
+- `General.Verbose` logs each event payout it boosts, which is useful when checking a specific event.
+
+To uninstall, close the game and delete `BepInEx/plugins/EventGoldRewardsX10/`. Gold you already received stays in your save; there is no migration.
+
+## Build from source
+
+Use the Stolen Realm references in the local `lib/` folder and build Release without deploying:
+
+```sh
+dotnet build EventGoldRewardsX10/EventGoldRewardsX10.csproj -c Release -p:DeployToBepInEx=false
+```
 
 ## Português (Brasil)
 
-O ouro recebido como recompensa de eventos na **Campanha** e no **Roguelike** vale **10×** o pagamento normal: **2.500 → 25.000**. Compras, taxas, perdas, XP, itens e recompensas de batalha ou conclusão de missão não mudam.
+Todo evento que dá ouro como recompensa passa a dar **dez vezes** mais: 2.500 vira 25.000, e o valor mostrado no texto do evento é atualizado junto.
 
-Em **co-op**, todos devem instalar: eventos de party são resolvidos pelo host, mas as pilhas de ouro e o baú do Treasure são resolvidos no jogo de cada jogador.
+- Vale para Campanha e Roguelike; o bônus de ouro da party continua sendo aplicado antes da multiplicação.
+- **Não muda** custos nem perdas (doar 100 ou pagar 4.500 continuam iguais), XP, itens, preços de loja, loot de batalha e ouro de conclusão de missão.
+- Exemplos medidos no jogo, nível 1, sem bônus de ouro: pilha grande de ouro **1.500 → 15.000**; `Heavy Safe` **7.500 → 75.000**.
+- **Co-op:** eventos de party são resolvidos pelo host; pilhas de ouro e baú do Treasure são resolvidos no jogo de cada jogador — instale em todos.
