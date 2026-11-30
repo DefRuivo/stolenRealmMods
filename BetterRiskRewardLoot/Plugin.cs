@@ -9,7 +9,7 @@ namespace BetterRiskRewardLoot;
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Guid = "com.gumatos.betterriskrewardloot";
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
 
     private void Awake()
     {

@@ -1,9 +1,9 @@
 # Better Risk Reward Loot
 
-The harder the fight, the better the loot. This mod reads how many modifiers the enemies you defeated were carrying and uses that number to tilt the post-battle item rolls in solo Roguelike: the more modifiers, the better the odds of Rare, Legendary and Mythic items, and the lower the odds of Common and Uncommon ones.
+The harder the fight, the better the loot. This mod reads how many modifiers the enemies you defeated were carrying and uses that number to tilt the post-battle item rolls in Roguelike: the more modifiers, the better the odds of Rare, Legendary and Mythic items, and the lower the odds of Common and Uncommon ones.
 
-- **Version:** 0.1.0
-- **Game:** Stolen Realm, Roguelike mode, solo and co-op. Built and tested on Steam build 26878331 (1.4.9).
+- **Version:** 0.1.1
+- **Game:** Stolen Realm, Roguelike mode, solo and co-op. Built for Steam build 26878331 (1.4.9).
 - **Requires:** `BepInEx-BepInExPack-5.4.2305`. No other mod is required.
 - **BepInEx GUID:** `com.gumatos.betterriskrewardloot`
 
@@ -11,7 +11,7 @@ The harder the fight, the better the loot. This mod reads how many modifiers the
 
 - Each **distinct** modifier on a defeated enemy counts once; the same modifier on two different enemies counts twice.
 - Summons do not count, and neither do enemies that left the battlefield without rewards.
-- The count is capped at **12** per battle.
+- There is no cap in the reward calculation: an enemy with 16 distinct modifiers contributes all 16, and the total also grows across enemies.
 - The bonus applies only to a victory. Defeat, campaign, skill rerolls and a new battle keep the original rules.
 - Works in co-op. Each player rolls the reward for their **own** characters on their own machine, so install the mod on every player who wants it; it does not need to be on the host for a guest to benefit.
 
@@ -24,7 +24,7 @@ With `n` modifiers, the chance of each rarity roll is multiplied by:
 - **Legendary:** `1 + 0.40n`
 - **Mythic:** `1 + 0.60n`
 
-These are multipliers on the individual roll chance, not percentage points and not a guarantee. Level requirements, item pools, Treasure Find, and the boss and Mischievous Familiar tables keep working exactly as before. The mod does not add reward slots and does not change how many items you get.
+These are multipliers on individual rolls, not percentage points or the odds of seeing a rarity among all offered items. A roll chance cannot exceed 100%. Level requirements, item pools, Treasure Find, and the boss and Mischievous Familiar tables keep working exactly as before. The mod does not add reward slots or change how many items you get.
 
 ## Example: what the roll looks like
 
@@ -38,7 +38,9 @@ Modifiers   Scenario                          Common  Uncommon   Rare  Legendary
 6           Difficulty III+, 6 enemies        3.50%     3.50%  2.20%      0.68%  0.23%
 9           Difficulty III+ with a super      2.75%     2.75%  2.80%      0.92%  0.32%
             elite (3 modifiers on one enemy)
-12          mod cap                           2.50%     2.50%  3.40%      1.16%  0.41%
+12          12 modifiers in total             2.50%     2.50%  3.40%      1.16%  0.41%
+16          16 modifiers in total             2.50%     2.50%  4.20%      1.48%  0.53%
+32          32 modifiers in total             2.50%     2.50%  7.40%      2.76%  1.01%
 ```
 
 How many modifiers you actually meet is decided by the game, not by this mod: each battle has a modifier budget of `(level curve + difficulty bonus)` percent of its enemy points, and a normal enemy carries at most one modifier. Measured in 1.4.9:
@@ -69,11 +71,11 @@ dotnet build BetterRiskRewardLoot/BetterRiskRewardLoot.csproj -c Release -p:Depl
 
 ## Português (Brasil)
 
-Quanto mais modificadores nos inimigos que você derrotou, melhores as opções de item depois da vitória no Roguelike solo.
+Quanto mais modificadores nos inimigos que você derrotou, maior a chance de opções mais raras depois da vitória no Roguelike.
 
-- Cada modificador **distinto** de cada inimigo conta uma vez; o mesmo modificador em dois inimigos conta duas vezes. Invocações não contam. Teto de 12 por batalha.
+- Cada modificador **distinto** de cada inimigo elegível conta uma vez; o mesmo modificador em dois inimigos conta duas vezes. Invocações não contam. Não há teto na contagem por inimigo nem por batalha, e o mod não altera quantos modificadores o jogo gera.
 - Com `n` modificadores: comuns/incomuns × máx(0,50 ; 1 − 0,05n), raros × (1 + 0,20n), lendários × (1 + 0,40n), míticos × (1 + 0,60n).
-- É multiplicador da rolagem, não garantia: nível, tabelas, Achado de Tesouro e os drops do Familiar continuam valendo. A quantidade de opções não muda.
+- É multiplicador da chance por rolagem (até 100%), não garantia de ver uma raridade na tela. Nível, tabelas, Achado de Tesouro e os drops do Familiar continuam valendo. A quantidade de opções não muda.
 - Derrota, campanha e reroll de habilidade ficam como no jogo original.
 - Funciona em co-op: cada jogador rola a recompensa dos próprios personagens na própria máquina, então instale o mod em quem quiser o efeito — não precisa estar no host para o convidado se beneficiar.
 
@@ -86,7 +88,9 @@ Modificadores  Cenário                            Comum  Incomum   Raro  Lendá
 5              Dificuldade II, 6 inimigos         3,75%    3,75%  2,00%     0,60%  0,20%
 6              Dificuldade III+, 6 inimigos       3,50%    3,50%  2,20%     0,68%  0,23%
 9              Dificuldade III+ com super elite   2,75%    2,75%  2,80%     0,92%  0,32%
-12             teto do mod                        2,50%    2,50%  3,40%     1,16%  0,41%
+12             12 modificadores no total          2,50%    2,50%  3,40%     1,16%  0,41%
+16             16 modificadores no total          2,50%    2,50%  4,20%     1,48%  0,53%
+32             32 modificadores no total          2,50%    2,50%  7,40%     2,76%  1,01%
 ```
 
 No jogo, quantos modificadores aparecem é decidido pelo próprio Stolen Realm: a batalha tem um orçamento de `(curva de nível + bônus da dificuldade)` por cento dos pontos, e cada inimigo normal carrega no máximo um. Medido na 1.4.9: curva de 0% no nível 1 e **35% do nível 4 em diante**; dificuldade I **+0%**, II **+50%**, III em diante **+100%**. Super elite carrega 3; uber boss puxa 3 do próprio pool. Os mesmos números valem nos níveis 5, 10 e 15.

@@ -1,8 +1,8 @@
 {
   "name": "BetterRiskRewardLoot",
-  "version_number": "0.1.0",
+  "version_number": "0.1.1",
   "website_url": "https://github.com/DefRuivo/stolenRealmMods/tree/main/BetterRiskRewardLoot",
-  "description": "Defeat enemies with modifiers in solo Roguelike to improve the rarity of post-battle item choices. More modifiers favor Rare, Legendary, and Mythic items over Common and Uncommon ones.",
+  "description": "Defeat enemies with modifiers in Roguelike to improve post-battle item rarity. All eligible modifiers count, with no cap per enemy or battle.",
   "dependencies": ["BepInEx-BepInExPack-5.4.2305"],
   "categories": ["mods"],
   "extra": { "author": "gumatos" }

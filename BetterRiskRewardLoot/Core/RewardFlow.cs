@@ -26,15 +26,14 @@ internal sealed class RefComparer : IEqualityComparer<object>
 internal sealed class AffixCounter
 {
     private readonly HashSet<object> enemies = new HashSet<object>(RefComparer.Instance);
-    internal int Total { get; private set; }
+    internal long Total { get; private set; }
     internal void Add(object actor, IEnumerable<Guid> affixes)
     {
-        if (actor == null || affixes == null || Total >= AffixCurve.MaxAffixes || !enemies.Add(actor)) return;
+        if (actor == null || affixes == null || !enemies.Add(actor)) return;
         var unique = new HashSet<Guid>();
         foreach (Guid affix in affixes)
         {
-            if (affix == Guid.Empty || !unique.Add(affix)) continue;
-            if (++Total == AffixCurve.MaxAffixes) break;
+            if (affix != Guid.Empty && unique.Add(affix)) ++Total;
         }
     }
 }
@@ -43,11 +42,11 @@ internal sealed class RewardFlow
 {
     internal sealed class Victory
     {
-        internal readonly int Affixes;
+        internal readonly long Affixes;
         internal readonly HashSet<object> Eligible = new HashSet<object>(RefComparer.Instance);
-        internal Victory(int affixes, IEnumerable<object> recipients)
+        internal Victory(long affixes, IEnumerable<object> recipients)
         {
-            Affixes = Math.Min(AffixCurve.MaxAffixes, affixes);
+            Affixes = affixes;
             foreach (object recipient in recipients) if (recipient != null) Eligible.Add(recipient);
         }
     }
@@ -71,7 +70,7 @@ internal sealed class RewardFlow
     internal bool IsAwaiting(BattleIdentity context, object observedBattle) => awaitingResult &&
         identity.Matches(context) && ReferenceEquals(battle, observedBattle);
 
-    internal Victory Finish(BattleIdentity context, object battle, bool won, int affixes, IEnumerable<object> recipients)
+    internal Victory Finish(BattleIdentity context, object battle, bool won, long affixes, IEnumerable<object> recipients)
     {
         if (!IsAwaiting(context, battle)) return null;
         awaitingResult = false;
@@ -94,7 +93,7 @@ internal sealed class RewardFlow
         return true;
     }
 
-    internal int CountFor(BattleIdentity context, object character, object entry) =>
+    internal long CountFor(BattleIdentity context, object character, object entry) =>
         granted != null && identity.Matches(context) && entry != null &&
         entries.TryGetValue(entry, out object recipient) && ReferenceEquals(recipient, character) ? granted.Affixes : 0;
 

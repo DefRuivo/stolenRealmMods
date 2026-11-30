@@ -90,6 +90,20 @@ internal static partial class Tests
 
     static partial void AddAdapterTests(Dictionary<string, Action> tests)
     {
+        tests.Add("one-enemy-with-sixteen-affixes-boosts-the-native-reward", () => {
+            var f = new Fixture();
+            Equal(4.2f, f.Offer(Earn(f, 16)));
+        });
+        tests.Add("enemies-after-the-old-limit-still-contribute-to-the-native-reward", () => {
+            var f = new Fixture(); f.Start(16);
+            var second = new Character { IsAI = true, TeamIndex = 1, IsDead = true };
+            second.EnemyMods.Add(new EnemyMod { Guid = GameLogic.instance.Enemies[0].EnemyMods[0].Guid });
+            GameLogic.instance.Enemies.Add(second);
+            CharacterLevelUpInfo earned = null;
+            var seq = f.Result(true, EnqueueAfterWait(() => earned = f.Append()));
+            Must(seq.MoveNext() && !seq.MoveNext(), "native result finishes");
+            Equal(4.4f, f.Offer(earned));
+        });
         tests.Add("native-queue-coroutine-scopes-victory", () => {
             var f = new Fixture(); f.Start(6); CharacterLevelUpInfo earned = null;
             var seq = f.Result(true, EnqueueAfterWait(() => earned = f.Append(count: 2)));

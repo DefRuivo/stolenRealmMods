@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Remove the 12-modifier limit from the reward calculation. Every distinct modifier on a defeated, eligible enemy counts, with no cap per enemy or battle.
+- Keep the same rarity multipliers and item slots. The mod does not change how many modifiers enemies spawn with.
+
 ## 0.1.0
 
 - First release. Scale post-victory item rarity in solo Roguelike by the modifiers carried by the enemies you defeated.

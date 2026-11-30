@@ -85,7 +85,7 @@ internal static class BattleHooks
                 Flow.Begin(identity, key);
                 if (!Flow.IsAwaiting(identity, key)) return;
             }
-            int n = victory && roguelikeCharactersToLevel != null && roguelikeCharactersToLevel.Count != 0 ? CountAffixes(game) : 0;
+            long n = victory && roguelikeCharactersToLevel != null && roguelikeCharactersToLevel.Count != 0 ? CountAffixes(game) : 0;
             var ticket = Flow.Finish(identity, key, victory, n, roguelikeCharactersToLevel);
             if (ticket == null) return;
             RuntimeStatus.Detail("BRRL: victoria com afixos=" + ticket.Affixes);
@@ -94,14 +94,13 @@ internal static class BattleHooks
         catch (Exception ex) { Flow.Clear(); RuntimeStatus.Fault(ex); }
     }
 
-    private static int CountAffixes(GameLogic game)
+    private static long CountAffixes(GameLogic game)
     {
         var counter = new AffixCounter();
         foreach (var enemy in game.RewardedKills())
         {
             if (enemy == null || enemy.TeamIndex != 1 || enemy.IsSummon || enemy.CharacterType != CharacterType.Normal) continue;
             counter.Add(enemy, AffixIds(enemy.EnemyMods));
-            if (counter.Total >= AffixCurve.MaxAffixes) break;
         }
         return counter.Total;
     }
@@ -179,7 +178,7 @@ internal static class BattleHooks
     internal static Exception AfterWindow(Exception __exception, IDisposable __state)
     { __state?.Dispose(); return __exception; }
 
-    internal static int AffixesFor(RoguelikeManager manager, Character recipient)
+    internal static long AffixesFor(RoguelikeManager manager, Character recipient)
     {
         var window = LocalScope<Window>.Current;
         if (window == null || !ReferenceEquals(window.Manager, manager) || !ReferenceEquals(window.Entry.Character, recipient)) return 0;
@@ -197,16 +196,16 @@ internal static class RarityHooks
 {
     private sealed class RollContext
     {
-        internal readonly int Affixes;
+        internal readonly long Affixes;
         internal readonly bool Boss;
-        internal RollContext(int affixes, bool boss) { Affixes = affixes; Boss = boss; }
+        internal RollContext(long affixes, bool boss) { Affixes = affixes; Boss = boss; }
     }
     private sealed class PersonalRoll { internal static readonly PersonalRoll Marker = new PersonalRoll(); }
 
     // This replacement call is inside PopulateItemChoices, before it merges special/familiar drops.
     internal static List<Item> ItemChoices(RoguelikeManager manager, int level, Character recipient, CharacterInfo boss)
     {
-        int count = BattleHooks.AffixesFor(manager, recipient);
+        long count = BattleHooks.AffixesFor(manager, recipient);
         if (count == 0 && LocalScope<RollContext>.Current == null) return manager.GetItemChoices(level, recipient, boss);
         var context = count == 0 ? null : new RollContext(count, boss != null);
         using (LocalScope<RollContext>.Push(context)) return manager.GetItemChoices(level, recipient, boss);

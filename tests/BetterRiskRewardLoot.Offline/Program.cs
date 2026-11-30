@@ -30,11 +30,19 @@ internal static partial class Tests
                 Equal(-1f, AffixCurve.Weight(LootRank.Rare, -1f, 12));
                 Must(float.IsNaN(AffixCurve.Weight(LootRank.Rare, float.NaN, 12)), "NaN unchanged");
             },
-            ["cap-and-fallback-weights"] = () => {
+            ["rarity-rolls-keep-scaling-past-the-old-count-cap"] = () => {
+                Equal(3.4f, AffixCurve.Roll(LootRank.Rare, 1f, 12));
+                Equal(4.2f, AffixCurve.Roll(LootRank.Rare, 1f, 16));
+                Equal(1.48f, AffixCurve.Roll(LootRank.Legendary, 0.2f, 16));
+                Equal(0.53f, AffixCurve.Roll(LootRank.Mythic, 0.05f, 16));
+                Equal(1.01f, AffixCurve.Roll(LootRank.Mythic, 0.05f, 32));
+            },
+            ["roll-ceiling-and-common-floor-do-not-cap-rare-weights"] = () => {
                 Equal(100f, AffixCurve.Roll(LootRank.Mythic, 50f, 90));
-                Equal(410f, AffixCurve.Weight(LootRank.Mythic, 50f, 90));
+                Equal(2750f, AffixCurve.Weight(LootRank.Mythic, 50f, 90));
                 Equal(2.5f, AffixCurve.Weight(LootRank.Common, 5f, 90));
-                Equal(0.41f, AffixCurve.Roll(LootRank.Mythic, 0.05f, int.MaxValue));
+                Equal(2.5f, AffixCurve.Roll(LootRank.Uncommon, 5f, int.MaxValue));
+                Equal(100f, AffixCurve.Roll(LootRank.Mythic, 0.05f, int.MaxValue));
             },
             ["exact-native-world-tags"] = () => {
                 Must(AffixCurve.TryWorldRank("Global Rare", out var rarity) && rarity == LootRank.Rare, "native world tag");

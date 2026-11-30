@@ -14,10 +14,25 @@ internal static partial class Tests
             c.Add(b, new[] { guid });
             Must(c.Total == 3, "expected two unique on A and one on B; duplicate actor ignored");
         });
-        tests.Add("affix-count-is-bounded", () => {
+        tests.Add("all-distinct-affixes-count-even-past-twelve-on-one-enemy", () => {
             var c = new AffixCounter();
-            for (int i = 0; i < 15; i++) c.Add(new object(), new[] { Guid.NewGuid() });
-            Must(c.Total == 12, "count saturates once");
+            var mods = new List<Guid>();
+            for (int i = 0; i < 16; i++) mods.Add(Guid.NewGuid());
+            mods.Add(mods[15]); mods.Add(Guid.Empty);
+            var first = new object();
+            c.Add(first, mods);
+            Must(c.Total == 16, "all 16 distinct affixes on a single enemy count");
+            c.Add(first, mods);
+            c.Add(new object(), mods);
+            Must(c.Total == 32, "same affixes on another eligible enemy count again");
+        });
+        tests.Add("victory-carries-the-full-affix-count-into-the-reward", () => {
+            var flow = new RewardFlow(); var key = Identity(); var battle = new object();
+            var actor = new object(); var entry = new object();
+            flow.Begin(key, battle);
+            var ticket = flow.Finish(key, battle, true, 32, new[] { actor });
+            Must(ticket != null && flow.Bind(key, ticket, actor, entry), "reward binds");
+            Must(flow.CountFor(key, actor, entry) == 32, "ticket keeps all 32 affixes");
         });
         tests.Add("victory-tags-only-the-exact-entry", () => {
             var flow = new RewardFlow(); var key = Identity(); var battle = new object();

@@ -6,11 +6,9 @@ internal enum LootRank { Common, Uncommon, Rare, Legendary, Mythic }
 
 internal static class AffixCurve
 {
-    internal const int MaxAffixes = 12;
-
-    private static double Factor(LootRank rarity, int affixes)
+    private static double Factor(LootRank rarity, long affixes)
     {
-        int n = Math.Min(MaxAffixes, Math.Max(0, affixes));
+        long n = Math.Max(0L, affixes);
         return rarity switch
         {
             LootRank.Common or LootRank.Uncommon => Math.Max(0.50d, 1d - 0.05d * n),
@@ -21,13 +19,13 @@ internal static class AffixCurve
         };
     }
 
-    internal static float Weight(LootRank rarity, float native, int affixes) =>
+    internal static float Weight(LootRank rarity, float native, long affixes) =>
         Scale(rarity, native, affixes, float.MaxValue);
 
-    internal static float Roll(LootRank rarity, float native, int affixes) =>
+    internal static float Roll(LootRank rarity, float native, long affixes) =>
         Scale(rarity, native, affixes, 100f);
 
-    private static float Scale(LootRank rarity, float native, int affixes, float ceiling)
+    private static float Scale(LootRank rarity, float native, long affixes, float ceiling)
     {
         if (!(native > 0f) || float.IsInfinity(native)) return native;
         double factor = Factor(rarity, affixes);
