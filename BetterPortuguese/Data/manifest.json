@@ -5,18 +5,18 @@
   "files": [
     {
       "path": "correcoes.diff.json",
-      "bytes": 1080314,
-      "sha256": "68f2b7f7571bfad444ecc9b27f9cb7d23dff3c60543f4da809b01177ced72679"
+      "bytes": 1078581,
+      "sha256": "18fae2884686cff79c3745068f08edf28ae51c4402d0a342c40ac2487bf6a338"
     },
     {
       "path": "pendencias.json",
-      "bytes": 4581581,
-      "sha256": "778e0f9e0d269b15802ab620a18a5ffec1768aeb761428bbd0de75d66fb6dfaf"
+      "bytes": 4582791,
+      "sha256": "62a63e18abe20df66db1cbb5778fb814e4f193ebc5045c40b5f0e9af8c300484"
     },
     {
       "path": "pt-BR.corrigido.json",
-      "bytes": 5549429,
-      "sha256": "2c50e71cbb52eb35b8011ea0925cc3321c1b3e519d846abd2b6d120e17e957a5"
+      "bytes": 5549426,
+      "sha256": "e2bdab30c6b3f65bd33d77aec06cf57cdfea745f55d9fd2e7ede5f7e232ee118"
     },
     {
       "path": "pt-BR.mods.json",
@@ -25,8 +25,8 @@
     },
     {
       "path": "pt-BR.original.json",
-      "bytes": 4814602,
-      "sha256": "80d48629b6f0d6681badee323ee97201d7c445876e9d9d17a6ae0dadab9f2224"
+      "bytes": 4815512,
+      "sha256": "77f2074202de0a2a4110372c8b06b9019c5251519b9917a1f54774d98bb51937"
     },
     {
       "path": "upstream.BP3.manifest.json",
@@ -38,7 +38,7 @@
     "gameRecords": 9095,
     "portugueseKeys": 9090,
     "manualRecords": 2,
-    "changedKeys": 1918,
+    "changedKeys": 1913,
     "approvedModRecords": 177
   },
   "limits": [
@@ -57,6 +57,7 @@
     "BP-STACK-1: owner-approved stack vocabulary pilha -> acumulo in every tooltip/event that means a STACK of effect; 1412 unique changed keys. Retificacao: 7 physical piles (Pile of Gold x3, pile of maps, shimmering pile of treasure, pile of ash) reverted to \"pilha\" and the masculine participle fixed in LANG-05591/LANG-05592 (\"Um acumulo e aplicado\") and LANG-03153/LANG-03154 (\"Cada acumulo de Calor aplicado\"); exceptions LANG-00891 (coin pile) and LANG-06885 (verb Empilhar) untouched. R1 review: dataset files rewritten with LF (repo norm) after the CRLF churn.",
     "BP-WORD-1: owner-approved rewording of stack lines (8 keys); 1412 unique changed keys",
     "BP-CTX-1: owner-approved contextual PT-BR review (attributes/party/turn/Bard) - 55 field edits + 1 re-added entry, 4 previously approved keys re-approved under t_ce680634; 31 beta-1.4.9 keys pending snapshot refresh",
-    "BP-FINAL: owner-approved contextual review of the whole catalogue on build 26878331 - 432 applied proposals (424 value edits, 8 entries re-added) plus the 3 owner nomenclature decisions (Imp=Diabrete, Timber Wolf=Lobo Cinzento, Dire=Atroz, Reroll=Rerolar); 1464 prior changed keys preserved"
+    "BP-FINAL: owner-approved contextual review of the whole catalogue on build 26878331 - 432 applied proposals (424 value edits, 8 entries re-added) plus the 3 owner nomenclature decisions (Imp=Diabrete, Timber Wolf=Lobo Cinzento, Dire=Atroz, Reroll=Rerolar); 1464 prior changed keys preserved",
+    "BP1411-01: base PT-BR reextraída da build 27153428 (jogo 1.4.11); 14 chaves nativas novas e 0 removidas ante 26878331; 4 valores nativos alterados (LANG-05108 Máx., LANG-05220 Ímpeto II, LANG-05221 Ímpeto III, LANG-06969 Tempestade I); 5 deltas absorvidos pelo nativo (05106, 05198, 05220, 06969) ou mantidos como pendência editorial para BP1411-03 (07118); Max mantém a correção aprovada Máximo com before atualizado; 1913 chaves corrigidas"
   ]
 }

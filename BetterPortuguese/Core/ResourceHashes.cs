@@ -2,12 +2,12 @@ using System.Collections.Generic;
 namespace BetterPortuguese.Core;
 public static class ResourceHashes {
 public static readonly IReadOnlyDictionary<string,string> Expected = new Dictionary<string,string> {
- { "correcoes.diff.json", "68f2b7f7571bfad444ecc9b27f9cb7d23dff3c60543f4da809b01177ced72679" },
- { "manifest.json", "fb2f92a83aa06d52f4a4e467f3965f5448001f78262d0238ffc28853921c1851" },
- { "pendencias.json", "778e0f9e0d269b15802ab620a18a5ffec1768aeb761428bbd0de75d66fb6dfaf" },
- { "pt-BR.corrigido.json", "2c50e71cbb52eb35b8011ea0925cc3321c1b3e519d846abd2b6d120e17e957a5" },
+ { "correcoes.diff.json", "18fae2884686cff79c3745068f08edf28ae51c4402d0a342c40ac2487bf6a338" },
+ { "manifest.json", "62b12a3f6a60a773b6da6de4137fa3c6681a3aee7ff78b5ffa1ebf2c06d78dac" },
+ { "pendencias.json", "62a63e18abe20df66db1cbb5778fb814e4f193ebc5045c40b5f0e9af8c300484" },
+ { "pt-BR.corrigido.json", "e2bdab30c6b3f65bd33d77aec06cf57cdfea745f55d9fd2e7ede5f7e232ee118" },
  { "pt-BR.mods.json", "4310f52c22e08bc2e443a5db77984a6b86f346543b14074d1d5daa185cd20c6b" },
- { "pt-BR.original.json", "80d48629b6f0d6681badee323ee97201d7c445876e9d9d17a6ae0dadab9f2224" },
+ { "pt-BR.original.json", "77f2074202de0a2a4110372c8b06b9019c5251519b9917a1f54774d98bb51937" },
  { "upstream.BP3.manifest.json", "2f9e7d57198881d1c2ec31b3332cdbe7e9162d24b34b5a7665299e61888c870e" },
 };
 }

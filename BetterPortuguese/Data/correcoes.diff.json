@@ -12522,25 +12522,6 @@
   },
   {
     "operation": "addEntry",
-    "id": "LANG-05106",
-    "key": "Materials",
-    "entryIndex": 0,
-    "before": [],
-    "after": {
-      "Value": "Materiais",
-      "Key": "Materials",
-      "TranslatorKey": null,
-      "Feminine": null,
-      "Masculine": null,
-      "Neutral": null,
-      "LanguageGender": 0,
-      "CanBeGendered": false,
-      "NeedsGenderInfo": false
-    },
-    "approvalTaskId": "t_71e4b22a"
-  },
-  {
-    "operation": "addEntry",
     "id": "LANG-05140",
     "key": "Meet Lousiana Sloans in Riverkin to retrieve the Treasure of Moltendunn.",
     "entryIndex": 0,
@@ -12681,25 +12662,6 @@
     "after": {
       "Value": "Minas",
       "Key": "Mines",
-      "TranslatorKey": null,
-      "Feminine": null,
-      "Masculine": null,
-      "Neutral": null,
-      "LanguageGender": 0,
-      "CanBeGendered": false,
-      "NeedsGenderInfo": false
-    },
-    "approvalTaskId": "t_71e4b22a"
-  },
-  {
-    "operation": "addEntry",
-    "id": "LANG-05198",
-    "key": "Misc",
-    "entryIndex": 0,
-    "before": [],
-    "after": {
-      "Value": "Diversos",
-      "Key": "Misc",
       "TranslatorKey": null,
       "Feminine": null,
       "Masculine": null,
@@ -15740,25 +15702,6 @@
     "after": {
       "Value": "Vara de Cristal do Invocador de",
       "Key": "Summoner's Crystal Rod of",
-      "TranslatorKey": null,
-      "Feminine": null,
-      "Masculine": null,
-      "Neutral": null,
-      "LanguageGender": 0,
-      "CanBeGendered": false,
-      "NeedsGenderInfo": false
-    },
-    "approvalTaskId": "t_71e4b22a"
-  },
-  {
-    "operation": "addEntry",
-    "id": "LANG-07118",
-    "key": "Summoning",
-    "entryIndex": 0,
-    "before": [],
-    "after": {
-      "Value": "Invocação",
-      "Key": "Summoning",
       "TranslatorKey": null,
       "Feminine": null,
       "Masculine": null,
@@ -23691,17 +23634,8 @@
     "key": "Max",
     "entryIndex": 0,
     "field": "Value",
-    "before": "Max",
+    "before": "Máx.",
     "after": "Máximo",
-    "approvalTaskId": "t_15176486"
-  },
-  {
-    "id": "LANG-05220",
-    "key": "Momentum II",
-    "entryIndex": 0,
-    "field": "Value",
-    "before": "Momentum II",
-    "after": "Ímpeto II",
     "approvalTaskId": "t_15176486"
   },
   {
@@ -23748,15 +23682,6 @@
     "before": "Algumas das habilidades de [character name's] foram atribuídas a diferentes <color=#CBB396>Níveis</color> na árvore de habilidades, desencadeando um <color=#CBB396>Recálculo</color> dos requisitos de habilidade.\n\nQuaisquer habilidades cujos requisitos não forem atendidos serão removidas e terão seus pontos reembolsados.",
     "after": "Algumas habilidades de [character name's] mudaram de <color=#CBB396>Níveis</color> na árvore de habilidades, acionando um <color=#CBB396>Recálculo</color> dos requisitos de habilidade.\n\nHabilidades que não atenderem aos requisitos serão removidas e terão seus pontos reembolsados.",
     "approvalTaskId": "t_4da3d8a7"
-  },
-  {
-    "id": "LANG-06969",
-    "key": "Stormbringer I",
-    "entryIndex": 0,
-    "field": "Value",
-    "before": "Stormbringer I",
-    "after": "Tempestade I",
-    "approvalTaskId": "t_15176486"
   },
   {
     "id": "LANG-07182",

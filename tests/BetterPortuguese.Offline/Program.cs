@@ -141,7 +141,7 @@ internal static class Program
         Test("TokenGuard rejects tag substitution",()=>{
             Reject(()=>TokenGuard.Check("<gold>","<incr>"));
         });
-        Test("9090/8097/1286/5 lossless corpus",()=>{Check(real.Original.Records.Values.Count(r=>r.PresentInSource)==9090); Check(real.Original.Records.Values.Sum(r=>r.Entries?.Count??0)==8097); Check(real.Original.Records.Values.Count(r=>r.Entries?.Count==0)==1286); Check(real.Original.Records.Values.Count(r=>r.Entries==null)==5);});
+        Test("9090/8100/1283/5 lossless corpus",()=>{Check(real.Original.Records.Values.Count(r=>r.PresentInSource)==9090); Check(real.Original.Records.Values.Sum(r=>r.Entries?.Count??0)==8100); Check(real.Original.Records.Values.Count(r=>r.Entries?.Count==0)==1283); Check(real.Original.Records.Values.Count(r=>r.Entries==null)==5);});
         Test("versioned BT mod registry",()=>Check(Res.LoadMods(typeof(Program).Assembly).Count==177));
         Test("embedded corruption fails SHA and preserves base",()=>{
             using var module=ModuleDefinition.ReadModule(Path.Combine(repo,"BetterPortuguese/bin/Release/netstandard2.1/BetterPortuguese.dll"));

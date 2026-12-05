@@ -110785,5 +110785,40 @@
     ],
     "proposalIndices": [],
     "hasEditorialDivergence": false
+  },
+  {
+    "id": "LANG-07118",
+    "key": "Summoning",
+    "field": "entries",
+    "entryIndex": null,
+    "gateTaskId": "t_d2df6653",
+    "gate": "BP1411-03",
+    "reason": "Termo do afixo Summoning (nativo Invocador x proposta histórica Invocação) depende do uso aprovado em BP1411-03; nativo preservado nesta reconciliação, sem override.",
+    "route": "GetLocalizationEntryList",
+    "englishText": "Summoning",
+    "status": "PENDING_BP1411_03_DECISION",
+    "categoryReferences": [
+      {
+        "source": "sources/LANG-R1/entrega02/revisao-ausencias.csv",
+        "rowIndex": 871,
+        "code": "chave_sem_traducao",
+        "reason": "Nenhum campo utilizável na lista pt-BR; pode ser chave interna/inativa, precisa de curadoria."
+      }
+    ],
+    "sourceAlerts": [
+      {
+        "codigo": "chave_sem_traducao",
+        "categoria": "ausencias",
+        "severidade": "alta",
+        "indice_entrada": null,
+        "campo": null,
+        "motivo": "Nenhum campo utilizável na lista pt-BR; pode ser chave interna/inativa, precisa de curadoria.",
+        "detalhes": {
+          "lista_vazia": true
+        }
+      }
+    ],
+    "proposalIndices": [],
+    "hasEditorialDivergence": false
   }
 ]
