@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "correcoes.diff.json",
-      "bytes": 1078581,
-      "sha256": "18fae2884686cff79c3745068f08edf28ae51c4402d0a342c40ac2487bf6a338"
+      "bytes": 1081647,
+      "sha256": "2f4580d274e50b32ea13844084e5fafbed2183e59991f9ff12babfd363d7900c"
     },
     {
       "path": "pendencias.json",
@@ -15,8 +15,8 @@
     },
     {
       "path": "pt-BR.corrigido.json",
-      "bytes": 5549426,
-      "sha256": "e51adc5ce3191533b0929e716164aec31f882ddd358f110c6a6cb1d0e6818ff5"
+      "bytes": 5554394,
+      "sha256": "3b62c6d48c0f710a7748747c58915bdc02d357411f89a923775e9c2abf48c384"
     },
     {
       "path": "pt-BR.mods.json",
@@ -25,8 +25,8 @@
     },
     {
       "path": "pt-BR.original.json",
-      "bytes": 4815512,
-      "sha256": "a0192ed0d98f1954a1a255eb799b9ff09ad777245566cb3ebf973ecadb86b9cb"
+      "bytes": 4819812,
+      "sha256": "2462afcbc3ebd61efb58a73208f39498ac52fe41919adb3952ef90c448fd861b"
     },
     {
       "path": "upstream.BP3.manifest.json",
@@ -35,10 +35,10 @@
     }
   ],
   "coverage": {
-    "gameRecords": 9095,
-    "portugueseKeys": 9090,
+    "gameRecords": 9104,
+    "portugueseKeys": 9098,
     "manualRecords": 2,
-    "changedKeys": 1913,
+    "changedKeys": 1922,
     "approvedModRecords": 177
   },
   "limits": [
@@ -58,6 +58,7 @@
     "BP-WORD-1: owner-approved rewording of stack lines (8 keys); 1412 unique changed keys",
     "BP-CTX-1: owner-approved contextual PT-BR review (attributes/party/turn/Bard) - 55 field edits + 1 re-added entry, 4 previously approved keys re-approved under t_ce680634; 31 beta-1.4.9 keys pending snapshot refresh",
     "BP-FINAL: owner-approved contextual review of the whole catalogue on build 26878331 - 432 applied proposals (424 value edits, 8 entries re-added) plus the 3 owner nomenclature decisions (Imp=Diabrete, Timber Wolf=Lobo Cinzento, Dire=Atroz, Reroll=Rerolar); 1464 prior changed keys preserved",
-    "BP1411-01: base PT-BR reextraída da build 27153428 (jogo 1.4.11); ante 26878331, união do censo +14/-0 e Odin PT-BR +12/-0 (4 listas comuns alteradas: LANG-05108 Máx., LANG-05220 Ímpeto II, LANG-05221 Ímpeto III, LANG-06969 Tempestade I); 2 adições só no AutomaticLocalization/TraditionalChinese sem lista PT-BR nem override; no censo atual, 7 listas PT-BR ausentes (null) e 1283 presentes e vazias ([]); 4 deltas absorvidos pelo nativo (05106, 05198, 05220, 06969), 1 fica como pendência editorial para BP1411-03 (07118); Max mantém a correção aprovada Máximo com before atualizado; 1913 chaves corrigidas"
+    "BP1411-01: base PT-BR reextraída da build 27153428 (jogo 1.4.11); ante 26878331, união do censo +14/-0 e Odin PT-BR +12/-0 (4 listas comuns alteradas: LANG-05108 Máx., LANG-05220 Ímpeto II, LANG-05221 Ímpeto III, LANG-06969 Tempestade I); 2 adições só no AutomaticLocalization/TraditionalChinese sem lista PT-BR nem override; no censo atual, 7 listas PT-BR ausentes (null) e 1283 presentes e vazias ([]); 4 deltas absorvidos pelo nativo (05106, 05198, 05220, 06969), 1 fica como pendência editorial para BP1411-03 (07118); Max mantém a correção aprovada Máximo com before atualizado; 1913 chaves corrigidas",
+    "BP1411-02 (t_a686ccdb), candidato offline de Forja: 8 listas nativas e 1 ausência PT-BR com ID editorial novo; 8 edições de Value e 1 addEntry; histórico BP1411-01 preservado. Sem prova em jogo."
   ]
 }

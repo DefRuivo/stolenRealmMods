@@ -166248,6 +166248,168 @@
           "NeedsGenderInfo": false
         }
       ]
+    },
+    {
+      "id": "LANG-09096",
+      "key": "Break Down",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Desmontar",
+          "Key": "Break Down",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09097",
+      "key": "Break Down [item name]",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Desmontar [item name]",
+          "Key": "Break Down [item name]",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09098",
+      "key": "Breaking Down",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Desmontagem",
+          "Key": "Breaking Down",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09099",
+      "key": "No ore, no gem, no coin will light this forge. Only what the Chaos Touched leave in the dust when they fall.",
+      "presentInSource": false,
+      "entries": [
+        {
+          "Value": "Esta forja não se acende com minério, gema ou moeda. Só com o que os Tocados pelo Caos deixam no pó ao cair.",
+          "Key": "No ore, no gem, no coin will light this forge. Only what the Chaos Touched leave in the dust when they fall.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09100",
+      "key": "Ready to break down.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Pronto para desmontar.",
+          "Key": "Ready to break down.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09101",
+      "key": "Select a [item name] below to see the rings it returns.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Selecione [item name] abaixo para ver quais anéis a desmontagem devolve.",
+          "Key": "Select a [item name] below to see the rings it returns.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09102",
+      "key": "Selected Amulet",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Amuleto selecionado",
+          "Key": "Selected Amulet",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09103",
+      "key": "What the forge joined, it can part again. [item name] is destroyed and the [count] rings it was forged from are returned.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "O que a forja uniu, ela pode separar. Desmontar [item name] consome o amuleto e devolve [count] anéis. Confira as passivas na prévia.",
+          "Key": "What the forge joined, it can part again. [item name] is destroyed and the [count] rings it was forged from are returned.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09104",
+      "key": "You carry no [item name] to break down.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Você não tem [item name] para desmontar.",
+          "Key": "You carry no [item name] to break down.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     }
   ],
   "manualRecords": [
