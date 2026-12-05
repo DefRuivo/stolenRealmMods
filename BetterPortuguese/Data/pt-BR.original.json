@@ -6,7 +6,7 @@
     "taskId": "t_30099757",
     "artifactSha256": "011c1c5042e6cc68a8386b72074e492d98515921cdd3bb7acb3ef9c72490ee3b",
     "resourcePath": "Localization/LocalizationDataPortugueseBrazil",
-    "resourcePathId": 2547158,
+    "resourcePathId": 2613247,
     "resourceAssetSha256": "4567be7d2de470d9d64cac8daa79e0f8d1075a8d707f0ff8b13092036fdce822",
     "assemblySha256": "c654257cf6499f1819e606fb07ac70a10dd804eb9329310aca0896c8df50abea",
     "canonicalMemberSha256": "21a61e1192040e520973d5bf996da3401b9e373c6322df80a5030456904ffc5c"
@@ -151494,7 +151494,7 @@
     {
       "id": "MANUAL-2558308",
       "sourceFile": "E:\\SteamLibrary\\steamapps\\common\\Stolen Realm\\Stolen Realm_Data\\resources.assets",
-      "sourcePathId": 2558308,
+      "sourcePathId": 2624475,
       "englishText": "Wishlist our new game on Steam!",
       "originalEntries": [
         {
@@ -151531,7 +151531,7 @@
     {
       "id": "MANUAL-2583822",
       "sourceFile": "E:\\SteamLibrary\\steamapps\\common\\Stolen Realm\\Stolen Realm_Data\\resources.assets",
-      "sourcePathId": 2583822,
+      "sourcePathId": 2650061,
       "englishText": "Wishlist Now!",
       "originalEntries": [
         {

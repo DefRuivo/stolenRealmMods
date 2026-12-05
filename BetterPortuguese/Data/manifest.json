@@ -16,7 +16,7 @@
     {
       "path": "pt-BR.corrigido.json",
       "bytes": 5549426,
-      "sha256": "e2bdab30c6b3f65bd33d77aec06cf57cdfea745f55d9fd2e7ede5f7e232ee118"
+      "sha256": "e51adc5ce3191533b0929e716164aec31f882ddd358f110c6a6cb1d0e6818ff5"
     },
     {
       "path": "pt-BR.mods.json",
@@ -26,7 +26,7 @@
     {
       "path": "pt-BR.original.json",
       "bytes": 4815512,
-      "sha256": "77f2074202de0a2a4110372c8b06b9019c5251519b9917a1f54774d98bb51937"
+      "sha256": "a0192ed0d98f1954a1a255eb799b9ff09ad777245566cb3ebf973ecadb86b9cb"
     },
     {
       "path": "upstream.BP3.manifest.json",
@@ -58,6 +58,6 @@
     "BP-WORD-1: owner-approved rewording of stack lines (8 keys); 1412 unique changed keys",
     "BP-CTX-1: owner-approved contextual PT-BR review (attributes/party/turn/Bard) - 55 field edits + 1 re-added entry, 4 previously approved keys re-approved under t_ce680634; 31 beta-1.4.9 keys pending snapshot refresh",
     "BP-FINAL: owner-approved contextual review of the whole catalogue on build 26878331 - 432 applied proposals (424 value edits, 8 entries re-added) plus the 3 owner nomenclature decisions (Imp=Diabrete, Timber Wolf=Lobo Cinzento, Dire=Atroz, Reroll=Rerolar); 1464 prior changed keys preserved",
-    "BP1411-01: base PT-BR reextraída da build 27153428 (jogo 1.4.11); 14 chaves nativas novas e 0 removidas ante 26878331; 4 valores nativos alterados (LANG-05108 Máx., LANG-05220 Ímpeto II, LANG-05221 Ímpeto III, LANG-06969 Tempestade I); 5 deltas absorvidos pelo nativo (05106, 05198, 05220, 06969) ou mantidos como pendência editorial para BP1411-03 (07118); Max mantém a correção aprovada Máximo com before atualizado; 1913 chaves corrigidas"
+    "BP1411-01: base PT-BR reextraída da build 27153428 (jogo 1.4.11); ante 26878331, união do censo +14/-0 e Odin PT-BR +12/-0 (4 listas comuns alteradas: LANG-05108 Máx., LANG-05220 Ímpeto II, LANG-05221 Ímpeto III, LANG-06969 Tempestade I); 2 adições só no AutomaticLocalization/TraditionalChinese sem lista PT-BR nem override; no censo atual, 7 listas PT-BR ausentes (null) e 1283 presentes e vazias ([]); 4 deltas absorvidos pelo nativo (05106, 05198, 05220, 06969), 1 fica como pendência editorial para BP1411-03 (07118); Max mantém a correção aprovada Máximo com before atualizado; 1913 chaves corrigidas"
   ]
 }
