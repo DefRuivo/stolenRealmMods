@@ -130211,7 +130211,7 @@
       "presentInSource": true,
       "entries": [
         {
-          "Value": "Invocador",
+          "Value": "Invocação",
           "Key": "Summoning",
           "TranslatorKey": null,
           "Feminine": null,
@@ -166401,6 +166401,42 @@
         {
           "Value": "Você não tem [item name] para desmontar.",
           "Key": "You carry no [item name] to break down.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09105",
+      "key": "Dispels 1 random beneficial effect from each player and summon at the start of its turn.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "No início do turno do chefe, cada adversário que possa ser alvo, incluindo as invocações dos jogadores, perde até 1 efeito visível, dissipável e não prejudicial, escolhido ao acaso. No Conselho, só um conselheiro ativa este afixo por rodada.",
+          "Key": "Dispels 1 random beneficial effect from each player and summon at the start of its turn.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09106",
+      "key": "Summons 2 random Champions every turn.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "No início do turno do chefe, invoca até 2 campeões aleatórios em hexágonos livres. No Conselho, só um conselheiro ativa este afixo por rodada.",
+          "Key": "Summons 2 random Champions every turn.",
           "TranslatorKey": null,
           "Feminine": null,
           "Masculine": null,

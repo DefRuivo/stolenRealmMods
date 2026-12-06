@@ -29606,5 +29606,32 @@
     "before": "Você não carrega nenhum [item name] para desmontar.",
     "after": "Você não tem [item name] para desmontar.",
     "approvalTaskId": "t_a686ccdb"
+  },
+  {
+    "id": "LANG-07118",
+    "key": "Summoning",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Invocador",
+    "after": "Invocação",
+    "approvalTaskId": "t_d2df6653"
+  },
+  {
+    "id": "LANG-09105",
+    "key": "Dispels 1 random beneficial effect from each player and summon at the start of its turn.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Remove 1 efeito benéfico aleatório de cada jogador e invocação no início de seu turno.",
+    "after": "No início do turno do chefe, cada adversário que possa ser alvo, incluindo as invocações dos jogadores, perde até 1 efeito visível, dissipável e não prejudicial, escolhido ao acaso. No Conselho, só um conselheiro ativa este afixo por rodada.",
+    "approvalTaskId": "t_d2df6653"
+  },
+  {
+    "id": "LANG-09106",
+    "key": "Summons 2 random Champions every turn.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Invoca 2 campeões aleatórios a cada turno.",
+    "after": "No início do turno do chefe, invoca até 2 campeões aleatórios em hexágonos livres. No Conselho, só um conselheiro ativa este afixo por rodada.",
+    "approvalTaskId": "t_d2df6653"
   }
 ]

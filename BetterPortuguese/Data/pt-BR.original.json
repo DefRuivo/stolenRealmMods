@@ -151638,6 +151638,42 @@
           "NeedsGenderInfo": false
         }
       ]
+    },
+    {
+      "id": "LANG-09105",
+      "key": "Dispels 1 random beneficial effect from each player and summon at the start of its turn.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Remove 1 efeito benéfico aleatório de cada jogador e invocação no início de seu turno.",
+          "Key": "Dispels 1 random beneficial effect from each player and summon at the start of its turn.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09106",
+      "key": "Summons 2 random Champions every turn.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Invoca 2 campeões aleatórios a cada turno.",
+          "Key": "Summons 2 random Champions every turn.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     }
   ],
   "manualRecords": [

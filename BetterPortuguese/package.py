@@ -27,7 +27,7 @@ def preflight(config='Release'):
         json.loads(path.read_text(encoding='utf-8'),object_pairs_hook=unique)
     original=json.loads((MOD/'Data/pt-BR.original.json').read_text(encoding='utf-8'))
     corrected=json.loads((MOD/'Data/pt-BR.corrigido.json').read_text(encoding='utf-8'))
-    if len(original['records'])!=9104 or len(corrected['records'])!=9104: raise ValueError('Corpus count mismatch')
+    if len(original['records'])!=9106 or len(corrected['records'])!=9106: raise ValueError('Corpus count mismatch')
     if original['variant']!='Original' or corrected['variant']!='Corrigido': raise ValueError('Wrong variant')
     if sha((REPO/'lib/Assembly-CSharp.dll').read_bytes())!=original['source']['assemblySha256']: raise ValueError('Re-extract snapshots for new game assembly')
     compiled=[p for p in MOD.rglob('*') if p.is_file() and not set(p.relative_to(MOD).parts).intersection({'bin','obj','__pycache__'}) and p.suffix in {'.cs','.csproj','.json'}]
