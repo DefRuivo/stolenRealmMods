@@ -151674,6 +151674,294 @@
           "NeedsGenderInfo": false
         }
       ]
+    },
+    {
+      "id": "LANG-09107",
+      "key": "Cannot have Swan Song or Transcendence cast on you.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Não pode ter Swan Song ou Transcendence lançados em você.",
+          "Key": "Cannot have Swan Song or Transcendence cast on you.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09108",
+      "key": "Damage and Healing (not Songs)",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Dano e Cura (não Canções)",
+          "Key": "Damage and Healing (not Songs)",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09109",
+      "key": "Only one song can play at a time.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Apenas uma música pode tocar por vez.",
+          "Key": "Only one song can play at a time.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09110",
+      "key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Dexterity</b> and <b>Reflex</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Swiftness</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Toque uma música que concede aos aliados dentro de 4 hexágonos <color=#CBB396>[0]</color> de <b>Destreza</b> e <b>Reflexo</b>.\n\nA cada turno consecutivo em que a música é tocada, você ganha uma carga de <color=#CBB396>Crescendo da Agilidade</color>, que aumenta o efeito da música em <b>5</b> por carga. Cada carga também aumenta o custo de mana da música em <color=#CBB396>[#1]</color>.",
+          "Key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Dexterity</b> and <b>Reflex</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Swiftness</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09111",
+      "key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Might</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Valor</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Toque uma música que concede aos aliados dentro de 4 hexágonos <color=#CBB396>[0]</color> de <b>Poder</b>.\n\nA cada turno consecutivo em que a música é tocada, você ganha um acúmulo de <color=#CBB396>Crescendo de Valor</color>, que aumenta o efeito da música em <b>5</b> por acúmulo. Cada acúmulo também aumenta o custo de mana da música em <color=#CBB396>[#1]</color>.",
+          "Key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Might</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Valor</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09112",
+      "key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Vitality</b>, <b>Armor</b> and <b>Magic Armor</b>, and <color=#CBB396>[0]</color>% <b>Summon Health</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Bolstering</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Toque uma canção que concede aos aliados dentro de 4 hexágonos <color=#CBB396>[0]</color> de <b>Vitalidade</b>, <b>Armadura</b> e <b>Armadura Mágica</b>, e <color=#CBB396>[0]</color>% de <b>Saúde de Invocação</b>.\n\nA cada turno consecutivo em que a canção é tocada, você ganha um acúmulo de <color=#CBB396>Crescendo de Reforço</color>, que aumenta o efeito da canção em <b>5</b> por acúmulo. Cada acúmulo também aumenta o custo de mana da canção em <color=#CBB396>[#1]</color>.",
+          "Key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Vitality</b>, <b>Armor</b> and <b>Magic Armor</b>, and <color=#CBB396>[0]</color>% <b>Summon Health</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Bolstering</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09113",
+      "key": "Play a song healing allies within 4 hexes for *0.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Recovery</color>, which increases the song's effect by *1 per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#0]</color>.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Toque uma música que cura aliados dentro de 4 hexágonos por *0.\n\nA cada turno consecutivo em que a música é tocada, você ganha uma carga de <color=#CBB396>Crescendo da Recuperação</color>, que aumenta o efeito da música em *1 por carga. Cada carga também aumenta o custo de mana da música em <color=#CBB396>[#0]</color>.",
+          "Key": "Play a song healing allies within 4 hexes for *0.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Recovery</color>, which increases the song's effect by *1 per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#0]</color>.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09114",
+      "key": "Play a song making you and allies within 4 hexes explode with music whenever you act, dealing *0 physical damage within 3 hexes.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Refrain</color>, which increases the song's effect by *1 per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Toque uma música que faz você e aliados dentro de 4 hexágonos explodirem com música sempre que agirem, causando *0 de dano físico dentro de 3 hexágonos.\n\nA cada turno consecutivo em que a música é tocada, você ganha um acúmulo de <color=#CBB396>Crescendo de Refrão</color>, que aumenta o efeito da música em *1 por acúmulo. Cada acúmulo também aumenta o custo de mana da música em <color=#CBB396>[#1]</color>.",
+          "Key": "Play a song making you and allies within 4 hexes explode with music whenever you act, dealing *0 physical damage within 3 hexes.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Refrain</color>, which increases the song's effect by *1 per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09115",
+      "key": "This song plays again at the start of your turn. Use the skill again to stop it.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Esta música toca novamente no início do seu turno. Use a habilidade novamente para pará-la.",
+          "Key": "This song plays again at the start of your turn. Use the skill again to stop it.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09116",
+      "key": "Unleash a cascade of sound within 3 hexes of you, consuming all of your <b>Crescendo</b> to deal *0 Physical Damage for each stack consumed. Refunds half the mana you spent on those stacks.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Libere uma cascata de som dentro de 3 hexágonos de você, consumindo todo o seu <b>Crescendo</b> para causar *0 de Dano Físico para cada carga consumida. Reembolsa metade da mana que você gastou nessas cargas.",
+          "Key": "Unleash a cascade of sound within 3 hexes of you, consuming all of your <b>Crescendo</b> to deal *0 Physical Damage for each stack consumed. Refunds half the mana you spent on those stacks.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09117",
+      "key": "Whenever an ally within 4 hexes takes an action, all allies within 4 hexes gain a stack of <b>Harmony</b>, granting 1 to a random stat for 1 turn, up to 10 stacks.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Sempre que um aliado dentro de 4 hexágonos realizar uma ação, todos os aliados dentro de 4 hexágonos ganham um acúmulo de <b>Harmonia</b>, concedendo 1 a um atributo aleatório por 1 turno, até 10 acúmulos.",
+          "Key": "Whenever an ally within 4 hexes takes an action, all allies within 4 hexes gain a stack of <b>Harmony</b>, granting 1 to a random stat for 1 turn, up to 10 stacks.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09118",
+      "key": "Whenever an ally within 4 hexes takes an action, all allies within 4 hexes gain an additional stack of <b>Harmony</b>.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Sempre que um aliado dentro de 4 hexágonos realizar uma ação, todos os aliados dentro de 4 hexágonos ganham uma pilha adicional de <b>Harmonia</b>.",
+          "Key": "Whenever an ally within 4 hexes takes an action, all allies within 4 hexes gain an additional stack of <b>Harmony</b>.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09119",
+      "key": "You can play multiple songs at once.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Você pode tocar várias músicas ao mesmo tempo.",
+          "Key": "You can play multiple songs at once.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09120",
+      "key": "Verse of Valor (Playing)",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Verso de Valor (Jogando)",
+          "Key": "Verse of Valor (Playing)",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09121",
+      "key": "Vitality, Armor and Magic Armor increased by [0], and Summon Health by [0]%.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Vitalidade, Armadura e Armadura Mágica aumentadas em [0], e Saúde de Invocação em [0]%.",
+          "Key": "Vitality, Armor and Magic Armor increased by [0], and Summon Health by [0]%.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
+    },
+    {
+      "id": "LANG-09122",
+      "key": "Deals *0 physical damage in a 3 hex area whenever you act.",
+      "presentInSource": true,
+      "entries": [
+        {
+          "Value": "Causa *0 de dano físico em uma área de 3 hexágonos sempre que você agir.",
+          "Key": "Deals *0 physical damage in a 3 hex area whenever you act.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     }
   ],
   "manualRecords": [

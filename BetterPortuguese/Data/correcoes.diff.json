@@ -29633,5 +29633,149 @@
     "before": "Invoca 2 campeões aleatórios a cada turno.",
     "after": "No início do turno do chefe, invoca até 2 campeões aleatórios em hexágonos livres. No Conselho, só um conselheiro ativa este afixo por rodada.",
     "approvalTaskId": "t_d2df6653"
+  },
+  {
+    "id": "LANG-09107",
+    "key": "Cannot have Swan Song or Transcendence cast on you.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Não pode ter Swan Song ou Transcendence lançados em você.",
+    "after": "Você não pode receber Canto do Cisne nem Transcendência.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09108",
+    "key": "Damage and Healing (not Songs)",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Dano e Cura (não Canções)",
+    "after": "Dano e Cura (exceto canções)",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09109",
+    "key": "Only one song can play at a time.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Apenas uma música pode tocar por vez.",
+    "after": "Só uma canção pode tocar por vez.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09110",
+    "key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Dexterity</b> and <b>Reflex</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Swiftness</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Toque uma música que concede aos aliados dentro de 4 hexágonos <color=#CBB396>[0]</color> de <b>Destreza</b> e <b>Reflexo</b>.\n\nA cada turno consecutivo em que a música é tocada, você ganha uma carga de <color=#CBB396>Crescendo da Agilidade</color>, que aumenta o efeito da música em <b>5</b> por carga. Cada carga também aumenta o custo de mana da música em <color=#CBB396>[#1]</color>.",
+    "after": "Toque uma canção que concede a você e aos aliados num raio de 4 hexágonos <color=#CBB396>[0]</color> de <b>Destreza</b> e <b>Reflexo</b>.\n\nEnquanto estiver ativa, a canção toca de novo no início do seu turno. A cada repetição, você ganha um acúmulo de <color=#CBB396>Crescendo da Agilidade</color>. Cada acúmulo aumenta o bônus em <b>5</b> e o custo de mana em <color=#CBB396>[#1]</color>.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09111",
+    "key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Might</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Valor</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Toque uma música que concede aos aliados dentro de 4 hexágonos <color=#CBB396>[0]</color> de <b>Poder</b>.\n\nA cada turno consecutivo em que a música é tocada, você ganha um acúmulo de <color=#CBB396>Crescendo de Valor</color>, que aumenta o efeito da música em <b>5</b> por acúmulo. Cada acúmulo também aumenta o custo de mana da música em <color=#CBB396>[#1]</color>.",
+    "after": "Toque uma canção que concede a você e aos aliados num raio de 4 hexágonos <color=#CBB396>[0]</color> de <b>Força</b>.\n\nEnquanto estiver ativa, a canção toca de novo no início do seu turno. A cada repetição, você ganha um acúmulo de <color=#CBB396>Crescendo de Valor</color>. Cada acúmulo aumenta o bônus em <b>5</b> e o custo de mana em <color=#CBB396>[#1]</color>.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09112",
+    "key": "Play a song granting allies within 4 hexes <color=#CBB396>[0]</color> <b>Vitality</b>, <b>Armor</b> and <b>Magic Armor</b>, and <color=#CBB396>[0]</color>% <b>Summon Health</b>.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Bolstering</color>, which increases the song's effect by <b>5</b> per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Toque uma canção que concede aos aliados dentro de 4 hexágonos <color=#CBB396>[0]</color> de <b>Vitalidade</b>, <b>Armadura</b> e <b>Armadura Mágica</b>, e <color=#CBB396>[0]</color>% de <b>Saúde de Invocação</b>.\n\nA cada turno consecutivo em que a canção é tocada, você ganha um acúmulo de <color=#CBB396>Crescendo de Reforço</color>, que aumenta o efeito da canção em <b>5</b> por acúmulo. Cada acúmulo também aumenta o custo de mana da canção em <color=#CBB396>[#1]</color>.",
+    "after": "Toque uma canção que concede a você e aos aliados num raio de 4 hexágonos <color=#CBB396>[0]</color> de <b>Vitalidade</b>, <b>Armadura</b> e <b>Armadura Mágica</b>, e <color=#CBB396>[0]</color>% de <b>Saúde das Invocações</b>.\n\nEnquanto estiver ativa, a canção toca de novo no início do seu turno. A cada repetição, você ganha um acúmulo de <color=#CBB396>Crescendo de Reforço</color>. Cada acúmulo aumenta o efeito da canção em <b>5</b> e o custo de mana em <color=#CBB396>[#1]</color>.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09113",
+    "key": "Play a song healing allies within 4 hexes for *0.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Recovery</color>, which increases the song's effect by *1 per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#0]</color>.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Toque uma música que cura aliados dentro de 4 hexágonos por *0.\n\nA cada turno consecutivo em que a música é tocada, você ganha uma carga de <color=#CBB396>Crescendo da Recuperação</color>, que aumenta o efeito da música em *1 por carga. Cada carga também aumenta o custo de mana da música em <color=#CBB396>[#0]</color>.",
+    "after": "Toque uma canção que cura você e os aliados num raio de 4 hexágonos, restaurando *0 de vida.\n\nEnquanto estiver ativa, a canção toca de novo no início do seu turno. A cada repetição, você ganha um acúmulo de <color=#CBB396>Crescendo da Recuperação</color>. Cada acúmulo aumenta a cura em *1 e o custo de mana em <color=#CBB396>[#0]</color>.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09114",
+    "key": "Play a song making you and allies within 4 hexes explode with music whenever you act, dealing *0 physical damage within 3 hexes.\n\nEach consecutive turn the song is played you gain a stack of <color=#CBB396>Crescendo of Refrain</color>, which increases the song's effect by *1 per stack. Each stack also increases the song's mana cost by <color=#CBB396>[#1]</color>.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Toque uma música que faz você e aliados dentro de 4 hexágonos explodirem com música sempre que agirem, causando *0 de dano físico dentro de 3 hexágonos.\n\nA cada turno consecutivo em que a música é tocada, você ganha um acúmulo de <color=#CBB396>Crescendo de Refrão</color>, que aumenta o efeito da música em *1 por acúmulo. Cada acúmulo também aumenta o custo de mana da música em <color=#CBB396>[#1]</color>.",
+    "after": "Toque uma canção que faz você e os aliados num raio de 4 hexágonos emitirem uma onda sonora ao concluir uma ação, mesmo sem custo de PA. A onda causa *0 de dano físico a inimigos a até 3 hexágonos de quem agiu. Ações disparadas por efeitos e ataques de oportunidade não geram ondas.\n\nAs ondas geram até um acúmulo de <color=#CBB396>Crescendo de Refrão</color> por turno. Cada acúmulo aumenta o dano em *1 e o custo de mana em <color=#CBB396>[#1]</color>. A canção consome mana para continuar ativa no início do seu turno.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09115",
+    "key": "This song plays again at the start of your turn. Use the skill again to stop it.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Esta música toca novamente no início do seu turno. Use a habilidade novamente para pará-la.",
+    "after": "Esta canção toca de novo no início do seu turno. Use a habilidade novamente para interrompê-la. Este efeito não pode ser dissipado.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09116",
+    "key": "Unleash a cascade of sound within 3 hexes of you, consuming all of your <b>Crescendo</b> to deal *0 Physical Damage for each stack consumed. Refunds half the mana you spent on those stacks.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Libere uma cascata de som dentro de 3 hexágonos de você, consumindo todo o seu <b>Crescendo</b> para causar *0 de Dano Físico para cada carga consumida. Reembolsa metade da mana que você gastou nessas cargas.",
+    "after": "Libere uma onda sonora a até 3 hexágonos de você. Consome todo o seu <b>Crescendo</b> e causa *0 de dano físico por acúmulo consumido. Recupera metade da mana extra gasta nesses acúmulos.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09117",
+    "key": "Whenever an ally within 4 hexes takes an action, all allies within 4 hexes gain a stack of <b>Harmony</b>, granting 1 to a random stat for 1 turn, up to 10 stacks.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Sempre que um aliado dentro de 4 hexágonos realizar uma ação, todos os aliados dentro de 4 hexágonos ganham um acúmulo de <b>Harmonia</b>, concedendo 1 a um atributo aleatório por 1 turno, até 10 acúmulos.",
+    "after": "Quando você ou um aliado num raio de 4 hexágonos conclui uma ação, você e os aliados num raio de 4 hexágonos ganham um acúmulo de <b>Harmonia</b>. Cada acúmulo concede 1 ponto a um atributo aleatório por 1 turno. Limite de 10 acúmulos.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09118",
+    "key": "Whenever an ally within 4 hexes takes an action, all allies within 4 hexes gain an additional stack of <b>Harmony</b>.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Sempre que um aliado dentro de 4 hexágonos realizar uma ação, todos os aliados dentro de 4 hexágonos ganham uma pilha adicional de <b>Harmonia</b>.",
+    "after": "Quando você ou um aliado num raio de 4 hexágonos conclui uma ação, você e os aliados num raio de 4 hexágonos ganham um acúmulo adicional de <b>Harmonia</b>.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09119",
+    "key": "You can play multiple songs at once.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Você pode tocar várias músicas ao mesmo tempo.",
+    "after": "Você pode tocar várias canções ao mesmo tempo.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09120",
+    "key": "Verse of Valor (Playing)",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Verso de Valor (Jogando)",
+    "after": "Verso de Valor (Tocando)",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09121",
+    "key": "Vitality, Armor and Magic Armor increased by [0], and Summon Health by [0]%.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Vitalidade, Armadura e Armadura Mágica aumentadas em [0], e Saúde de Invocação em [0]%.",
+    "after": "Vitalidade, Armadura e Armadura Mágica aumentadas em [0], e Saúde das Invocações em [0]%.",
+    "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-09122",
+    "key": "Deals *0 physical damage in a 3 hex area whenever you act.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Causa *0 de dano físico em uma área de 3 hexágonos sempre que você agir.",
+    "after": "Ao concluir uma ação, você emite uma onda sonora que causa *0 de dano físico a inimigos a até 3 hexágonos de você. Ações disparadas por efeitos e ataques de oportunidade não geram ondas. Este efeito não pode ser dissipado.",
+    "approvalTaskId": "t_b480721e"
   }
 ]

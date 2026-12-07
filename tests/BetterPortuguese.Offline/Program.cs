@@ -121,7 +121,7 @@ internal static class Program
         // A contagem esperada vem de Data/manifest.json (coverage.changedKeys), recurso com SHA fixado
         // em ResourceHashes: o teste falha se a aplicacao se perdeu ou se o dataset derivou sem atualizar
         // o manifesto distribuido. Um numero fixo aqui voltaria a mentir a cada reaplicacao editorial.
-        Test("load embedded immutable snapshots",()=>{real=Res.Load(typeof(Program).Assembly); Check(real.Original.Records.Count==9106 && real.Original.ManualCount==2 && real.Changed.Count==expectedChanges);});
+        Test("load embedded immutable snapshots",()=>{real=Res.Load(typeof(Program).Assembly); Check(real.Original.Records.Count==9122 && real.Original.ManualCount==2 && real.Changed.Count==expectedChanges);});
         // Synthetic fixture with tag changes that should be ACCEPTED when registered as validated exception.
         Test("TokenGuard accepts validated tag exception",()=>{
             var beforeInv = new[]{"<b>", "<gold>"}.OrderBy(x=>x,StringComparer.Ordinal).ToArray();
@@ -141,7 +141,7 @@ internal static class Program
         Test("TokenGuard rejects tag substitution",()=>{
             Reject(()=>TokenGuard.Check("<gold>","<incr>"));
         });
-        Test("9100/8110/1283/6 lossless corpus",()=>{Check(real.Original.Records.Values.Count(r=>r.PresentInSource)==9100); Check(real.Original.Records.Values.Sum(r=>r.Entries?.Count??0)==8110); Check(real.Original.Records.Values.Count(r=>r.Entries?.Count==0)==1283); Check(real.Original.Records.Values.Count(r=>r.Entries==null)==6);});
+        Test("9116/8126/1283/6 lossless corpus",()=>{Check(real.Original.Records.Values.Count(r=>r.PresentInSource)==9116); Check(real.Original.Records.Values.Sum(r=>r.Entries?.Count??0)==8126); Check(real.Original.Records.Values.Count(r=>r.Entries?.Count==0)==1283); Check(real.Original.Records.Values.Count(r=>r.Entries==null)==6);});
         Test("versioned BT mod registry",()=>Check(Res.LoadMods(typeof(Program).Assembly).Count==177));
         Test("embedded corruption fails SHA and preserves base",()=>{
             using var module=ModuleDefinition.ReadModule(Path.Combine(repo,"BetterPortuguese/bin/Release/netstandard2.1/BetterPortuguese.dll"));
@@ -220,6 +220,7 @@ internal static class Program
         AdditionTests.Run(Test);
         ForgeTests.Run(Test, real);
         ChaosAffixTests.Run(Test, real);
+        BardTextTests.Run(Test, real);
         CompositionTests.Run(Test, repo, real);
         StatusTests.Run(Test);
         ModTests.Run(Test, repo);
