@@ -29796,4 +29796,185 @@
     "after": "Não pode receber pontos de ação adicionais. Causado por ter recebido pontos de ação adicionais neste turno.",
     "approvalTaskId": "t_f3311258"
   }
+,
+{
+  "operation": "addEntry",
+  "id": "LANG-01329",
+  "key": "As you turn the crank, music begins to play...",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "Ao girar a manivela, a música começa a tocar...",
+    "Key": "As you turn the crank, music begins to play...",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-01506",
+  "key": "Before you stands a <blue><b><incr>Giant Battle Horn</b></incr></blue>. Its construction seems to be dwarven and its origins most definitely magical. \n\nFine metals and jewels adorn it causing it to gleam in the light, tempting you to use it.\n\nWhat will you do?",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "Diante de você está uma <blue><b><incr>Trompa da Batalha Gloriosa</b></incr></blue>. Sua construção parece anã, e suas origens, sem dúvida, mágicas. \n\nMetais finos e joias a adornam, fazendo-a cintilar na luz e tentando você a usá-la.\n\nO que você vai fazer?",
+    "Key": "Before you stands a <blue><b><incr>Giant Battle Horn</b></incr></blue>. Its construction seems to be dwarven and its origins most definitely magical. \n\nFine metals and jewels adorn it causing it to gleam in the light, tempting you to use it.\n\nWhat will you do?",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-08879",
+  "key": "[name] enters mesmerized by the sirens. A sharp burning in [his] lungs reminds [him] of danger. The sirens hold [him], but [he] manages to escape.",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "[name] entra em transe com o canto das sereias. Uma queimação aguda no [his] peito lembra [him] do perigo. As sereias prendem [him], mas [he] consegue escapar.",
+    "Key": "[name] enters mesmerized by the sirens. A sharp burning in [his] lungs reminds [him] of danger. The sirens hold [him], but [he] manages to escape.",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-08884",
+  "key": "[name] feels sharp physical pain, but [his] soul energizes.",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "[name] sente uma dor física aguda, mas [his] espírito se energiza.",
+    "Key": "[name] feels sharp physical pain, but [his] soul energizes.",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-08888",
+  "key": "[name] hacks and slashes wildly at the Bristlethorn eventually freeing them both with great effort. Grateful for release the boar licks [his] hand.",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "[name] golpeia e corta o Espinhacardo com fúria, acabando por libertar a ambos com grande esforço. Grato pela libertação, o javali lambe [his] dedo.",
+    "Key": "[name] hacks and slashes wildly at the Bristlethorn eventually freeing them both with great effort. Grateful for release the boar licks [his] hand.",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-08890",
+  "key": "[name] holds [his] breath a moment too late. The fumes take hold.",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "[name] prende [his] fôlego um instante tarde demais. Os vapores tomam conta.",
+    "Key": "[name] holds [his] breath a moment too late. The fumes take hold.",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-08913",
+  "key": "[name]'s bones ache, but manages to move [his] stiff limbs away without lasting effect.",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "Os ossos de [name] doem, mas ainda assim consegue afastar [his] corpo rígido sem efeito duradouro.",
+    "Key": "[name]'s bones ache, but manages to move [his] stiff limbs away without lasting effect.",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-08918",
+  "key": "[name]'s mind opens to the glory of the spiritual plane. [He] finds his need for riches, fame and even food lessen among [his] newfound knowledge.",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "A mente de [name] se abre para a glória do plano espiritual. [He] descobre que [his] desejo por riquezas, fama e até comida diminui em meio ao novo conhecimento.",
+    "Key": "[name]'s mind opens to the glory of the spiritual plane. [He] finds his need for riches, fame and even food lessen among [his] newfound knowledge.",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-08922",
+  "key": "[name]'s soul is drained but [his] body is invigorated.",
+  "entryIndex": 0,
+  "before": [],
+  "after": {
+    "Value": "A alma de [name] é drenada, mas [his] corpo fica revigorado.",
+    "Key": "[name]'s soul is drained but [his] body is invigorated.",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_f3357e94"
+},
+{
+  "id": "LANG-07865",
+  "key": "Turn after turn, you anticipate the monstrous spring-loaded figure within to burst forth. Yet, the jack-in-the-box defies expectation. With each rotation, the melody continues, chilling your bones and testing your resolve, but the lid remains closed.",
+  "entryIndex": 0,
+  "field": "Value",
+  "before": "Rodada após rodada, você antecipa que a figura monstruosa carregada por mola irá saltar para fora. No entanto, o jack-in-the-box desafia as expectativas. A cada rotação, a melodia continua, arrepiando seus ossos e testando sua resolução, mas a tampa permanece fechada.",
+  "after": "Volta após volta, você espera que a figura monstruosa carregada por mola lá dentro salte para fora. No entanto, a caixa de surpresa desafia as expectativas. A cada giro, a melodia continua, arrepiando seus ossos e testando sua determinação, mas a tampa permanece fechada.",
+  "approvalTaskId": "t_f3357e94"
+}
 ]

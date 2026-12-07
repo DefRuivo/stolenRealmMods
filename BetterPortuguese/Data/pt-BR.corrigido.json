@@ -24036,7 +24036,19 @@
       "id": "LANG-01329",
       "key": "As you turn the crank, music begins to play...",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "Ao girar a manivela, a música começa a tocar...",
+          "Key": "As you turn the crank, music begins to play...",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-01330",
@@ -27243,7 +27255,19 @@
       "id": "LANG-01506",
       "key": "Before you stands a <blue><b><incr>Giant Battle Horn</b></incr></blue>. Its construction seems to be dwarven and its origins most definitely magical. \n\nFine metals and jewels adorn it causing it to gleam in the light, tempting you to use it.\n\nWhat will you do?",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "Diante de você está uma <blue><b><incr>Trompa da Batalha Gloriosa</b></incr></blue>. Sua construção parece anã, e suas origens, sem dúvida, mágicas. \n\nMetais finos e joias a adornam, fazendo-a cintilar na luz e tentando você a usá-la.\n\nO que você vai fazer?",
+          "Key": "Before you stands a <blue><b><incr>Giant Battle Horn</b></incr></blue>. Its construction seems to be dwarven and its origins most definitely magical. \n\nFine metals and jewels adorn it causing it to gleam in the light, tempting you to use it.\n\nWhat will you do?",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-01507",
@@ -143919,7 +143943,7 @@
       "presentInSource": true,
       "entries": [
         {
-          "Value": "Rodada após rodada, você antecipa que a figura monstruosa carregada por mola irá saltar para fora. No entanto, o jack-in-the-box desafia as expectativas. A cada rotação, a melodia continua, arrepiando seus ossos e testando sua resolução, mas a tampa permanece fechada.",
+          "Value": "Volta após volta, você espera que a figura monstruosa carregada por mola lá dentro salte para fora. No entanto, a caixa de surpresa desafia as expectativas. A cada giro, a melodia continua, arrepiando seus ossos e testando sua determinação, mas a tampa permanece fechada.",
           "Key": "Turn after turn, you anticipate the monstrous spring-loaded figure within to burst forth. Yet, the jack-in-the-box defies expectation. With each rotation, the melody continues, chilling your bones and testing your resolve, but the lid remains closed.",
           "TranslatorKey": null,
           "Feminine": null,
@@ -162402,7 +162426,19 @@
       "id": "LANG-08879",
       "key": "[name] enters mesmerized by the sirens. A sharp burning in [his] lungs reminds [him] of danger. The sirens hold [him], but [he] manages to escape.",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "[name] entra em transe com o canto das sereias. Uma queimação aguda no [his] peito lembra [him] do perigo. As sereias prendem [him], mas [he] consegue escapar.",
+          "Key": "[name] enters mesmerized by the sirens. A sharp burning in [his] lungs reminds [him] of danger. The sirens hold [him], but [he] manages to escape.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-08880",
@@ -162480,7 +162516,19 @@
       "id": "LANG-08884",
       "key": "[name] feels sharp physical pain, but [his] soul energizes.",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "[name] sente uma dor física aguda, mas [his] espírito se energiza.",
+          "Key": "[name] feels sharp physical pain, but [his] soul energizes.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-08885",
@@ -162540,7 +162588,19 @@
       "id": "LANG-08888",
       "key": "[name] hacks and slashes wildly at the Bristlethorn eventually freeing them both with great effort. Grateful for release the boar licks [his] hand.",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "[name] golpeia e corta o Espinhacardo com fúria, acabando por libertar a ambos com grande esforço. Grato pela libertação, o javali lambe [his] dedo.",
+          "Key": "[name] hacks and slashes wildly at the Bristlethorn eventually freeing them both with great effort. Grateful for release the boar licks [his] hand.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-08889",
@@ -162564,7 +162624,19 @@
       "id": "LANG-08890",
       "key": "[name] holds [his] breath a moment too late. The fumes take hold.",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "[name] prende [his] fôlego um instante tarde demais. Os vapores tomam conta.",
+          "Key": "[name] holds [his] breath a moment too late. The fumes take hold.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-08891",
@@ -162977,7 +163049,19 @@
       "id": "LANG-08913",
       "key": "[name]'s bones ache, but manages to move [his] stiff limbs away without lasting effect.",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "Os ossos de [name] doem, mas ainda assim consegue afastar [his] corpo rígido sem efeito duradouro.",
+          "Key": "[name]'s bones ache, but manages to move [his] stiff limbs away without lasting effect.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-08914",
@@ -163055,7 +163139,19 @@
       "id": "LANG-08918",
       "key": "[name]'s mind opens to the glory of the spiritual plane. [He] finds his need for riches, fame and even food lessen among [his] newfound knowledge.",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "A mente de [name] se abre para a glória do plano espiritual. [He] descobre que [his] desejo por riquezas, fama e até comida diminui em meio ao novo conhecimento.",
+          "Key": "[name]'s mind opens to the glory of the spiritual plane. [He] finds his need for riches, fame and even food lessen among [his] newfound knowledge.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-08919",
@@ -163115,7 +163211,19 @@
       "id": "LANG-08922",
       "key": "[name]'s soul is drained but [his] body is invigorated.",
       "presentInSource": true,
-      "entries": []
+      "entries": [
+        {
+          "Value": "A alma de [name] é drenada, mas [his] corpo fica revigorado.",
+          "Key": "[name]'s soul is drained but [his] body is invigorated.",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     },
     {
       "id": "LANG-08923",

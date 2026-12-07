@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "correcoes.diff.json",
-      "bytes": 1095618,
-      "sha256": "a9fcbede5d8eb24e6aa7076db7530b995f3ff0edad737f1571cc9f465ede46df"
+      "bytes": 1103115,
+      "sha256": "d21ac7dabb31765cad17524a140c01255a98536e7e513ab5f9e958d6c88a409b"
     },
     {
       "path": "pendencias.json",
@@ -15,8 +15,8 @@
     },
     {
       "path": "pt-BR.corrigido.json",
-      "bytes": 5571177,
-      "sha256": "fabc956b9405c75bbc47dab8ae0a86d55c324af13ffde0434c68f8b8519076d2"
+      "bytes": 5575994,
+      "sha256": "ee92fffc8368d549351c7a717ef5ae9a0ad0342a8f34d2bbd02a7c869bbeb34a"
     },
     {
       "path": "pt-BR.mods.json",
@@ -38,7 +38,7 @@
     "gameRecords": 9122,
     "portugueseKeys": 9116,
     "manualRecords": 2,
-    "changedKeys": 1943,
+    "changedKeys": 1953,
     "approvedModRecords": 177
   },
   "limits": [
@@ -62,6 +62,7 @@
     "BP1411-02 (t_a686ccdb), candidato offline de Forja: 8 listas nativas e 1 ausência PT-BR com ID editorial novo; 8 edições de Value e 1 addEntry; histórico BP1411-01 preservado. Sem prova em jogo.",
     "BP1411-03 (t_d2df6653), candidato offline: LANG-07118 compartilhada (afixo e cabeçalho da ficha), mais 2 listas PT-BR nativas já presentes na build 27153428, ancoradas sem alterar o original do jogo; 3 edições de Value, sem addEntry. Verificações em jogo não exercitadas.",
     "BP1411-04 (t_b480721e), candidato offline: 31 chaves históricas reconciliadas (13 aplicáveis, 15 inativas, 1 absorvida, 2 fora do recorte com novo parecer); 16 edições de Value, incluindo 3 textos de efeito ativo. As 16 âncoras já existem no Odin 27153428; sem addEntry. A validação em jogo segue não exercitada.",
-    "BP1411-05: 3 chaves PT-BR conferidas contra o asset 27153428 - LANG-01089 e LANG-01835 \"nesta rodada\"->\"neste turno\" (turno do time confirmado em GameLogic.StartNewTurn/ProcessAttributesOnNewTurn e na guarda RecentlyHasted) e LANG-04554 explicita \"Pontos de Movimento\" (status Rally TurnFreeMovementPoints:Base:3); 1941 chaves anteriores preservadas"
+    "BP1411-05: 3 chaves PT-BR conferidas contra o asset 27153428 - LANG-01089 e LANG-01835 \"nesta rodada\"->\"neste turno\" (turno do time confirmado em GameLogic.StartNewTurn/ProcessAttributesOnNewTurn e na guarda RecentlyHasted) e LANG-04554 explicita \"Pontos de Movimento\" (status Rally TurnFreeMovementPoints:Base:3); 1941 chaves anteriores preservadas",
+    "BP1411-06 (t_f3357e94), candidato offline: 10 chaves de evento - 9 addEntry dos fallbacks de autoria event-* (LANG-01329 manivela da Caixa Surpresa, LANG-01506 abertura da Trompa, LANG-08879/08884/08888/08890/08913/08918/08922 resultados de acao) + 1 edicao de Value em LANG-07865 (jack-in-the-box -> caixa de surpresa; volta/rodada). tokens [name]/[his]/[him]/[he] preservados (guarda de inventario); preenchidos nos substantivos masculinos do PT-BR. 1943 chaves anteriores preservadas; sem prova em jogo."
   ]
 }
