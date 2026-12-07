@@ -114,9 +114,16 @@ internal static class CompositionTests
             Check(!getter.Body.HasExceptionHandlers);
             Check(getter.Body.Instructions.Any(i=>i.Operand is MethodReference m && m.DeclaringType.FullName=="OptionsManager" && m.Name=="GetLanguageGender"));
             Check(getter.Body.Instructions.Any(i=>i.Operand is string s && s=="[item prefix] [item name] [item suffix]"));
-            foreach (var consumer in new[]{"ItemSlot","Tooltip","ItemSearch"})
+            // 1.4.11: ItemSlot passou a exibir Item.RowName (que compõe ItemName com a segunda
+            // linha de skills). A correção do getter continua chegando à UI porque RowName
+            // delega para ItemName; exigir o gancho direto no slot reprovaria a build nova.
+            foreach (var consumer in new[]{"Tooltip","ItemSearch"})
                 Check(module.Types.Single(t=>t.FullName==consumer).Methods.Where(m=>m.HasBody)
                     .Any(m=>m.Body.Instructions.Any(i=>i.Operand is MethodReference r && r.DeclaringType.FullName=="Item" && r.Name=="get_ItemName")));
+            var slot = module.Types.Single(t=>t.FullName=="ItemSlot");
+            Check(slot.Methods.Where(m=>m.HasBody).Any(m=>m.Body.Instructions.Any(i=>i.Operand is MethodReference r && r.DeclaringType.FullName=="Item" && r.Name=="get_RowName")));
+            var rowName = module.Types.Single(t=>t.FullName=="Item").Properties.Single(p=>p.Name=="RowName").GetMethod;
+            Check(rowName.Body.Instructions.Any(i=>i.Operand is MethodReference r && r.DeclaringType.FullName=="Item" && r.Name=="get_ItemName"));
             Check(catalog.Corrected.Records["Blood Mask Tunic"].Entries[0].Value=="Túnica da Máscara de Sangue");
             foreach (string key in new[]{"Reinforced","Bolstered"})
                 Check(catalog.Corrected.Records[key].Entries[0].Value=="Reforçado");

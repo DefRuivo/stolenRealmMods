@@ -6,15 +6,17 @@ namespace BetterPortuguese.Core;
 // Composition, not dictionary edits. Exact output allowlists intentionally refuse drift.
 internal static class Composition
 {
-    // POLÍTICA DE PIN (SR-BETA-06 / SR-QA-PIN): pin único e exato na build instalada (open_beta
-    // 1.4.9 / build 26878331). Divergiu o sha256, a composição é recusada (BP-COMP/BP-MODS):
+    // POLÍTICA DE PIN (SR-BETA-06 / SR-QA-PIN): pin único e exato na build instalada (public
+    // 1.4.11 / build 27153428). Divergiu o sha256, a composição é recusada (BP-COMP/BP-MODS):
     // build nova exige re-medição e re-pin, nunca "aceitar qualquer sha".
-    // Re-homologação de 26/11/2026: os alvos de composição foram comparados corpo a corpo entre
-    // 1.4.8 e 1.4.9 (todas as 2324 classes top-level; só SteamManager, BardSkillTest e
-    // <PrivateImplementationDetails> mudaram) e as assinaturas por NOME continuam iguais.
+    // Re-homologação SR1411-03 (2026-12-07): alvos Harmony comparados corpo a corpo entre a
+    // referência 1.4.9 (f3f0069b…) e a 1.4.11 (c654257c…): OptionsManager, GUIManager, ItemName,
+    // OverheadMessage, enums e os alvos de evento têm CIL idêntico; mudaram de corpo apenas
+    // Tooltip.ShowItemTooltip(Item,…), AppendItemMods e ShowSkillTooltip, com assinatura e nomes
+    // de parâmetro preservados. ItemSlot passou a exibir Item.RowName, que compõe ItemName.
     // Este valor duplica ApiIdentity.AssemblySha256 de propósito (o BetterPortuguese não
     // referencia RealmApi); os dois pins têm de mudar juntos.
-    public const string AssemblySha256 = "f3f0069b3a21e7939ed85d9d31ec5ec7cb4c24015811e25350ed2239a25ed182";
+    public const string AssemblySha256 = "c654257cf6499f1819e606fb07ac70a10dd804eb9329310aca0896c8df50abea";
     internal enum Agreement { Masculine, Feminine, MasculinePlural, FemininePlural }
     internal static readonly IReadOnlyDictionary<string, Agreement> Nouns = new Dictionary<string, Agreement>(StringComparer.Ordinal)
     {
