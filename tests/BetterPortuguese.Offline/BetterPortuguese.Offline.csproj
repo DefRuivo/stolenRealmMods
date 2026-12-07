@@ -4,7 +4,7 @@
   <Compile Include="Program.cs"/><Compile Include="StubTypes.cs"/><Compile Include="AdditionTests.cs"/><Compile Include="CompositionTests.cs"/><Compile Include="StatusTests.cs"/><Compile Include="ModTests.cs"/>
   <Compile Include="ForgeTests.cs"/>
   <Compile Include="ChaosAffixTests.cs"/>
-  <Compile Include="BardTextTests.cs"/>
+  <Compile Include="BardTextTests.cs"/><Compile Include="CombatTextTests.cs"/>
   <Compile Include="../../BetterPortuguese/Core/*.cs" Link="Core/%(Filename)%(Extension)"/>
   <Compile Include="../../BetterPortuguese/Runtime/Bindings.cs" Link="Bindings.cs"/>
   <Compile Include="../../BetterPortuguese/Runtime/ConfigReader.cs" Link="ConfigReader.cs"/>

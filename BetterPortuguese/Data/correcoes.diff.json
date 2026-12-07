@@ -29369,8 +29369,8 @@
     "entryIndex": 0,
     "field": "Value",
     "before": "Aumenta o movimento de todos os aliados em até 4 hexágonos em 3.",
-    "after": "Aumenta em 3 o movimento de todos os aliados em um raio de 4 hexágonos.",
-    "approvalTaskId": "t_8398cafa"
+    "after": "Aumenta em 3 os Pontos de Movimento de todos os aliados em um raio de 4 hexágonos.",
+    "approvalTaskId": "t_f3311258"
   },
   {
     "id": "LANG-08853",
@@ -29777,5 +29777,23 @@
     "before": "Causa *0 de dano físico em uma área de 3 hexágonos sempre que você agir.",
     "after": "Ao concluir uma ação, você emite uma onda sonora que causa *0 de dano físico a inimigos a até 3 hexágonos de você. Ações disparadas por efeitos e ataques de oportunidade não geram ondas. Este efeito não pode ser dissipado.",
     "approvalTaskId": "t_b480721e"
+  },
+  {
+    "id": "LANG-01089",
+    "key": "All allies gain an additional action this turn. Applies {STA=Exhaustion}.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Todos os aliados ganham uma ação adicional nesta rodada. Aplica {STA=Exhaustion}.",
+    "after": "Todos os aliados ganham uma ação adicional neste turno. Aplica {STA=Exhaustion}.",
+    "approvalTaskId": "t_f3311258"
+  },
+  {
+    "id": "LANG-01835",
+    "key": "Cannot receive additional actions points.  Caused by receiving additional action points this turn.",
+    "entryIndex": 0,
+    "field": "Value",
+    "before": "Não pode receber pontos de ação adicionais. Causado por ter recebido pontos de ação adicionais nesta rodada.",
+    "after": "Não pode receber pontos de ação adicionais. Causado por ter recebido pontos de ação adicionais neste turno.",
+    "approvalTaskId": "t_f3311258"
   }
 ]

@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "correcoes.diff.json",
-      "bytes": 1094706,
-      "sha256": "e91bf6c518203a8eb3768da447d11885197432f20d308cc56ff516f5df14d46c"
+      "bytes": 1095618,
+      "sha256": "a9fcbede5d8eb24e6aa7076db7530b995f3ff0edad737f1571cc9f465ede46df"
     },
     {
       "path": "pendencias.json",
@@ -15,8 +15,8 @@
     },
     {
       "path": "pt-BR.corrigido.json",
-      "bytes": 5571166,
-      "sha256": "1834d40867e9ac6abbd94eb87c4a99979cf5ee3654c1a9c80ee46a664bbe9eaf"
+      "bytes": 5571177,
+      "sha256": "fabc956b9405c75bbc47dab8ae0a86d55c324af13ffde0434c68f8b8519076d2"
     },
     {
       "path": "pt-BR.mods.json",
@@ -38,7 +38,7 @@
     "gameRecords": 9122,
     "portugueseKeys": 9116,
     "manualRecords": 2,
-    "changedKeys": 1941,
+    "changedKeys": 1943,
     "approvedModRecords": 177
   },
   "limits": [
@@ -61,6 +61,7 @@
     "BP1411-01: base PT-BR reextraída da build 27153428 (jogo 1.4.11); ante 26878331, união do censo +14/-0 e Odin PT-BR +12/-0 (4 listas comuns alteradas: LANG-05108 Máx., LANG-05220 Ímpeto II, LANG-05221 Ímpeto III, LANG-06969 Tempestade I); 2 adições só no AutomaticLocalization/TraditionalChinese sem lista PT-BR nem override; no censo atual, 7 listas PT-BR ausentes (null) e 1283 presentes e vazias ([]); 4 deltas absorvidos pelo nativo (05106, 05198, 05220, 06969), 1 fica como pendência editorial para BP1411-03 (07118); Max mantém a correção aprovada Máximo com before atualizado; 1913 chaves corrigidas",
     "BP1411-02 (t_a686ccdb), candidato offline de Forja: 8 listas nativas e 1 ausência PT-BR com ID editorial novo; 8 edições de Value e 1 addEntry; histórico BP1411-01 preservado. Sem prova em jogo.",
     "BP1411-03 (t_d2df6653), candidato offline: LANG-07118 compartilhada (afixo e cabeçalho da ficha), mais 2 listas PT-BR nativas já presentes na build 27153428, ancoradas sem alterar o original do jogo; 3 edições de Value, sem addEntry. Verificações em jogo não exercitadas.",
-    "BP1411-04 (t_b480721e), candidato offline: 31 chaves históricas reconciliadas (13 aplicáveis, 15 inativas, 1 absorvida, 2 fora do recorte com novo parecer); 16 edições de Value, incluindo 3 textos de efeito ativo. As 16 âncoras já existem no Odin 27153428; sem addEntry. A validação em jogo segue não exercitada."
+    "BP1411-04 (t_b480721e), candidato offline: 31 chaves históricas reconciliadas (13 aplicáveis, 15 inativas, 1 absorvida, 2 fora do recorte com novo parecer); 16 edições de Value, incluindo 3 textos de efeito ativo. As 16 âncoras já existem no Odin 27153428; sem addEntry. A validação em jogo segue não exercitada.",
+    "BP1411-05: 3 chaves PT-BR conferidas contra o asset 27153428 - LANG-01089 e LANG-01835 \"nesta rodada\"->\"neste turno\" (turno do time confirmado em GameLogic.StartNewTurn/ProcessAttributesOnNewTurn e na guarda RecentlyHasted) e LANG-04554 explicita \"Pontos de Movimento\" (status Rally TurnFreeMovementPoints:Base:3); 1941 chaves anteriores preservadas"
   ]
 }

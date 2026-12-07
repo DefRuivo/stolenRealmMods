@@ -19641,7 +19641,7 @@
       "presentInSource": true,
       "entries": [
         {
-          "Value": "Todos os aliados ganham uma ação adicional nesta rodada. Aplica {STA=Exhaustion}.",
+          "Value": "Todos os aliados ganham uma ação adicional neste turno. Aplica {STA=Exhaustion}.",
           "Key": "All allies gain an additional action this turn. Applies {STA=Exhaustion}.",
           "TranslatorKey": null,
           "Feminine": null,
@@ -33176,7 +33176,7 @@
       "presentInSource": true,
       "entries": [
         {
-          "Value": "Não pode receber pontos de ação adicionais. Causado por ter recebido pontos de ação adicionais nesta rodada.",
+          "Value": "Não pode receber pontos de ação adicionais. Causado por ter recebido pontos de ação adicionais neste turno.",
           "Key": "Cannot receive additional actions points.  Caused by receiving additional action points this turn.",
           "TranslatorKey": null,
           "Feminine": null,
@@ -83064,7 +83064,7 @@
       "presentInSource": true,
       "entries": [
         {
-          "Value": "Aumenta em 3 o movimento de todos os aliados em um raio de 4 hexágonos.",
+          "Value": "Aumenta em 3 os Pontos de Movimento de todos os aliados em um raio de 4 hexágonos.",
           "Key": "Increases movement of all allies within 4 hexes by 3.",
           "TranslatorKey": null,
           "Feminine": null,
