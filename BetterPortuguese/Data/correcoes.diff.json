@@ -29976,5 +29976,24 @@
   "before": "Rodada após rodada, você antecipa que a figura monstruosa carregada por mola irá saltar para fora. No entanto, o jack-in-the-box desafia as expectativas. A cada rotação, a melodia continua, arrepiando seus ossos e testando sua resolução, mas a tampa permanece fechada.",
   "after": "Volta após volta, você espera que a figura monstruosa carregada por mola lá dentro salte para fora. No entanto, a caixa de surpresa desafia as expectativas. A cada giro, a melodia continua, arrepiando seus ossos e testando sua determinação, mas a tampa permanece fechada.",
   "approvalTaskId": "t_f3357e94"
+},
+{
+  "operation": "addEntry",
+  "id": "LANG-09123",
+  "key": "Select Tree",
+  "entryIndex": 0,
+  "before": null,
+  "after": {
+    "Value": "Selecionar Árvore",
+    "Key": "Select Tree",
+    "TranslatorKey": null,
+    "Feminine": null,
+    "Masculine": null,
+    "Neutral": null,
+    "LanguageGender": 0,
+    "CanBeGendered": false,
+    "NeedsGenderInfo": false
+  },
+  "approvalTaskId": "t_b6ae2e48"
 }
 ]

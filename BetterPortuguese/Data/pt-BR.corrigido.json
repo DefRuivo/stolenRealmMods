@@ -166842,6 +166842,24 @@
           "NeedsGenderInfo": false
         }
       ]
+    },
+    {
+      "id": "LANG-09123",
+      "key": "Select Tree",
+      "presentInSource": false,
+      "entries": [
+        {
+          "Value": "Selecionar Árvore",
+          "Key": "Select Tree",
+          "TranslatorKey": null,
+          "Feminine": null,
+          "Masculine": null,
+          "Neutral": null,
+          "LanguageGender": 0,
+          "CanBeGendered": false,
+          "NeedsGenderInfo": false
+        }
+      ]
     }
   ],
   "manualRecords": [

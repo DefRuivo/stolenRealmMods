@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "correcoes.diff.json",
-      "bytes": 1103115,
-      "sha256": "d21ac7dabb31765cad17524a140c01255a98536e7e513ab5f9e958d6c88a409b"
+      "bytes": 1103536,
+      "sha256": "d1ca05dc582e0ffaf93516048c9a4c8d1edb26f128b86a02038057ed27e11a3f"
     },
     {
       "path": "pendencias.json",
@@ -15,8 +15,8 @@
     },
     {
       "path": "pt-BR.corrigido.json",
-      "bytes": 5575994,
-      "sha256": "ee92fffc8368d549351c7a717ef5ae9a0ad0342a8f34d2bbd02a7c869bbeb34a"
+      "bytes": 5576448,
+      "sha256": "272e779795aa5c503ecf756b8c3f36259a1b9962daa313d9d32fbe58c49b7813"
     },
     {
       "path": "pt-BR.mods.json",
@@ -25,8 +25,8 @@
     },
     {
       "path": "pt-BR.original.json",
-      "bytes": 4835615,
-      "sha256": "fb538cd3c51213871dab515a2a2e704c08f84df53a8b3bdf6bd17297e99e2804"
+      "bytes": 4835736,
+      "sha256": "d0518f22683fd912f4bebe87d521f8d3bbe8cc66fe7810b3b74413c24b7a6ca4"
     },
     {
       "path": "upstream.BP3.manifest.json",
@@ -35,10 +35,10 @@
     }
   ],
   "coverage": {
-    "gameRecords": 9122,
+    "gameRecords": 9123,
     "portugueseKeys": 9116,
     "manualRecords": 2,
-    "changedKeys": 1953,
+    "changedKeys": 1954,
     "approvedModRecords": 177
   },
   "limits": [
@@ -63,6 +63,7 @@
     "BP1411-03 (t_d2df6653), candidato offline: LANG-07118 compartilhada (afixo e cabeçalho da ficha), mais 2 listas PT-BR nativas já presentes na build 27153428, ancoradas sem alterar o original do jogo; 3 edições de Value, sem addEntry. Verificações em jogo não exercitadas.",
     "BP1411-04 (t_b480721e), candidato offline: 31 chaves históricas reconciliadas (13 aplicáveis, 15 inativas, 1 absorvida, 2 fora do recorte com novo parecer); 16 edições de Value, incluindo 3 textos de efeito ativo. As 16 âncoras já existem no Odin 27153428; sem addEntry. A validação em jogo segue não exercitada.",
     "BP1411-05: 3 chaves PT-BR conferidas contra o asset 27153428 - LANG-01089 e LANG-01835 \"nesta rodada\"->\"neste turno\" (turno do time confirmado em GameLogic.StartNewTurn/ProcessAttributesOnNewTurn e na guarda RecentlyHasted) e LANG-04554 explicita \"Pontos de Movimento\" (status Rally TurnFreeMovementPoints:Base:3); 1941 chaves anteriores preservadas",
-    "BP1411-06 (t_f3357e94), candidato offline: 10 chaves de evento - 9 addEntry dos fallbacks de autoria event-* (LANG-01329 manivela da Caixa Surpresa, LANG-01506 abertura da Trompa, LANG-08879/08884/08888/08890/08913/08918/08922 resultados de acao) + 1 edicao de Value em LANG-07865 (jack-in-the-box -> caixa de surpresa; volta/rodada). tokens [name]/[his]/[him]/[he] preservados (guarda de inventario); preenchidos nos substantivos masculinos do PT-BR. 1943 chaves anteriores preservadas; sem prova em jogo."
+    "BP1411-06 (t_f3357e94), candidato offline: 10 chaves de evento - 9 addEntry dos fallbacks de autoria event-* (LANG-01329 manivela da Caixa Surpresa, LANG-01506 abertura da Trompa, LANG-08879/08884/08888/08890/08913/08918/08922 resultados de acao) + 1 edicao de Value em LANG-07865 (jack-in-the-box -> caixa de surpresa; volta/rodada). tokens [name]/[his]/[him]/[he] preservados (guarda de inventario); preenchidos nos substantivos masculinos do PT-BR. 1943 chaves anteriores preservadas; sem prova em jogo.",
+    "BP1411-08 (t_b6ae2e48), candidato offline: 1 addEntry - LANG-09123 \"Select Tree\" -> \"Selecionar Árvore\" (rodape FooterHoverControl das abas Skill Tree Tab; OptionsManager.Localize sem chave no PT-BR nativo). UI-02 \"Turn Start Health\" rastreada como chave interna/nao alcancada (sem tela); UI-03 mantida como controle (Party=Grupo / In Party=No grupo; \"festa\" preservada nas cenas de piratas). 1953 chaves anteriores preservadas; sem prova em jogo."
   ]
 }

@@ -95,7 +95,7 @@ internal static class ForgeTests
             }
             var empty = new List<LocalizationEntry>();
             Same(model.Resolve(Style, true, true, active, empty), empty);
-            Same(model.Resolve("Select Tree", true, true, active, null), null);
+            Same(model.Resolve("MouseLeftButton", true, true, active, null), null);
             foreach (var (key, native) in new[]{
                 ("Forge", "Forjar"), ("Not Enough Gold", "Ouro Insuficiente"), ("Selected Rings", "Anéis selecionados"),
                 ("Distilled Chaos", "Caos Destilado"), ("Chaos Loop", "Laço do Caos"),
