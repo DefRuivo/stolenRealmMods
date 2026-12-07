@@ -1,47 +1,39 @@
 using System;
-using System.Collections.Generic;
 using HarmonyLib;
 using TMPro;
 using BepInEx.Logging;
+using BetterPortuguese.Core;
 
 namespace BetterPortuguese.Runtime
 {
     /// <summary>
-    /// Tradução das LINHAS DE EFEITO dos eventos (o "★ Reroll a skill" embaixo de cada opção).
+    /// Tradução das LINHAS DE EFEITO dos eventos (o "★ Reroll a skill" embaixo de cada opção)
+    /// e do rótulo de nó de votação.
     ///
     /// Por que existe: essas linhas não passam por `OptionsManager.Localize`. O texto vem do
-    /// próprio asset do evento (`EventAction`/`EventOption`) e é escrito direto no TMP por
-    /// `EventOptionSelectionItem.PopulateResultEffects` e `EventResultEffect.SetEventAction`.
-    /// Resultado: mesmo com a localização pt-BR correta no banco, a linha sai em inglês.
+    /// próprio asset do evento (`EventAction.manualEffectText`, enum de dificuldade) e é escrito
+    /// direto no TMP por `EventOptionSelectionItem.PopulateResultEffects` e
+    /// `EventResultEffect.SetEventAction`; o nó de votação passa por Localize, mas quando o funil
+    /// devolve a fonte em inglês o display continua em inglês.
     ///
-    /// O patch só troca o TEXTO EXIBIDO, por correspondência exata: nada de heurística, nada de
-    /// substituição parcial que possa comer nome de skill. String desconhecida é registrada uma vez
-    /// (quando `Diagnostico=true`) para a tabela crescer com evidência — nunca inventada.
+    /// DIN-01: nenhum postfix decide sozinho. Cada chamada consulta o MESMO estado das outras
+    /// camadas (`Core.EventText` → `Composition.Enabled`): Original, Ativo=false, config
+    /// inválida/não pronta e idioma diferente de pt-BR devolvem o texto NATIVO intacto.
+    ///
+    /// DIN-02: a decisão é pura (`Core.EventText`) e só troca o segmento manual conhecido ou o
+    /// enum de dificuldade; tags/link, números, ouro, resultado, voto e ação não são tocados.
+    /// String desconhecida não é inventada: fica como veio e é registrada uma vez (com
+    /// Diagnostico=true) por um log LIMITADO (OnceLog, teto de 128).
     /// </summary>
     internal static class EventEffectText
     {
-        private static readonly Dictionary<string, string> Fixes = new Dictionary<string, string>(StringComparer.Ordinal)
-        {
-            ["Reroll a skill"] = "Rerolar uma habilidade",
-            ["Level up Fortunes"] = "Aumente o nível das suas Fortunas",
-        };
+        private static Func<Settings> _state;
+        private static OnceLog _limited;
 
-        // Textos de botao/rotulo que o jogo escreve com chave propria e que continuam em ingles na
-        // tela (o funil de localizacao nao devolve a entrada pt-BR para elas). Correspondencia EXATA.
-        private static readonly Dictionary<string, string> Baloes = new Dictionary<string, string>(StringComparer.Ordinal)
+        public static void Install(Harmony harmony, Func<Settings> current, OnceLog limited, Action<string> info)
         {
-            ["Battle"] = "Batalhar",
-            ["Hard Battle"] = "Batalha Difícil",
-            ["Rest"] = "Descanso",
-        };
-
-        private static ManualLogSource _log;
-        private static bool _diag;
-        private static readonly HashSet<string> _seen = new HashSet<string>(StringComparer.Ordinal);
-
-        public static void Install(Harmony harmony, Func<bool> diagnostico, ManualLogSource log)
-        {
-            _log = log;
+            _state = current;
+            _limited = limited;
             try
             {
                 harmony.Patch(
@@ -54,31 +46,27 @@ namespace BetterPortuguese.Runtime
                 harmony.Patch(
                     AccessTools.Method(typeof(NavNodeVotingButton), "set_NodeType"),
                     postfix: new HarmonyMethod(AccessTools.Method(typeof(EventEffectText), nameof(AfterNodeType))));
-                _diag = diagnostico?.Invoke() ?? false;
-                log?.LogInfo("BetterPortuguese: traducao das linhas de efeito de evento registrada (" + Fixes.Count + " regras).");
+                info?.Invoke("BetterPortuguese: traducao das linhas de efeito de evento registrada (2 regras manuais + enum de dificuldade + 3 rotulos de no; guarda de estado por chamada).");
             }
             catch (Exception ex)
             {
-                log?.LogWarning("BetterPortuguese: linhas de efeito de evento NAO traduzidas: " + ex.GetType().Name + ": " + ex.Message);
+                _limited?.Write("BetterPortuguese: linhas de efeito de evento NAO traduzidas: " + ex.GetType().Name + ": " + ex.Message);
             }
         }
+
+        private static bool Portuguese => OptionsManager.CurrentLanguage == LanguageChoice.PortugueseBrazil;
+
+        private static bool Diagnostic => _state?.Invoke()?.Diagnostic == true;
 
         private static void AfterPopulate(EventOptionSelectionItem __instance)
         {
-            try
-            {
-                Apply(__instance.SingleActionEffectText);
-                Apply(__instance.SuccessEffectText);
-                Apply(__instance.FailureEffectText);
-            }
-            catch (Exception ex) { _log?.LogWarning("BetterPortuguese: efeito de evento preservado: " + ex.GetType().Name); }
+            if (__instance == null) return;
+            Apply(__instance.SingleActionEffectText);
+            Apply(__instance.SuccessEffectText);
+            Apply(__instance.FailureEffectText);
         }
 
-        private static void AfterSetAction(EventResultEffect __instance)
-        {
-            try { Apply(__instance); }
-            catch (Exception ex) { _log?.LogWarning("BetterPortuguese: efeito de evento preservado: " + ex.GetType().Name); }
-        }
+        private static void AfterSetAction(EventResultEffect __instance) => Apply(__instance);
 
         private static void AfterNodeType(NavNodeVotingButton __instance)
         {
@@ -87,24 +75,33 @@ namespace BetterPortuguese.Runtime
                 if (__instance == null || __instance.NodeTypeText == null) return;
                 string atual = __instance.NodeTypeText.text;
                 if (string.IsNullOrEmpty(atual)) return;
-                if (Baloes.TryGetValue(atual, out var traduzido)) { __instance.NodeTypeText.text = traduzido; return; }
-                if (_diag && _seen.Add("nav:" + atual)) _log?.LogInfo("BP-TEXTO: rotulo de no sem traducao: '" + atual + "'");
+                string result = EventText.NodeLabel(atual, Portuguese, _state?.Invoke(), out string reason);
+                if (result != atual) { __instance.NodeTypeText.text = result; return; }
+                if (reason == EventText.Unknown && Diagnostic)
+                    _limited?.Write("BP-TEXTO: rotulo de no sem traducao: '" + Shape(atual) + "'");
             }
-            catch (Exception ex) { _log?.LogWarning("BetterPortuguese: rotulo de no preservado: " + ex.GetType().Name); }
+            catch (Exception ex) { _limited?.Write("BetterPortuguese: rotulo de no preservado: " + ex.GetType().Name); }
         }
 
         private static void Apply(EventResultEffect effect)
         {
-            TMP_Text text = effect != null ? effect.EffectText : null;
-            if (text == null || string.IsNullOrEmpty(text.text)) return;
-            string atual = text.text;
-            if (Fixes.TryGetValue(atual, out var traduzido))
+            // Um postfix que lança no Apply de um dos três campos derrubaria os outros; cada campo
+            // é isolado e o texto nativo do jogo é sempre o fallback.
+            try
             {
-                text.text = traduzido;
-                return;
+                TMP_Text text = effect != null ? effect.EffectText : null;
+                if (text == null || string.IsNullOrEmpty(text.text)) return;
+                string atual = text.text;
+                string result = EventText.Line(atual, Portuguese, _state?.Invoke(), out string reason);
+                if (result != atual) { text.text = result; return; }
+                if (reason == EventText.Unknown && Diagnostic)
+                    _limited?.Write("BP-EVENTO: linha sem traducao: '" + Shape(atual) + "'");
             }
-            if (_diag && _seen.Add(atual))
-                _log?.LogInfo("BP-EVENTO: linha sem traducao: '" + atual + "'");
+            catch (Exception ex) { _limited?.Write("BetterPortuguese: efeito de evento preservado: " + ex.GetType().Name); }
         }
+
+        // Log limitado: nunca despeja a linha inteira nem por frame; teto de 160 caracteres.
+        private static string Shape(string text)
+            => text.Length <= 160 ? text : text.Substring(0, 160) + "…";
     }
 }

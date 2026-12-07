@@ -82,7 +82,9 @@ public sealed class Plugin : BaseUnityPlugin
         // Grupo proprio, com pin + casamento por NOME de parametro + try/catch no prefixo.
         StatusPatches.Install(harmony, () => States.Current, limited, message => log.LogInfo(message));
         // BP-EVENTO: linhas de efeito dos eventos ("★ Reroll a skill") nao passam pelo Localize.
-        EventEffectText.Install(harmony, () => States.Current != null && States.Current.Diagnostic, log);
+        // DIN-01: o grupo consulta States.Current + CurrentLanguage a CADA chamada (Original/off/EN
+        // devolvem o nativo); o diagnostico usa o mesmo OnceLog limitado das outras camadas.
+        EventEffectText.Install(harmony, () => States.Current, limited, message => log.LogInfo(message));
         if (mods != null) BetterTooltipsAdapter.Install(mods, () => States.Current, limited, message => log.LogInfo(message));
         log.LogInfo("BetterPortuguese " + Versao + " carregado.");
     }

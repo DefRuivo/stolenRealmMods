@@ -222,6 +222,7 @@ internal static class Program
         ChaosAffixTests.Run(Test, real);
         BardTextTests.Run(Test, real);
         CombatTextTests.Run(Test, real);
+        EventTextTests.Run(Test);
         CompositionTests.Run(Test, repo, real);
         StatusTests.Run(Test);
         ModTests.Run(Test, repo);
