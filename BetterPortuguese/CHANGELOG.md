@@ -4,6 +4,21 @@
 > CHG-REV documentation audit: 2026-10-16. No publication performed.
 > BP-6 packaging: 2026-10-17 (BRT). Release package built and pre-flighted; nothing published.
 
+## 0.2.8 — 2026-12-07
+
+- **Alvo Stolen Realm 1.4.11.** O pin de composição passa a `Assembly-CSharp.dll` SHA-256 `c654257c…` (Steam
+  `public`, build 27153428) e os dois snapshots pt-BR foram reextraídos contra essa build — 9.123 registros,
+  9.116 chaves pt-BR e 1.954 chaves corrigidas aprovadas em `Data/manifest.json` (SR1411-03 / BP1411-01).
+- **Nove rodadas de texto revisadas na 1.4.11:** desmontagem da Forja do Caos; afixos Tocados pelo Caos
+  (Invocação/Purgador); canções e efeitos do Bardo; turno × rodada e PA × PM nos textos de combate; falas,
+  resultados de evento e a narrativa da Caixa Surpresa; guarda de estado/idioma nos textos dinâmicos
+  (DIN-01/DIN-02); e o rótulo do rodapé *Select Tree*. Cada rodada entrou com `approvalTaskId` em
+  `Data/correcoes.diff.json`.
+- **Documentação do pacote:** README alinhado à build 1.4.11 (identidade do assembly, totais do corpus) e à
+  rodada em jogo registrada em 07/12/2026 sobre o payload `49d8f273…`.
+- **Versão 0.2.8.** 0.2.7 é imutável e já está publicada; este pacote ainda não foi publicado e o envio exige
+  o aval explícito do dono.
+
 ## 0.2.7 — 2026-11-26
 
 - **Subtítulo de Fortuna (SR-QA-07):** `Raro Sorte` passa a `Fortuna rara` no tooltip nativo, com a

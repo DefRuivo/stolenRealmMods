@@ -1,13 +1,14 @@
 # BetterPortuguese
 
-- **Version:** 0.2.7
+- **Version:** 0.2.8
 - **Author:** gumatos
 - **GUID:** `com.gumatos.betterportuguese`
-- **Works with:** Stolen Realm v1.4.8 (Steam `open_beta`, build 26767595, Unity 2022.3.62f2). The assembly gate was
-  re-pinned to this build in SR-BETA-06; the pt-BR snapshots are still the 1.3.1 extraction, so lines whose English
-  baseline changed are passed through untouched until the dataset is re-extracted (see "Keeping it working").
+- **Works with:** Stolen Realm v1.4.11 (Steam `public`, build 27153428, Unity 2022.3.62f2). The assembly gate is
+  pinned to this build (`Assembly-CSharp.dll` SHA-256 `c654257c…`, re-pinned in SR1411-03) and both pt-BR snapshots
+  were re-extracted against it (BP1411-01); a line whose English baseline changes later is passed through untouched
+  until the dataset is re-extracted (see "Keeping it working").
 - **Needs:** BepInEx 5 (r2modman installs it for you).
-- **Status:** package built and under release review; nothing is published and publication requires the owner's explicit go-ahead. The in-game round for this exact build is still pending (see *Validation state* below).
+- **Status:** 0.2.7 is published; this 0.2.8 package is built and pre-flighted locally, and publishing it requires the owner's explicit go-ahead. The in-game round for the 1.4.11 line is recorded in *Validation state* below.
 
 An independent BepInEx mod for Stolen Realm. It does not change gameplay, game files or other plugins. It includes complete **Original** and **Corrigido** snapshots, selectable through configuration. It does not require another mod from this project or a third-party library.
 
@@ -17,8 +18,8 @@ The package carries **both** snapshots, and you can switch between them at any t
 
 | Set | What it contains | When to use it |
 | --- | --- | --- |
-| `Original` | the game's Portuguese exactly as it is today, recorded as a complete snapshot (9,095 records from the union of the tables) | to confirm the game is untouched, or to compare against the corrected text |
-| `Corrigido` | the same 9,095 records, with the approved corrections applied | normal play (default) |
+| `Original` | the game's Portuguese exactly as it is today, recorded as a complete snapshot (9,123 records from the union of the tables) | to confirm the game is untouched, or to compare against the corrected text |
+| `Corrigido` | the same 9,123 records, with the approved corrections applied | normal play (default) |
 
 `Original` is not a partial list and it is not "the mod turned off": it is a whole snapshot shipped inside the DLL, so restoring it never depends on the game still having the same text. Switching is a configuration change (see below), not a reinstall.
 
@@ -35,10 +36,10 @@ Provides a Brazilian Portuguese localization overlay with a switch between **Ori
 What the number always means: `Corrigido` carries only text **approved by the owner**. Nothing is applied on the fly and no proposal file is ever loaded as a correction. Approval and runtime verification are separate gates, and this page keeps them separate too:
 
 - **Approval** covers every correction present in `Corrigido` — the owner signed off on each batch, and `correcoes.diff.json` records the approved change for each key.
-- **Runtime verification** is recorded per release, for one exact build. The in-game acceptance run recorded so far exercised an **earlier, 14-correction build** (`BetterPortuguese.dll` SHA-256 `2fc17bf4ed46300a4973c63d8ee6f892a7bf5bbcb6ec6ec138bc394062ac05b4`), not this 0.1.1 package. **The in-game round for this build is pending.**
+- **Runtime verification** is recorded per release, for one exact build. The in-game round on Stolen Realm **v1.4.11** was run on 2026-12-07 with `PortugueseBrazil(10)` and loaded the executable payload of SHA-256 `49d8f2735a6807e43b582ad484d08d77d89d420cdc8ffe53e63e97e42fa3b3d6` (log line: `snapshots completos; 9123 registros`); the owner's verdict was "parece tudo certo". A build that changes the payload beyond the version constant needs its own round.
 - A green build, a packed ZIP or a passing offline suite does not authorize publication.
 
-Both snapshots describe the same 9,095 records from the union of the tables, with 9,090 pt-BR keys present and two manual records preserved without approved pt-BR text. These totals describe the dataset, not coverage of every screen/string in the game, and never mean all 9,090 keys are nonempty translations. A `Corrigido` that adds text to records the game left empty will hold more entries than `Original` while keeping the same 9,095 records — `Original` is that baseline, not a copy of `Corrigido`.
+Both snapshots describe the same 9,123 records from the union of the tables, with 9,116 pt-BR keys present and two manual records preserved without approved pt-BR text. These totals describe the dataset, not coverage of every screen/string in the game, and never mean all 9,090 keys are nonempty translations. A `Corrigido` that adds text to records the game left empty will hold more entries than `Original` while keeping the same 9,095 records — `Original` is that baseline, not a copy of `Corrigido`.
 
 `pt-BR.mods.json` now contains 177 rules for the optional BetterTooltips 0.1.5 adapter (BP-MODS-1). It restores BT's notes when the game already localized the origin, keeps BP's localized base, lets BT regroup its English block identities, then translates only BT-owned output. Numbers, tags, blank lines and block order are preserved; live skill/attribute names use the native localizer and player names remain opaque. The adapter is active only with valid `Ativo=true`, `Conjunto=Corrigido`, `IntegracaoMods=true` and PortugueseBrazil. Missing/other-version BT disables this layer with a warning, not the base overlay. No hard BT dependency, new `Update` hook or BT/game asset edit is introduced. The evidence report `docs/automacao/BP-MODS-entrega.md` distinguishes the menu runtime proof (native Ascendancy/Stunned tooltips and English/disabled controls) from synthetic CLR coverage of aura/synergy ordering; it does not claim a live-combat census.
 
@@ -86,7 +87,7 @@ BP writes no material, font, color, number, mechanic, PlayerPrefs or global dict
 
 ## Install
 
-**Nothing here is published.** Publication requires the owner's explicit go-ahead; building, testing or packing the mod does not authorize it.
+**0.2.8 is not published** (0.2.7 is). Publishing this build requires the owner's explicit go-ahead; building, testing or packing the mod does not authorize it.
 
 **r2modman (recommended):** install this package in the Stolen Realm profile — the DLL and its `Data` folder go to `BepInEx\plugins\BetterPortuguese\`.
 
@@ -132,7 +133,7 @@ The mod reads both snapshots from inside the DLL and matches the game's Portugue
 
 - **It cannot break the game.** An override happens only while the game's current list still equals the recorded baseline. Anything that no longer matches is passed through untouched, so a changed or new text simply stays exactly as the game wrote it.
 - **The visible signal is the text itself.** A line that still appears in English (or in the old wording) no longer matched its key and was skipped — nothing is rewritten silently. `Diagnostico = true` plus the BepInEx log name the conflict by ID.
-- **A new game version needs a re-measurement, not just a rebuild.** The **assembly gate** now targets Stolen Realm **v1.4.8**, Steam `open_beta` build **26767595**, Unity **2022.3.62f2**, `Assembly-CSharp.dll` SHA-256 `6e97d5f543b631443af6b5c9b4737c46ce72bf3b4b2bd909abc8f478b2782d7a` (SR-BETA-06). The **dataset** snapshots and `Core/ResourceHashes.cs` are still the 1.3.1 extraction — the 1.3.1 identity they record stays honest until they are re-extracted against 1.4.8. After an update: re-extract both snapshots, re-pin the resource hashes, rerun the offline suite and the in-game check, then ship a new version — a published version is immutable, so a version bump is the fix.
+- **A new game version needs a re-measurement, not just a rebuild.** The **assembly gate** targets Stolen Realm **v1.4.11**, Steam `public` build **27153428**, Unity **2022.3.62f2**, `Assembly-CSharp.dll` SHA-256 `c654257cf6499f1819e606fb07ac70a10dd804eb9329310aca0896c8df50abea` (SR1411-03). The **dataset** snapshots and `Core/ResourceHashes.cs` were re-extracted against this build (BP1411-01) and record its identity. After an update: re-extract both snapshots, re-pin the resource hashes, rerun the offline suite and the in-game check, then ship a new version — a published version is immutable, so a version bump is the fix.
 
 **How to help:** if a line is still untranslated (or wrong) in game, copy the exact English text and, with `Diagnostico = true`, the matching BepInEx log line. The English line is the key every correction is matched against, so a paraphrase cannot be applied.
 
