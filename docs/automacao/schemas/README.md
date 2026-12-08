@@ -37,6 +37,9 @@ jsonschema -i evento-v1.json -s docs/automacao/schemas/evento-v1.json
 
 ## Referências
 
-- Documento principal: [KIT-02-entrega.md](../KIT-02-entrega.md)
-- Matriz de compatibilidade: [KIT-02-matriz-compatibilidade.md](../KIT-02-matriz-compatibilidade.md)
-- Plano de migração: [KIT-02-plano-migracao.md](../KIT-02-plano-migracao.md)
+- Documento principal: `KIT-02-entrega.md`
+- Matriz de compatibilidade: `KIT-02-matriz-compatibilidade.md`
+- Plano de migração: `KIT-02-plano-migracao.md`
+
+Esses três documentos do KIT-02 não estão versionados neste repositório (fora do git, no histórico de trabalho local);
+citados como texto de propósito, sem link quebrado.

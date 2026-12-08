@@ -1,6 +1,6 @@
 # Convenção de TEXTO e COR das tooltips (padrão do projeto)
 
-Este é o documento de **TEXTO** da família do [`PROCESSO-REVISAO.md`](PROCESSO-REVISAO.md):
+Este é o documento de **TEXTO** da família do `PROCESSO-REVISAO.md` (que não está versionado neste repositório, por isso sem link):
 aquele diz *como* uma entrega é revisada (revisor independente, prova, travas); este diz
 **como o texto de uma tooltip é montado e colorido**, para que qualquer frente futura siga
 sem perguntar. Decisão do dono, 01/10/2026, na ordem exata dele.

@@ -96,6 +96,5 @@ Exit 0 dos checks/builds/release-check normal prova somente o escopo executado. 
 
 ## 5. Origem das decisões e gates
 
-- [ORG-R1 parte 01 — inventário e layout](automacao/ORG-R1-parte01.md), [parte 02 — índice/retenção proposta](automacao/ORG-R1-parte02.md), [parte 03 — erratas e saneamentos](automacao/ORG-R1-parte03.md) e [parte 04 — decisão final](automacao/ORG-R1-parte04.md). Em divergência com a medição preliminar, vale a decisão final/errata, não o primeiro total medido.
-- [Gate R2 — ignore/índice](automacao/ORG-R2-GATE-parte01.md) e [gate R3 — movimento/compatibilidade](automacao/ORG-R3-GATE-parte01.md).
-- [ORG-R4 limpeza nominal](automacao/ORG-R4-LIMPA-parte01.md). O gate original R4 deve conferir limpeza e esta política juntos; documentação não repete remoções nem fecha o gate humano de release.
+As partes ORG-R1 (inventário e layout; índice/retenção proposta; erratas e saneamentos; decisão final) e os gates R2 (ignore/índice), R3 (movimento/compatibilidade) e R4 (limpeza nominal) não estão versionados neste repositório — ficaram fora do git, no histórico de trabalho local — e por isso não são linkados aqui. Em divergência com a medição preliminar, vale a decisão final/errata, não o primeiro total medido.
+- O gate original R4 deve conferir limpeza e esta política juntos; documentação não repete remoções nem fecha o gate humano de release. O gate original R4 deve conferir limpeza e esta política juntos; documentação não repete remoções nem fecha o gate humano de release.

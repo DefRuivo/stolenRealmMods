@@ -87,7 +87,7 @@ namespace FollowUpMod
             }
             catch (Exception ex) { Log.LogWarning("FU: contagem de patches falhou: " + ex.GetType().Name); }
 
-            Log.LogInfo("FollowUpMod " + Version + " ativo: " + ok + "/8 patches; metodos patcheados=" + hookTypes
+            Log.LogInfo("FollowUpMod " + Version + " carregado. patches aplicados: " + ok + "/8; metodos patcheados=" + hookTypes
                 + " [" + string.Join(", ", alvos) + "]"
                 + (failed.Count == 0 ? "" : " falhas=" + string.Join(",", failed)));
         }
