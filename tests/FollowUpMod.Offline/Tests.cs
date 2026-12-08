@@ -1,5 +1,7 @@
 using FollowUpMod;
 
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
 static void Check(bool ok, string name)
 {
     Console.WriteLine((ok ? "PASS " : "FAIL ") + name);
@@ -43,4 +45,5 @@ Check(g.Promote && g.TargetLevel == 15 && g.LevelsToGrant == 10, "membro 5 sobe 
 Check(CoopLevelPolicy.GroupMinimum(Array.Empty<int>()) == 0, "grupo vazio devolve minimo 0");
 Check(CoopLevelPolicy.GroupMinimum(null!) == 0, "grupo nulo devolve minimo 0");
 
+AdmissionTests.Run(Check);
 Console.WriteLine(Environment.ExitCode == 0 ? "ALL PASS" : "HAS FAILURES");

@@ -9,5 +9,11 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../FollowUpMod/CoopLevelPolicy.cs" Link="CoopLevelPolicy.cs" />
+    <Compile Include="../../FollowUpMod/GroupAnchors.cs" Link="GroupAnchors.cs" />
+    <Compile Include="../../FollowUpMod/Patches.cs" Link="Patches.cs" />
+    <Compile Include="../../FollowUpMod/PromotionService.cs" Link="PromotionService.cs" />
+    <Compile Include="../../FollowUpMod/SelectionGate.cs" Link="SelectionGate.cs" />
+    <Compile Include="../../FollowUpMod/SessionGuard.cs" Link="SessionGuard.cs" />
+    <Reference Include="0Harmony"><HintPath>../../lib/0Harmony.dll</HintPath></Reference>
   </ItemGroup>
 </Project>
