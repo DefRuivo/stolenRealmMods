@@ -10,7 +10,7 @@ namespace FollowUpMod
     /// validacao em jogo: patch anexado e nenhuma linha).
     /// </summary>
     /// <summary>Sonda de vida: prova que QUALQUER prefixo/postfix deste plugin roda neste processo.</summary>
-    [HarmonyLib.HarmonyPatch(typeof(Character), "get_Level")]
+    [HarmonyLib.HarmonyPatch(typeof(Character), "get_Level", new System.Type[0])]
     internal static class DiagProbePatch
     {
         [HarmonyLib.HarmonyPostfix]

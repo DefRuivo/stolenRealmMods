@@ -9,36 +9,91 @@ namespace FollowUpMod
     /// </summary>
     internal static class SelectionGate
     {
-        internal static void Prepare(CharacterChoiceManager manager)
+        internal static void Prepare(CharacterChoiceManager manager, Character candidate)
         {
-            Diag.Write("prefix entrou");
             try
             {
-                var candidate = manager != null && manager.selectedCharacterChoiceItem != null
-                    ? manager.selectedCharacterChoiceItem.Character
-                    : null;
-                Diag.Write("prefix entrou candidato=" + (candidate == null ? "null" : candidate.CharacterName + "/nivel " + candidate.Level));
-                FollowUpModPlugin.Log.LogInfo("FU: prefix entrou candidato=" +
-                    (candidate == null ? "null" : candidate.CharacterName + "/nivel " + candidate.Level + "/selecionado " + candidate.SelectedForBattle));
-                if (candidate == null) return;
-                if (candidate.SelectedForBattle)
+                if (!FollowUpModPlugin.AdmissionHooksReady)
                 {
-                    FollowUpModPlugin.Log.LogInfo("FU: candidato ja selecionado; nada a fazer");
+                    Diag.Write("inerte: hooks_incompletos");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (hooks_incompletos)");
                     return;
                 }
-
-                var ctx = Context.Read();
-                Diag.Write("contexto mp=" + ctx.IsMultiplayer + " rog=" + ctx.IsRoguelike + " regra=" + ctx.HostAnnouncesRule);
-                if (!ctx.IsMultiplayer) { FollowUpModPlugin.Log.LogInfo("FU: inerte (not_multiplayer)"); return; }
-                if (!ctx.IsRoguelike) { FollowUpModPlugin.Log.LogInfo("FU: inerte (not_roguelike)"); return; }
-                if (!ctx.HostAnnouncesRule)
+                if (manager == null)
                 {
-                    // Modo cliente (validacao): o host nao tem o mod, entao a regra nao foi
-                    // anunciada no lobby. Em vez de ficar inerte, adequamos o nivel localmente.
-                    // O jogo continua decidindo aceitar/recusar com a regra original, agora
-                    // comparando o nivel ja adequado.
-                    Diag.Write("host sem regra: modo cliente");
-                    FollowUpModPlugin.Log.LogInfo("FU: host sem regra (" + CoopLevelPolicy.LobbyKey + "); modo cliente (adequa localmente)");
+                    Diag.Write("inerte: manager_nulo");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (manager_nulo)");
+                    return;
+                }
+                if (candidate == null)
+                {
+                    Diag.Write("inerte: candidato_nulo");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (candidato_nulo)");
+                    return;
+                }
+                if (candidate.SelectedForBattle)
+                {
+                    Diag.Write("inerte: ja_selecionado");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (ja_selecionado)");
+                    return;
+                }
+                var session = NetworkingManager.Instance;
+                if (session == null)
+                {
+                    Diag.Write("inerte: sessao_nula");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (sessao_nula)");
+                    return;
+                }
+                var net = session.NetworkManager;
+                var root = net?.Root;
+                if (net == null)
+                {
+                    Diag.Write("inerte: net_nula");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (net_nula)");
+                    return;
+                }
+                if (root == null)
+                {
+                    Diag.Write("inerte: root_nulo");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (root_nulo)");
+                    return;
+                }
+                if (!root.PlayingMultiplayer)
+                {
+                    Diag.Write("inerte: nao_multiplayer");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (nao_multiplayer)");
+                    return;
+                }
+                if (!root.PlayingRoguelike)
+                {
+                    Diag.Write("inerte: nao_roguelike");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (nao_roguelike)");
+                    return;
+                }
+                if (Burst2Flame.Game.Instance == null || !Burst2Flame.Game.Instance.RoguelikeModeActive)
+                {
+                    Diag.Write("inerte: modo_roguelike_inativo");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (modo_roguelike_inativo)");
+                    return;
+                }
+                if (!PromotionService.IsLocalRosterCharacter(candidate))
+                {
+                    Diag.Write("inerte: fora_do_roster_local");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (fora_do_roster_local)");
+                    return;
+                }
+                if (!manager.CanAddCharacter)
+                {
+                    Diag.Write("inerte: nao_pode_adicionar");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (nao_pode_adicionar)");
+                    return;
+                }
+                byte connection = net.NetworkId;
+                if (root.AcceptedPartyByConnection.TryGetValue(connection, out var accepted) && accepted)
+                {
+                    Diag.Write("inerte: conexao_ja_aceita");
+                    FollowUpModPlugin.Log.LogInfo("FU: inerte (conexao_ja_aceita)");
+                    return;
                 }
 
                 var snapshot = GroupAnchors.Read(candidate);
@@ -57,36 +112,14 @@ namespace FollowUpMod
                     + (decision.CeilingLimited ? " ceiling_limited" : ""));
 
                 if (decision.Promote)
-                    PromotionService.Promote(candidate, decision.TargetLevel, decision.LevelsToGrant, decision.CeilingLimited);
+                    PromotionService.Promote(candidate, decision, session, root, connection);
             }
             catch (Exception ex)
             {
+                SessionGuard.Restore(candidate, unselect: false);
                 Diag.Write("EXCECAO no gate: " + ex.GetType().Name + ": " + ex.Message + " | " + ex.StackTrace);
                 FollowUpModPlugin.Log.LogWarning("FU: gate indisponivel, vanilla: " + ex.GetType().Name + ": " + ex.Message);
             }
-        }
-    }
-
-    internal static class Context
-    {
-        internal static CoopContext Read()
-        {
-            bool multiplayer = false, roguelike = false, announced = false;
-            try
-            {
-                var root = NetworkingManager.Instance != null && NetworkingManager.Instance.NetworkManager != null
-                    ? NetworkingManager.Instance.NetworkManager.Root
-                    : null;
-                multiplayer = root != null && root.PlayingMultiplayer;
-                roguelike = Burst2Flame.Game.Instance != null && Burst2Flame.Game.Instance.RoguelikeModeActive;
-                var lobby = SteamManager.instance != null ? SteamManager.instance.CurrentLobby : null;
-                announced = lobby.HasValue && !string.IsNullOrEmpty(lobby.Value.GetData(CoopLevelPolicy.LobbyKey));
-            }
-            catch (Exception ex)
-            {
-                FollowUpModPlugin.Log.LogWarning("FU: contexto de rede ilegivel: " + ex.GetType().Name);
-            }
-            return new CoopContext { IsMultiplayer = multiplayer, IsRoguelike = roguelike, HostAnnouncesRule = announced };
         }
     }
 }

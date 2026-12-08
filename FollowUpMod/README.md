@@ -3,7 +3,7 @@
 Raises the character you pick for a co-op Roguelike party up to the level of the first character already accepted in that party — the same number the game itself compares — with the game's own level rewards. A level-1 character joining a group whose first accepted member is level 18 enters at level 18 — skills, items and attributes included. Characters **above** that reference level are never touched.
 
 - **GUID:** `com.gumatos.followupmod`
-- **Version:** 0.1.0
+- **Version:** 0.1.1
 - **Works with:** Stolen Realm 1.4.9 (Steam public, buildid 26878331), Roguelike co-op
 - **Needs:** BepInEx 5 — r2modman installs it for you. Nothing else: no ModAPI, no BetterStats.
 - **BepInEx display name:** `FollowUpMod`
@@ -22,7 +22,7 @@ Raises the character you pick for a co-op Roguelike party up to the level of the
 
 **5. THE MOD NEVER LOWERS A CHARACTER.** A character at or above the reference level is left exactly as it is; whether it is accepted stays the game's own rule, with its original level tolerance (±2 levels in 1.4.9, `RoguelikeSettings.MaxLevelVariance`).
 
-**6. THE PROMOTED LEVEL IS NOT SAVED.** While a character is promoted its save is not written at all: the promoted level, the skills/items of that group and the rest of that session's progress for that character (loot, gold, XP) all stay in memory and are gone when the session ends. When the session ends the character is back to its original level. Other characters in the party keep saving normally.
+**6. ONCE ACCEPTED, THE PROMOTED LEVEL IS SAVED.** The level is raised *before* the game compares the party, so the character enters with it. From the moment the character is accepted into the party its save is written normally again: the promoted level, the rewards of that group and the rest of that character's session progress reach the file like any other progress, and the character comes back at that level when the game is reopened. What does **not** happen: nothing is written before acceptance (a selection that is undone, or refused by the game, leaves no level behind in the save), the mod never lowers a character, and it never touches a character that was already in the party.
 
 ---
 
@@ -30,7 +30,7 @@ Raises the character you pick for a co-op Roguelike party up to the level of the
 
 - **Level up before the check.** The adjustment happens in the prefix of `CharacterChoiceManager.ToggleSelectedCharacter`, before the game compares levels, so the original rule decides acceptance with the corrected level.
 - **Native rewards.** Each level granted opens the game's own level-up flow (skill, item and attribute choices) — nothing is invented or skipped.
-- **Auto-revert when the character leaves.** If the character does not stay in the party, its level is restored immediately and its pending level-up entries are removed from the game's queue, so it does not owe attribute/skill/item choices for a promotion that never applied.
+- **Auto-revert only when the character is not accepted.** If the character never gets into the party (the selection is undone, or the game refuses it), its level is restored immediately and its pending level-up entries are removed from the game's queue, so it does not owe attribute/skill/item choices for a promotion that never applied. Once the character is accepted, the level stays and is saved.
 - **Ceiling aware.** The promotion never goes past `Character.MaxLevel`, the game's global level cap (30 in 1.4.9). That is **not** the Roguelike cap of 20 (`RoguelikeSettings.RoguelikeMaxLevel`, which limits the rewards inside a run): a vanilla party tops out at 20, so the ceiling never binds there and the log only marks `ceiling_limited` when another mod raises the global cap.
 
 ### Level-up order
@@ -66,7 +66,7 @@ FU: promovido nivel 1->18 (Level=18) niveis=17
 
 ## Not verified in game yet
 
-The 0.1.0 session that was played ran in **client mode** (`contexto ... regra=False`, `host sem regra: modo cliente`) with a level-1 character promoted to 18, every reward granted in stage order and the level restored when the character left. These paths are written but were **not observed** in a real session:
+The 0.1.0 session that was played ran in **client mode** (`contexto ... regra=False`, `host sem regra: modo cliente`) with a level-1 character promoted to 18 and every reward granted in stage order; that build did not persist the promotion, which 0.1.1 now does (see CHANGELOG). These paths are written but were **not observed** in a real session:
 
 - the host announcing the rule (`FU: lobby anunciado min=... ok=...`) — the recorded log has no announce line at all, so that branch never ran;
 - two machines, both modded, agreeing on the same reference level at the same time;
@@ -100,13 +100,13 @@ Sobe o personagem escolhido para a party de co-op Roguelike até o nível do **p
 
 **5. O MOD NUNCA REBAIXA PERSONAGEM.** No nível de referência ou acima, permanece como está; a aceitação continua sendo a regra do jogo, com a tolerância original (±2 níveis na 1.4.9, `RoguelikeSettings.MaxLevelVariance`).
 
-**6. O NÍVEL PROMOVIDO NÃO É GRAVADO.** Enquanto promovido, o save daquele personagem **não é escrito**: o nível promovido, as skills/itens daquele grupo e o resto do progresso da sessão daquele personagem (loot, ouro, XP) ficam só na memória e somem quando a sessão termina. Ao fim da sessão ele volta ao nível de antes. Os demais personagens da party continuam salvando normalmente.
+**6. DEPOIS DO ACEITE, O NÍVEL PROMOVIDO É GRAVADO NO SAVE.** O nível sobe **antes** da comparação do jogo, então o personagem entra com ele. A partir do momento em que o personagem é aceito na party, o save dele volta a ser escrito normalmente: o nível promovido, as skills/itens daquele grupo e o resto do progresso da sessão daquele personagem (loot, ouro, XP) chegam ao arquivo como qualquer progresso normal, e o personagem volta com esse nível quando o jogo é reaberto. O que **não** acontece: nada é gravado antes do aceite (seleção desfeita ou recusada pelo jogo não deixa nível nenhum no save), o mod nunca rebaixa ninguém e nunca mexe em quem já estava na party.
 
-Se o personagem não ficar na party, o nível é devolvido na hora e as escolhas de nível pendentes dele são removidas da fila do jogo.
+Se o personagem **não** entrar na party (seleção desfeita ou recusada), o nível é devolvido na hora e as escolhas de nível pendentes dele são removidas da fila do jogo.
 
 ### Ainda não verificado em jogo
 
-A sessão da 0.1.0 rodou em **modo cliente** (`contexto ... regra=False`, `host sem regra: modo cliente`), com um personagem nível 1 promovido a 18, todas as recompensas na ordem por etapa e o nível devolvido quando ele saiu. Estes caminhos existem no código mas **não foram observados** numa sessão real:
+A sessão da 0.1.0 rodou em **modo cliente** (`contexto ... regra=False`, `host sem regra: modo cliente`), com um personagem nível 1 promovido a 18 e todas as recompensas na ordem por etapa; aquela build não persistia a promoção, o que a 0.1.1 passa a fazer (ver CHANGELOG). Estes caminhos existem no código mas **não foram observados** numa sessão real:
 
 - o host anunciando a regra (`FU: lobby anunciado min=... ok=...`) — o log gravado não tem nenhuma linha de anúncio, ou seja esse ramo nunca rodou;
 - duas máquinas, as duas com o mod, concordando no mesmo nível de referência ao mesmo tempo;

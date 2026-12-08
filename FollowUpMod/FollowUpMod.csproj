@@ -5,8 +5,8 @@
     <AssemblyName>FollowUpMod</AssemblyName>
     <RootNamespace>FollowUpMod</RootNamespace>
     <PackageId>FollowUpMod</PackageId>
-    <Version>0.1.0</Version>
-    <Description>Ajusta o nivel do personagem ao minimo do grupo de co-op Roguelike, sem rebaixar personagens altos e sem gravar a promocao no save.</Description>
+    <Version>0.1.1</Version>
+    <Description>Ajusta o nivel do personagem ao minimo do grupo de co-op Roguelike, sem rebaixar personagens altos, elevando o nivel antes da comparacao do jogo e gravando a promocao no save depois que o personagem e aceito na party.</Description>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <CommonLibDir Condition="'$(CommonLibDir)' == ''">$(MSBuildThisFileDirectory)..\lib</CommonLibDir>
     <GameLibDir Condition="'$(GameLibDir)' == ''">E:\SteamLibrary\steamapps\common\Stolen Realm\Stolen Realm_Data\Managed</GameLibDir>

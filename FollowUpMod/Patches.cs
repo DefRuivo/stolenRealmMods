@@ -15,51 +15,122 @@ namespace FollowUpMod
     {
         [HarmonyPrefix]
         [HarmonyPriority(Priority.First)]
-        private static void Prefix(CharacterChoiceManager __instance) => SelectionGate.Prepare(__instance);
-
-        [HarmonyPostfix]
-        private static void Postfix(CharacterChoiceManager __instance)
+        private static void Prefix(CharacterChoiceManager __instance, out Character __state)
         {
-            // Auto-cura: o prefixo promove para passar pela comparacao nativa. Se o personagem
-            // NAO ficou selecionado (o jogador removeu, ou o jogo recusou por outro motivo),
-            // o nivel volta ao original - sem isso, quem so passou pela tela ficava devendo
-            // atributos/skills/itens de uma promocao que nao valeu.
+            __state = null!;
             try
             {
-                var c = __instance != null && __instance.selectedCharacterChoiceItem != null
-                    ? __instance.selectedCharacterChoiceItem.Character
-                    : null;
-                if (c != null && !c.SelectedForBattle && SessionGuard.IsPromoted(c))
-                {
-                    int antes = (int)c.Level;
-                    if (SessionGuard.RestoreOne(c))
-                    {
-                        int removidos = PromotionService.ClearPendingLevels(c);
-                        PromotionService.Forget(c);
-                        Diag.Write("fila de niveis limpa de " + c.CharacterName + ": " + removidos + " entrada(s)");
-                        Diag.Write("desfez promocao de " + c.CharacterName + " (" + antes + "->" + c.Level + ")");
-                        FollowUpModPlugin.Log.LogInfo("FU: " + c.CharacterName + " nao ficou na party; nivel " + antes + "->" + c.Level
-                            + " desfeito; fila de niveis limpa=" + removidos);
-                    }
-                }
+                if (__instance == null || __instance.selectedCharacterChoiceItem == null) return;
+                var tileCharacter = __instance.selectedCharacterChoiceItem.Character;
+                if (tileCharacter == null) return;
+                __state = tileCharacter;
+                SelectionGate.Prepare(__instance, tileCharacter);
+            }
+            catch (Exception ex) { Diag.Write("pré-seleção indisponível: " + ex.GetType().Name); }
+        }
+
+        [HarmonyPostfix]
+        private static void Postfix(Character __state)
+        {
+            try
+            {
+                SessionGuard.RestoreIfUnselected(__state); // o jogo pode ter trocado/limpado o tile
+                if (NetworkingManager.Instance != null && NetworkingManager.Instance.IsServer) HostAnnouncer.Publish();
             }
             catch (Exception ex) { Diag.Write("pos-gate falhou: " + ex.GetType().Name); }
+        }
 
-            if (NetworkingManager.Instance == null || !NetworkingManager.Instance.IsServer) return;
-            HostAnnouncer.Publish();
+        [HarmonyFinalizer]
+        private static void Finalizer(Character __state, Exception __exception)
+        {
+            if (__exception == null) return;
+            try { SessionGuard.Restore(__state, unselect: true); }
+            catch (Exception ex) { Diag.Write("FU: finalizador nao restaurou: " + ex.GetType().Name); }
         }
     }
 
-    /// <summary>
-    /// Bloqueia o save do personagem promovido: nivel e recompensas desta sessao nao chegam ao
-    /// arquivo. Bloquear (em vez de trocar o nivel durante o save) evita a recursao causada por
-    /// SaveDataThrottler -> Character.Save sincrono + setter de ExperienceLevel enfileirando save.
-    /// </summary>
+    /// <summary>O save nativo só é bloqueado enquanto existir uma promoção provisória.</summary>
     [HarmonyPatch(typeof(Character), "Save", new[] { typeof(bool) })]
     internal static class SaveGuardPatch
     {
         [HarmonyPrefix]
-        private static bool Prefix(Character __instance) => !SessionGuard.ShouldBlockSave(__instance);
+        private static bool Prefix(Character __instance, bool force)
+        {
+            // Gancho mais critico do mod: excecao aqui descartaria o save em silencio.
+            // Fail-open quando nao ha promocao provisoria; fail-closed quando ha.
+            try { return SessionGuard.AllowSave(__instance, force); }
+            catch (Exception ex)
+            {
+                Diag.Write("FU: guarda de save indisponivel: " + ex.GetType().Name + ": " + ex.Message);
+                FollowUpModPlugin.Log.LogWarning("FU: guarda de save indisponivel, decisao de emergencia: " + ex.GetType().Name);
+                try { return !SessionGuard.ShouldBlockSave(__instance); }
+                catch { return true; }
+            }
+        }
+    }
+
+    // A coroutine nativa já esperou AcceptedPartyByConnection[local] e MyPartyCharacters.
+    // O helper enfileira o primeiro save, por isso a liberação precisa ocorrer antes de seu corpo.
+    [HarmonyPatch(typeof(GameLogic), "AcceptCharacterChoicesHelper", new[] { typeof(bool), typeof(bool) })]
+    internal static class NativeAcceptancePatch
+    {
+        [HarmonyPrefix]
+        private static void Prefix(bool loadingFromSave, bool hasCharactersInPartyDueToDiconnection)
+        {
+            try { PromotionService.AcceptNativeParty(loadingFromSave, hasCharactersInPartyDueToDiconnection); }
+            catch (Exception ex) { Diag.Write("FU-CICLO: aceite não observado: " + ex.GetType().Name); }
+        }
+    }
+
+    // O Update nativo existente é também o consumidor da fila. Enfileirar no postfix
+    // não abre a janela nesta chamada, e o fallback só atua após a chegada estável.
+    [HarmonyPatch(typeof(RoguelikeManager), "Update", new Type[0])]
+    internal static class ArrivalRewardsPatch
+    {
+        [HarmonyPostfix]
+        private static void Postfix(RoguelikeManager __instance)
+        {
+            try { SessionGuard.QueueMissingRewardsAfterArrival(__instance); }
+            catch (Exception ex) { Diag.Write("FU-CICLO: verificação da chegada indisponível: " + ex.GetType().Name); }
+        }
+    }
+
+    [HarmonyPatch(typeof(Character), nameof(Character.SelectedForBattleDidSet), new[] { typeof(bool) })]
+    internal static class SelectionLostPatch
+    {
+        [HarmonyPostfix]
+        private static void Postfix(Character __instance, bool val)
+        {
+            if (val) return;
+            try { SessionGuard.RestoreIfUnselected(__instance); }
+            catch (Exception ex) { Diag.Write("FU-CICLO: retirada não observada: " + ex.GetType().Name); }
+        }
+    }
+
+    [HarmonyPatch(typeof(CharacterChoiceManager), nameof(CharacterChoiceManager.CancelOutOfExecuteAcceptCharacterChoicesCoroutine), new Type[0])]
+    internal static class CancelGuestWaitPatch
+    {
+        [HarmonyPrefix]
+        private static void Prefix(UnityEngine.Coroutine ___waitForHostToAcceptPartyCoroutine, out bool __state)
+            => __state = ___waitForHostToAcceptPartyCoroutine != null;
+
+        [HarmonyPostfix]
+        private static void Postfix(UnityEngine.Coroutine ___waitForHostToAcceptPartyCoroutine, bool __state)
+        {
+            if (__state && ___waitForHostToAcceptPartyCoroutine == null)
+                PendingCleanup.Run(unselect: true, currentSessionOnly: true);
+        }
+    }
+
+    [HarmonyPatch(typeof(DifficultySettingManager), "CloseSelectDifficultyWindow", new Type[0])]
+    internal static class CancelDifficultyPatch
+    {
+        [HarmonyPrefix]
+        private static void Prefix(bool ___needsPartyAccept)
+        {
+            // SelectDifficulty zera o campo antes de chamar AcceptCharacterChoices/CloseWindow.
+            if (___needsPartyAccept) PendingCleanup.Run(unselect: true, currentSessionOnly: true);
+        }
     }
 
     /// <summary>Sessao de rede iniciada: reanuncia o minimo do grupo vigente.</summary>
@@ -69,24 +140,33 @@ namespace FollowUpMod
         [HarmonyPostfix]
         private static void Postfix(bool value)
         {
-            if (value) HostAnnouncer.Publish();
+            if (!value) return;
+            try { HostAnnouncer.Publish(); }
+            catch (Exception ex) { Diag.Write("FU: anuncio indisponivel: " + ex.GetType().Name); }
         }
     }
 
-    /// <summary>
-    /// Saida de sessao: devolve o nivel original aos personagens vivos e descarta as marcas.
-    /// Restaurar ANTES de esquecer e o que garante que nenhum save do encerramento grave o
-    /// nivel promovido.
-    /// </summary>
-    [HarmonyPatch(typeof(NetworkingManager), "ExecuteExitToMainMenu", new System.Type[0])]
+    // Método síncrono antes do teardown; não o factory de IEnumerator do menu.
+    [HarmonyPatch(typeof(NetworkingManager), nameof(NetworkingManager.ExitToMainMenu), new[] { typeof(string), typeof(bool) })]
     internal static class SessionEndPatch
     {
-        [HarmonyPostfix]
-        private static void Postfix()
+        [HarmonyPrefix]
+        private static void Prefix() => PendingCleanup.Run(unselect: false, currentSessionOnly: false);
+    }
+
+    [HarmonyPatch(typeof(NetworkingManager), nameof(NetworkingManager.NoteSessionStarted), new Type[0])]
+    internal static class SessionStartPatch
+    {
+        [HarmonyPrefix]
+        private static void Prefix() => PendingCleanup.Run(unselect: false, currentSessionOnly: false);
+    }
+
+    internal static class PendingCleanup
+    {
+        internal static void Run(bool unselect, bool currentSessionOnly)
         {
-            SessionGuard.RestoreAllAndForget();
-            PromotionService.Reset();
-            FollowUpModPlugin.Log.LogInfo("FU: sessao encerrada; nivel original restaurado");
+            try { SessionGuard.RestorePending(unselect, currentSessionOnly); }
+            catch (Exception ex) { Diag.Write("FU-CICLO: limpeza provisória incompleta: " + ex.GetType().Name); }
         }
     }
 
@@ -141,7 +221,17 @@ namespace FollowUpMod
     internal static class LevelUpFlowPatch
     {
         [HarmonyPrefix]
-        private static bool Prefix(RoguelikeManager __instance) => !LevelUpFlow.Handle(__instance);
+        private static bool Prefix(RoguelikeManager __instance)
+        {
+            // Em qualquer falha devolve false: o nativo assume e a UI nunca fica travada.
+            try { return !LevelUpFlow.Handle(__instance); }
+            catch (Exception ex)
+            {
+                Diag.Write("FU: fluxo de nivel indisponivel: " + ex.GetType().Name + ": " + ex.Message);
+                FollowUpModPlugin.Log.LogWarning("FU: fluxo de nivel indisponivel, nativo assume: " + ex.GetType().Name);
+                return false;
+            }
+        }
     }
 
     /// <summary>
