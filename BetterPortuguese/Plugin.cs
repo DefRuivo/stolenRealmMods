@@ -86,6 +86,9 @@ public sealed class Plugin : BaseUnityPlugin
         // devolvem o nativo); o diagnostico usa o mesmo OnceLog limitado das outras camadas.
         EventEffectText.Install(harmony, () => States.Current, limited, message => log.LogInfo(message));
         if (mods != null) BetterTooltipsAdapter.Install(mods, () => States.Current, limited, message => log.LogInfo(message));
+        // SR-QA-01: barra de abas da ficha — placa do "+ CODIGO" dimensionada pelo texto e alinhada as abas.
+        // Nao toca texto nem clique; so corrige o layout nativo depois que ele roda.
+        HeaderBarLayout.Install(harmony, message => log.LogInfo(message));
         log.LogInfo("BetterPortuguese " + Versao + " carregado.");
     }
     private void Install(string label, Func<MethodInfo> target, string patch)

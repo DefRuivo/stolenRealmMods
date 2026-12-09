@@ -239,7 +239,12 @@ namespace RoguelikeSkillTreeVisualizer
                 GameObject clone = UnityEngine.Object.Instantiate(menu.TabSkillTree.gameObject, pai);
                 clone.name = TabName;
                 clone.SetActive(true);
-                clone.transform.SetAsLastSibling();
+                // SR-QA barra: logo apos Fortunas. `SetAsLastSibling` deixava a aba depois de um
+                // eventual espaçador do prefab, e ela aparecia 110 px longe das nativas.
+                if (menu.TabFortunes != null)
+                    clone.transform.SetSiblingIndex(menu.TabFortunes.transform.GetSiblingIndex() + 1);
+                else
+                    clone.transform.SetAsLastSibling();
 
                 NativeUiHelpers.DisableLocalizers(clone);
 
@@ -349,7 +354,15 @@ namespace RoguelikeSkillTreeVisualizer
         {
             try
             {
-                float largura = LarguraDaAbaNativa(mgr, clone);
+                // SR-QA barra: a celula tem de ser a largura do PROPRIO rotulo. Travar na maior aba
+                // nativa (144,85u) deixava ~72 px de folga de cada lado e a aba "Arvores" aparecia
+                // 218 px depois de Fortunas, contra 54 px entre as nativas.
+                float largura = 0f;
+                TextMeshProUGUI proprio = clone != null
+                    ? clone.GetComponentInChildren<TextMeshProUGUI>(true) : null;
+                // sem folga extra: +8u deixava o vao da aba 6 px maior que o das nativas
+                if (proprio != null) largura = proprio.preferredWidth;
+                if (largura <= 1f) largura = LarguraDaAbaNativa(mgr, clone);
                 if (largura <= 1f)
                 {
                     return;
