@@ -4,6 +4,19 @@
 > CHG-REV documentation audit: 2026-10-16. No publication performed.
 > BP-6 packaging: 2026-10-17 (BRT). Release package built and pre-flighted; nothing published.
 
+## 0.2.9 — 2026-12-09
+
+- **Barra de abas da ficha (SR-QA-01).** O botão `+ CÓDIGO` cobria o "P" de *Personagem* desde a 1.4.9:
+  `CharacterMenusManager.LayoutHeader` posiciona o botão em X fixo e a placa nativa de 62 unidades não
+  acompanha o rótulo em pt-BR, que é mais largo que `+ CODE`. Passa a ser medido em `Runtime/HeaderBarLayout.cs`
+  (postfix do método nativo): a placa cresce **só quando o texto não cabe**, a borda direita é ancorada a 57 px
+  do primeiro glifo da aba e a baseline desce 3 px para casar com a das abas. O vão de 57 px é o mesmo das
+  abas nativas (medidos 54–57 px entre rótulos), então a barra lê como uma fileira só, centrada.
+- **Sem mudança de texto.** Nenhuma tradução, chave ou tooltip entra nesta versão; em inglês o rótulo nativo
+  (`+ CODE`) cabe na placa e o patch não altera nada.
+- **Medição em jogo (2026-12-09, 1920×1080, em partida):** vãos `+ CÓDIGO`→Personagem→Árvore de
+  Habilidades→Fortunas→Árvores em 57 / 54 / 56 / 56 px, baseline do botão a 1–2 px das abas.
+
 ## 0.2.8 — 2026-12-07
 
 - **Alvo Stolen Realm 1.4.11.** O pin de composição passa a `Assembly-CSharp.dll` SHA-256 `c654257c…` (Steam

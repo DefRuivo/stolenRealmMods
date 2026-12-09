@@ -52,7 +52,7 @@
       "publicar": true,
       "versao_publicada": "0.2.8",
       "publicado_em": "2026-12-08T00:22:24.805359Z",
-      "motivo": "Atualizacao nominal 0.2.8 autorizada pelo mantenedor em 07/12/2026: correcoes de traducao PT-BR do lote 1.4.11 (BP1411-01 a BP1411-08) sobre a base reextraida da build publica 27153428. Pacote gumatos-BetterPortuguese-0.2.8.zip (sha256 47be40b8638a8782ddc8fb62f4e068b93e265a347a508fa0d317824d7ba8f664), dependencia apenas do BepInExPack; ZIP no asset da Release pack-2026-12-07-betterportuguese-0.2.8. Envio nominal pelo Environment thunderstore (REL1411-04). | Anterior: Atualizacao nominal 0.2.7 autorizada pelo mantenedor em 30/11/2026: correcoes de traducao PT-BR acumuladas desde a 0.2.1 (0.2.2 a 0.2.7). Pacote gumatos-BetterPortuguese-0.2.7.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
+      "motivo": "Atualizacao nominal 0.2.9 autorizada pelo mantenedor em 09/12/2026: correcao de layout da barra de abas da ficha (SR-QA-01) - a placa do '+ CODIGO' passa a ser dimensionada pelo texto e ancorada as abas, sem mudanca de traducao. Pacote gumatos-BetterPortuguese-0.2.9.zip (sha256 0798371429067f7a2ba50a0fff97f6defce20a5ca3ce4a6805121efb9985de74), dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore. | Anterior: Atualizacao nominal 0.2.8 autorizada pelo mantenedor em 07/12/2026: correcoes de traducao PT-BR do lote 1.4.11 (BP1411-01 a BP1411-08) sobre a base reextraida da build publica 27153428. Pacote gumatos-BetterPortuguese-0.2.8.zip (sha256 47be40b8638a8782ddc8fb62f4e068b93e265a347a508fa0d317824d7ba8f664), dependencia apenas do BepInExPack; ZIP no asset da Release pack-2026-12-07-betterportuguese-0.2.8. Envio nominal pelo Environment thunderstore (REL1411-04). | Anterior: Atualizacao nominal 0.2.7 autorizada pelo mantenedor em 30/11/2026: correcoes de traducao PT-BR acumuladas desde a 0.2.1 (0.2.2 a 0.2.7). Pacote gumatos-BetterPortuguese-0.2.7.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
     },
     {
       "nome": "BetterStats",
@@ -99,10 +99,10 @@
     },
     {
       "nome": "RoguelikeSkillTreeVisualizer",
-      "publicar": false,
+      "publicar": true,
       "versao_publicada": "0.3.9",
       "publicado_em": "2026-11-30T21:50:40.059790Z",
-      "motivo": "Fora do lote 1.4.11 (REL1411-01): sem versao nova autorizada; reabrir no proximo lote. Atualizacao nominal 0.3.9 autorizada pelo mantenedor em 30/11/2026: rotulo da aba em portugues e ajustes desde a 0.3.7. Pacote gumatos-RoguelikeSkillTreeVisualizer-0.3.9.zip, dependencia BepInExPack + RealmApi 0.1.2. Envio nominal pelo Environment thunderstore."
+      "motivo": "Atualizacao nominal 0.3.10 autorizada pelo mantenedor em 09/12/2026: aba 'Arvores' volta ao ritmo das abas nativas (SR-QA-01) - celula com a largura do proprio rotulo e clone logo apos Fortunas. Pacote gumatos-RoguelikeSkillTreeVisualizer-0.3.10.zip (sha256 aef43aa4645fc013f8ed1d774f7777a55cee6b4d488bc97adcb3523811370ebe), dependencia BepInExPack + RealmApi 0.1.2. Envio nominal pelo Environment thunderstore. | Anterior: Fora do lote 1.4.11 (REL1411-01): sem versao nova autorizada; reabrir no proximo lote. Atualizacao nominal 0.3.9 autorizada pelo mantenedor em 30/11/2026: rotulo da aba em portugues e ajustes desde a 0.3.7. Pacote gumatos-RoguelikeSkillTreeVisualizer-0.3.9.zip, dependencia BepInExPack + RealmApi 0.1.2. Envio nominal pelo Environment thunderstore."
     },
     {
       "nome": "RoguelikeUnlimitedLevelProgression",

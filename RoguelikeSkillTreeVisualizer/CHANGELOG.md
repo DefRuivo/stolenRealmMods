@@ -6,6 +6,16 @@ that came out of a review.
 > Publication dates use ISO 8601 (BRT, UTC−03:00); undated older headings do not assert a release date.
 > CHG-REV documentation audit: 2026-10-16. These repository corrections do not modify previously published ZIPs.
 
+## 0.3.10 — 2026-12-09
+
+- **A aba "Árvores" volta ao ritmo das nativas (SR-QA-01).** `FixarLarguraDaAba` travava a célula na largura
+  da maior aba nativa (~145u): a aba aparecia **221 px** depois de *Fortunas*, contra ~56 px entre as nativas.
+  Agora a célula usa a largura do **próprio rótulo** (`preferredWidth`, sem folga extra), e o clone entra logo
+  após `TabFortunas` com `SetSiblingIndex` em vez de ir para o fim da lista — a aba deixa de cair depois de um
+  eventual espaçador do prefab.
+- **Medição em jogo (2026-12-09, 1920×1080):** vão Fortunas→Árvores em 56 px, igual aos 54–57 px das abas
+  nativas; a barra inteira fica com 57 / 54 / 56 / 56 px.
+
 ## 0.3.9 — 2026-11-26
 
 - **O rótulo da aba deixa de ser inglês.** Era `All Trees`, escrito direto na constante e sem chave no

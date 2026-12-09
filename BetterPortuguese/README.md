@@ -1,6 +1,6 @@
 # BetterPortuguese
 
-- **Version:** 0.2.8
+- **Version:** 0.2.9
 - **Author:** gumatos
 - **GUID:** `com.gumatos.betterportuguese`
 - **Works with:** Stolen Realm v1.4.11 (Steam `public`, build 27153428, Unity 2022.3.62f2). The assembly gate is
