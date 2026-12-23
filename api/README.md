@@ -3,7 +3,7 @@
 Modding API for Stolen Realm, with UI helpers and optional observational hooks.
 It is a base for other mods; it does not add playable content on its own.
 
-- **Version:** 0.1.2
+- **Version:** 0.1.3
 - **Author:** gumatos
 - **Category:** Mods (`mods`, `stolen-realm` community)
 - **BepInEx GUID:** `com.gumatos.realmapi`
@@ -82,16 +82,15 @@ and are used in the update step (`api/docs/target-game.json`) — **they are not
 | Field | Value | Checked at runtime? | How it was measured |
 |---|---|---|---|
 | Steam AppID | `1330000` | **NO** (documented identity) | game Steam manifest |
-| Game version | `1.4.8` | **YES** (`Application.version`) | `PlayerSettings` in `<game>/Stolen Realm_Data/globalgamemanagers` (Steam branch `open_beta`) |
-| Steam Build | `26767595` | **NO** (documented identity) | `buildid` in `appmanifest_1330000.acf` (`BetaKey open_beta`) |
+| Game version | `1.4.11` | **YES** (`Application.version`) | `PlayerSettings` in `<game>/Stolen Realm_Data/globalgamemanagers` (Steam branch `public`) |
+| Steam Build | `27153428` | **NO** (documented identity) | `buildid` in `appmanifest_1330000.acf` (`BetaKey public`) |
 | Unity | `2022.3.62f2` | **NO** (documented identity) | header of `globalgamemanagers` |
-| Assembly-CSharp SHA-256 | `6e97d5f543b631443af6b5c9b4737c46ce72bf3b4b2bd909abc8f478b2782d7a` | **YES** (`sha256sum`) | `sha256sum '<game>/Stolen Realm_Data/Managed/Assembly-CSharp.dll'` |
+| Assembly-CSharp SHA-256 | `c654257cf6499f1819e606fb07ac70a10dd804eb9329310aca0896c8df50abea` | **YES** (`sha256sum`) | `sha256sum '<game>/Stolen Realm_Data/Managed/Assembly-CSharp.dll'` |
 
 **Política de pin (SR-BETA-06): um alvo por vez, exato.** Não é faixa e não é "qualquer sha": cada build nova
 exige nova medição (`sha256sum` + `Smoke actual-game-hash` + `apiprobe`) e vira um pin novo. A build 1.3.1
-(`25240684` / `8bb4a7c5…`) foi **retirada** do gate de propósito. O `lib/Assembly-CSharp.dll` do repo ainda é a
-1.3.1 (referência de compilação, fora do escopo desta troca); builds da beta são feitos na cópia de trabalho com
-o assembly instalado.
+(`25240684` / `8bb4a7c5…`) e a antiga beta 1.4.8 (`26767595` / `6e97d5f5…`) foram **retiradas** do gate de propósito.
+O build deve usar a referência da build alvo.
 
 The values live in `Gumatos.RealmApi.ApiIdentity` (`api/Core/Contracts.cs`). Detail and reproducibility:
 `api/docs/target-game.json`. **If the version (`Application.version`) or the SHA-256 of the `Assembly-CSharp`
@@ -261,8 +260,8 @@ api/Smoke/bin/Release/net472/RealmApi.Smoke.exe \
   C:/dev/stolen-realm/api/Plugin/bin/Release/netstandard2.1/RealmApi.dll
 ```
 
-Result measured in this delivery: `Ran 62 tests; failures: 0`, exit 0 (`api/docs/smoke-result.json`, literal
-output in `api/docs/smoke-output.txt`). The base had 25; API-R1-I2 added 37, 5 of them cases per type
+Result measured in this delivery: `Ran 65 tests; failures: 0`, exit 0 (`api/docs/smoke-result.json`, literal
+output in `api/docs/smoke-output.txt`). The 1.4.11 identity update added a regression test rejecting the previous beta identity and re-ran the suite against the installed 1.4.11 assembly. The base had 25; API-R1-I2 added 37, 5 of them cases per type
 of the UI family (`target-present`, `target-absent`, `member-absent`, `signature-divergent`,
 `unbound-fails-closed`) plus real delegation in the CLR, the mutation opt-in, thread, missing/wrong host,
 atomic `Bind` and the test `actual-game-ui-requirements-metadata` (17 requirements checked against the
@@ -371,10 +370,10 @@ observacionais opcionais. Ela **não adiciona conteúdo jogável sozinha**.
 de tooltip; e não descobre sozinha onde o jogo guarda cada hospedeiro de UI (isso é do consumidor, via `UiHosts`).
 
 **Versão alvo do jogo (fail-closed).** O gate de runtime (`ApiIdentity.Matches`) compara **apenas** a versão
-(`Application.version` = `1.4.8`) e o SHA-256 do `Assembly-CSharp.dll`
-(`6e97d5f543b631443af6b5c9b4737c46ce72bf3b4b2bd909abc8f478b2782d7a`). AppID `1330000`, Build Steam `26767595` (branch
-`open_beta`) e Unity `2022.3.62f2` são identidade **documentada** do alvo, não comparadas em runtime. Se versão ou hash
-divergirem, a API **não instala hook nenhum**. O pin é único e exato, não uma faixa: a build 1.3.1 não é mais aceita
+(`Application.version` = `1.4.11`) e o SHA-256 do `Assembly-CSharp.dll`
+(`c654257cf6499f1819e606fb07ac70a10dd804eb9329310aca0896c8df50abea`). AppID `1330000`, Build Steam `27153428` (branch
+`public`) e Unity `2022.3.62f2` são identidade **documentada** do alvo, não comparadas em runtime. Se versão ou hash
+divergirem, a API **não instala hook nenhum**. O pin é único e exato, não uma faixa: as builds 1.3.1 e 1.4.8 não são mais aceitas
 (ver `docs/automacao/SR-BETA-06-pin.md`).
 
 **Instalar (previsto para depois da liberação).** Instale só quando um mod que você usa pedir esta dependência e

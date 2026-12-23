@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "realmapi-ui-family-implemented-surface",
-  "sha256": "764b72d84a976a534292a518d14177b76fdede070bf9979e649efc5df25d19d7",
+  "sha256": "1667d1f014155015e911276310df6ca5163c58ba06dbd78c96bdbd69332de7b5",
   "sources": [
     "api/Plugin/bin/Release/netstandard2.1/RealmApi.dll",
     "api/Core/bin/Release/netstandard2.0/RealmApi.Core.dll"
@@ -476,6 +476,8 @@
   "skillsEnum": {
     "name": "Gumatos.RealmApi.Skills.SkillTree",
     "fields": [
+      "Bard",
+      "Basic",
       "Chaos",
       "Cold",
       "Custom",

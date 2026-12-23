@@ -3,6 +3,9 @@ PASS identity-positive
 PASS identity-wrong-version
 PASS identity-wrong-hash
 PASS identity-null-fails-closed
+PASS identity-old-build-rejected
+PASS identity-previous-beta-rejected
+PASS skill-tree-append-only
 PASS subscription-null-rejected
 PASS subscription-dispose-idempotent
 PASS subscriber-isolation
@@ -60,6 +63,6 @@ PASS ui-skill-tree-delegation
 PASS ui-menu-delegation
 PASS ui-public-surface-in-plugin-metadata
 PASS actual-game-ui-requirements-metadata
-Ran 62 tests; failures: 0
+Ran 65 tests; failures: 0
 NAO_EXERCITADO: BepInEx/Unity runtime, gameplay, saves, multiplayer; somente CLR fixtures + metadados locais.
 SMOKE_EXIT=0

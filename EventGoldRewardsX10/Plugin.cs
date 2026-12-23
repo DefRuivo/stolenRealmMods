@@ -16,7 +16,7 @@ public sealed class Plugin : BaseUnityPlugin
 {
     public const string Id = "com.gumatos.eventgoldrewardsx10";
     public const string DisplayName = "Event Gold Rewards x10";
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
     private static bool ready;
     private static ConfigEntry<bool>? enabledSetting, verbose;
     private static ManualLogSource? log;
@@ -31,7 +31,7 @@ public sealed class Plugin : BaseUnityPlugin
         verbose = Config.Bind("General", "Verbose", false, "Log changes to event gold payouts.");
         try
         {
-            if (typeof(EventWindow).Module.ModuleVersionId != new Guid("f22b3897-820d-40a9-947c-d30f21940690"))
+            if (typeof(EventWindow).Module.ModuleVersionId != new Guid("f3daa3e8-863e-423f-8196-8ae6fb199fcc"))
                 throw new NotSupportedException("unsupported Stolen Realm build");
             var sequence = Target(typeof(EventWindow), "ExecuteActivateEvent", typeof(IEnumerator), typeof(ObservableRoomData),
                 typeof(PartyEvent), typeof(EventOption), typeof(EventAction), typeof(List<Character>), typeof(float));

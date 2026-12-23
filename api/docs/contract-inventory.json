@@ -5,7 +5,7 @@
   "counts": {
     "types": 57,
     "methods": 271,
-    "fields": 143,
+    "fields": 145,
     "properties": 50,
     "events": 13
   },
@@ -5194,6 +5194,20 @@
       "baseType": "System.Enum",
       "methods": [],
       "fields": [
+        {
+          "signature": "Gumatos.RealmApi.ContractReference.Skills.SkillTree Gumatos.RealmApi.ContractReference.Skills.SkillTree::Bard",
+          "isStatic": true,
+          "isReadOnly": false,
+          "hasConstant": true,
+          "constant": 13
+        },
+        {
+          "signature": "Gumatos.RealmApi.ContractReference.Skills.SkillTree Gumatos.RealmApi.ContractReference.Skills.SkillTree::Basic",
+          "isStatic": true,
+          "isReadOnly": false,
+          "hasConstant": true,
+          "constant": 8
+        },
         {
           "signature": "Gumatos.RealmApi.ContractReference.Skills.SkillTree Gumatos.RealmApi.ContractReference.Skills.SkillTree::Chaos",
           "isStatic": true,

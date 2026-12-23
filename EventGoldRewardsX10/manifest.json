@@ -1,6 +1,6 @@
 {
   "name": "EventGoldRewardsX10",
-  "version_number": "0.1.0",
+  "version_number": "0.1.1",
   "website_url": "https://github.com/DefRuivo/stolenRealmMods/tree/main/EventGoldRewardsX10",
   "description": "Event rewards that pay gold pay ten times as much. Costs, losses, XP, items, shop prices, battle loot and quest payouts are unchanged.",
   "dependencies": ["BepInEx-BepInExPack-5.4.2305"],

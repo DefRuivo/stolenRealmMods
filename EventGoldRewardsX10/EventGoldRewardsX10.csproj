@@ -4,7 +4,7 @@
     <LangVersion>10</LangVersion>
     <Nullable>enable</Nullable>
     <AssemblyName>EventGoldRewardsX10</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <CommonLibDir Condition="'$(CommonLibDir)' == ''">$(MSBuildThisFileDirectory)../lib</CommonLibDir>
   </PropertyGroup>
   <ItemGroup>

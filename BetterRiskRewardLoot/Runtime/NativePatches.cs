@@ -11,7 +11,7 @@ namespace BetterRiskRewardLoot.Runtime;
 
 internal static class NativePatches
 {
-    private static readonly System.Guid SupportedMvid = new System.Guid("f22b3897-820d-40a9-947c-d30f21940690");
+    private static readonly System.Guid SupportedMvid = new System.Guid("f3daa3e8-863e-423f-8196-8ae6fb199fcc");
     // Avoid binding System.Reflection.Emit.Label from the game's mscorlib at compile time.
     private static readonly FieldInfo InstructionLabels = typeof(CodeInstruction).GetField("labels");
     private static readonly Type[] ChoiceArgs = { typeof(int), typeof(Character), typeof(CharacterInfo) };

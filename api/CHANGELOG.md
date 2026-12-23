@@ -3,6 +3,11 @@
 > Dates use ISO 8601 (BRT, UTC−03:00). Implementation/audit dates are not publication dates.
 > CHG-REV documentation audit: 2026-10-16. No publication performed.
 
+## 0.1.3 — 2026-12-23
+
+- **Compatibility with Stolen Realm 1.4.11 (Steam public build 27153428).** The runtime identity check now targets the current public game version and assembly hash; the previous 1.4.8 beta identity is rejected. The optional hooks remain disabled by default.
+- The offline smoke suite and metadata checks were updated for the new identity; the suite ran 65 tests with 0 failures against the installed 1.4.11 assembly. No in-game hook session was run for this update.
+
 ## 0.1.2 — 2026-11-23
 
 - **Compatibilidade com a nova versão beta do jogo: 1.4.8 / buildid 26767595 (Bard Pack).** Esta versão existe para a API funcionar nessa build; o comportamento na 1.3.1 estável deixa de ser aceito pelo gate por decisão de política (pin único e exato).

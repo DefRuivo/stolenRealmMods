@@ -6,6 +6,9 @@ that came out of a review.
 > Publication dates use ISO 8601 (BRT, UTC−03:00); undated older headings do not assert a release date.
 > CHG-REV documentation audit: 2026-10-16. These repository corrections do not modify previously published ZIPs.
 
+## 0.3.11 — 2026-12-23
+- **Updated for Stolen Realm 1.4.11 (Steam public build 27153428).** Requires RealmApi 0.1.3 and declares that dependency in the package metadata and code. No skill-tree behaviour was changed; this maintenance update was built and checked against the 1.4.11 assembly, without a new in-game visual pass.
+
 ## 0.3.10 — 2026-12-09
 
 - **A aba "Árvores" volta ao ritmo das nativas (SR-QA-01).** `FixarLarguraDaAba` travava a célula na largura

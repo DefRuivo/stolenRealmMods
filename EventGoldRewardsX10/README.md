@@ -2,8 +2,8 @@
 
 Every event reward that pays gold pays ten times as much. If the event would normally hand you 2,500 gold, you get 25,000 instead. The gold amount in the event text is updated to match, so the number you read is the number you receive.
 
-- **Version:** 0.1.0
-- **Game:** Stolen Realm, Campaign and Roguelike. Built and tested on Steam build 26878331 (1.4.9).
+- **Version:** 0.1.1
+- **Game:** Stolen Realm, Campaign and Roguelike. Built and tested in game on Steam build 26878331 (1.4.9); public build 27153428 (1.4.11) passed a static/offline compatibility review (build, guard pin and native targets) but has not been exercised in a running game yet.
 - **Requires:** `BepInEx-BepInExPack-5.4.2305`. No other mod is required.
 - **BepInEx GUID:** `com.gumatos.eventgoldrewardsx10`
 

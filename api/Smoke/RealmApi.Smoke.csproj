@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net472</TargetFramework><LangVersion>10</LangVersion><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AssemblyName>RealmApi.Smoke</AssemblyName>
+    <!-- net472 runner: the SDK-generated netstandard2.1 redirect cannot load on this runtime. -->
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <NoWarn>$(NoWarn);MSB3276</NoWarn>
     <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">$(USERPROFILE)/AppData/Roaming/r2modmanPlus-local/StolenRealm/profiles/Default/BepInEx/core</BepInExCoreDir>
   </PropertyGroup>
   <ItemGroup>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- **Compatibility with Stolen Realm 1.4.11 (Steam public build 27153428).** Updated the build pin and verified the native event payout targets against the current public game. The gold multiplication rule is unchanged.
+- The offline suite and the target checks passed against the 1.4.11 assembly. This update has not been exercised in a running 1.4.11 session yet; the in-game payout measurements below are from 1.4.9.
+
 ## 0.1.0
 
 - Multiply positive event gold payouts by ten, after the game's own gold bonus and rounding, and show the boosted amount in the event text.

@@ -1,0 +1,9 @@
+{
+  "name": "RoguelikeBetterTreasure",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/DefRuivo/stolenRealmMods/tree/main/RoguelikeBetterTreasure",
+  "description": "Roguelike Treasure paths that give equipment always give at least one Legendary or Mythic item. All other gear in the reward is Rare or better. Gold and non-equipment rewards stay unchanged.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305"],
+  "categories": ["mods"],
+  "extra": { "author": "gumatos" }
+}

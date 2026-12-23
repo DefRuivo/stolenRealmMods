@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "runAt": "2026-10-11T04:38:20-03:00",
+  "runAt": "2026-12-23T00:29:00-03:00",
   "kind": "offline-smoke-not-in-game",
-  "command": "api/Smoke/bin/Release/net472/RealmApi.Smoke.exe C:/dev/stolen-realm/lib/Assembly-CSharp.dll C:/dev/stolen-realm/api/Plugin/bin/Release/netstandard2.1/RealmApi.dll",
+  "command": "api/Smoke/bin/Release/net472/RealmApi.Smoke.exe \"<game>/Stolen Realm_Data/Managed/Assembly-CSharp.dll\" api/Plugin/bin/Release/netstandard2.1/RealmApi.dll",
   "buildsBeforeRun": [
     {
       "project": "api/Core/RealmApi.Core.csproj",
@@ -35,7 +35,7 @@
       "errors": 0
     }
   ],
-  "ran": 62,
+  "ran": 65,
   "failures": 0,
   "exitCode": 0,
   "passing": [
@@ -44,6 +44,9 @@
     "identity-wrong-version",
     "identity-wrong-hash",
     "identity-null-fails-closed",
+    "identity-old-build-rejected",
+    "identity-previous-beta-rejected",
+    "skill-tree-append-only",
     "subscription-null-rejected",
     "subscription-dispose-idempotent",
     "subscriber-isolation",

@@ -2,8 +2,8 @@
 
 The harder the fight, the better the loot. This mod reads how many modifiers the enemies you defeated were carrying and uses that number to tilt the post-battle item rolls in Roguelike: the more modifiers, the better the odds of Rare, Legendary and Mythic items, and the lower the odds of Common and Uncommon ones.
 
-- **Version:** 0.1.1
-- **Game:** Stolen Realm, Roguelike mode, solo and co-op. Built for Steam build 26878331 (1.4.9).
+- **Version:** 0.1.2
+- **Game:** Stolen Realm, Roguelike mode, solo and co-op. Built for Steam build 26878331 (1.4.9) and updated for public build 27153428 (1.4.11); the 1.4.11 update passed the offline suite and static compatibility checks but has not yet been exercised in a running game.
 - **Requires:** `BepInEx-BepInExPack-5.4.2305`. No other mod is required.
 - **BepInEx GUID:** `com.gumatos.betterriskrewardloot`
 

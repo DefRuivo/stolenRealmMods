@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- **Compatibility with Stolen Realm 1.4.11 (Steam public build 27153428).** Updated the build identity check for the current public game. The rarity-scaling calculation and its multipliers are unchanged.
+- The offline suite passed against the 1.4.11 assembly and the native target checks passed. Gameplay was not re-measured in a running 1.4.11 session; the measurements below were taken on 1.4.9.
+
 ## 0.1.1
 
 - Remove the 12-modifier limit from the reward calculation. Every distinct modifier on a defeated, eligible enemy counts, with no cap per enemy or battle.
