@@ -127,9 +127,9 @@
       "nome": "EventGoldRewardsX10",
       "publicar": true,
       "somente_nominal": true,
-      "versao_publicada": "0.1.1",
+      "versao_publicada": "0.1.2",
       "motivo": "Atualizacao nominal 0.1.1 autorizada pelo mantenedor em 23/12/2026: compatibilidade com Stolen Realm 1.4.11 (publica, build 27153428); pin de build atualizado. Pacote gumatos-EventGoldRewardsX10-0.1.1.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore. | Anterior: Fora do lote 1.4.11 (REL1411-01): sem versao nova autorizada; reabrir no proximo lote. Primeira publicacao 0.1.0 autorizada pelo mantenedor (30/11/2026): ouro de recompensa de evento vale 10x na Campanha e no Roguelike, com custos, perdas, XP, itens, precos de loja, loot de batalha e ouro de missao intocados. Pacote gumatos-EventGoldRewardsX10-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore.",
-      "publicado_em": "2026-12-23T03:51:44.657905Z"
+      "publicado_em": "2026-12-23T21:00:05.519341Z"
     },
     {
       "nome": "RoguelikeBetterTreasure",
