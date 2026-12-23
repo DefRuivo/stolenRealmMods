@@ -80,8 +80,8 @@
     {
       "nome": "RealmApi",
       "publicar": true,
-      "versao_publicada": "0.1.2",
-      "publicado_em": "2026-11-24T02:11:39.000000Z",
+      "versao_publicada": "0.1.3",
+      "publicado_em": "2026-12-23T03:51:24.382834Z",
       "motivo": "Atualizacao nominal 0.1.3 autorizada pelo mantenedor em 23/12/2026: compatibilidade com Stolen Realm 1.4.11 (publica, build 27153428); identidade de runtime (versao e hash do Assembly-CSharp) atualizada, hooks opcionais continuam desligados por padrao. Envio nominal pelo Environment thunderstore. | Anterior: Fora do lote 1.4.9: nenhuma nova versão selecionada. PUBLICAR 0.1.1 (lote de 19/10): versao nova com o bloco de fonte/contribuicao no README. Autorizado pelo dono (verbatim: 'nao precisa mostrar a tabela so suba a nova release'). | Compatibilidade com a build beta 1.4.8 (Bard Pack), buildid 26767595, publicada em 24/11/2026.",
       "somente_nominal": true
     },
@@ -103,8 +103,8 @@
     {
       "nome": "RoguelikeSkillTreeVisualizer",
       "publicar": true,
-      "versao_publicada": "0.3.10",
-      "publicado_em": "2026-12-09T20:20:36.622855Z",
+      "versao_publicada": "0.3.11",
+      "publicado_em": "2026-12-23T03:51:31.013351Z",
       "motivo": "Atualizacao nominal 0.3.11 autorizada pelo mantenedor em 23/12/2026: passa a declarar RealmApi 0.1.3 para acompanhar a compatibilidade com Stolen Realm 1.4.11 (publica, build 27153428). Pacote gumatos-RoguelikeSkillTreeVisualizer-0.3.11.zip, dependencia BepInExPack + RealmApi 0.1.3. Envio nominal pelo Environment thunderstore. | Anterior: Atualizacao nominal 0.3.10 autorizada pelo mantenedor em 09/12/2026: aba 'Arvores' volta ao ritmo das abas nativas (SR-QA-01) - celula com a largura do proprio rotulo e clone logo apos Fortunas. Pacote gumatos-RoguelikeSkillTreeVisualizer-0.3.10.zip (sha256 aef43aa4645fc013f8ed1d774f7777a55cee6b4d488bc97adcb3523811370ebe), dependencia BepInExPack + RealmApi 0.1.2. Envio nominal pelo Environment thunderstore. | Anterior: Fora do lote 1.4.11 (REL1411-01): sem versao nova autorizada; reabrir no proximo lote. Atualizacao nominal 0.3.9 autorizada pelo mantenedor em 30/11/2026: rotulo da aba em portugues e ajustes desde a 0.3.7. Pacote gumatos-RoguelikeSkillTreeVisualizer-0.3.9.zip, dependencia BepInExPack + RealmApi 0.1.2. Envio nominal pelo Environment thunderstore."
     },
     {
@@ -119,24 +119,24 @@
       "nome": "BetterRiskRewardLoot",
       "publicar": true,
       "somente_nominal": true,
-      "versao_publicada": "0.1.1",
-      "publicado_em": "2026-11-30T21:37:22.933538Z",
+      "versao_publicada": "0.1.2",
+      "publicado_em": "2026-12-23T03:51:37.815356Z",
       "motivo": "Atualizacao nominal 0.1.2 autorizada pelo mantenedor em 23/12/2026: compatibilidade com Stolen Realm 1.4.11 (publica, build 27153428); pin de build atualizado. Pacote gumatos-BetterRiskRewardLoot-0.1.2.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore. | Anterior: Fora do lote 1.4.11 (REL1411-01): sem versao nova autorizada; reabrir no proximo lote. Atualizacao nominal 0.1.1 autorizada pelo mantenedor em 30/11/2026: remove o teto de 12 modificadores do calculo de raridade (todos os modificadores distintos contam). Pacote gumatos-BetterRiskRewardLoot-0.1.1.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
     },
     {
       "nome": "EventGoldRewardsX10",
       "publicar": true,
       "somente_nominal": true,
-      "versao_publicada": "0.1.0",
+      "versao_publicada": "0.1.1",
       "motivo": "Atualizacao nominal 0.1.1 autorizada pelo mantenedor em 23/12/2026: compatibilidade com Stolen Realm 1.4.11 (publica, build 27153428); pin de build atualizado. Pacote gumatos-EventGoldRewardsX10-0.1.1.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore. | Anterior: Fora do lote 1.4.11 (REL1411-01): sem versao nova autorizada; reabrir no proximo lote. Primeira publicacao 0.1.0 autorizada pelo mantenedor (30/11/2026): ouro de recompensa de evento vale 10x na Campanha e no Roguelike, com custos, perdas, XP, itens, precos de loja, loot de batalha e ouro de missao intocados. Pacote gumatos-EventGoldRewardsX10-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore.",
-      "publicado_em": "2026-11-30T19:31:54.700843Z"
+      "publicado_em": "2026-12-23T03:51:44.657905Z"
     },
     {
       "nome": "RoguelikeBetterTreasure",
       "publicar": true,
       "somente_nominal": true,
-      "versao_publicada": null,
-      "publicado_em": null,
+      "versao_publicada": "0.1.0",
+      "publicado_em": "2026-12-23T03:51:51.402332Z",
       "motivo": "Primeira publicacao 0.1.0 autorizada pelo mantenedor em 23/12/2026: recompensas de equipamento do Treasure no Roguelike com pelo menos um item Lendario ou Mitico e os demais Raros ou melhores; compatibilidade com Stolen Realm 1.4.11 (publica, build 27153428). Pacote gumatos-RoguelikeBetterTreasure-0.1.0.zip, dependencia apenas do BepInExPack. Envio nominal pelo Environment thunderstore."
     }
   ]
