@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-23
+
+- Documentation: add real in-game screenshots of the boosted event gold text (15,000 and 312,000 gold) and the unchanged 3,000 gold donation cost. No behaviour change.
+
 ## 0.1.1
 
 - **Compatibility with Stolen Realm 1.4.11 (Steam public build 27153428).** Updated the build pin and verified the native event payout targets against the current public game. The gold multiplication rule is unchanged.

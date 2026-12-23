@@ -4,7 +4,7 @@ Adds a **`Skills`** button that opens the game's **native skill tree**, read-onl
 character you chose. **No skill point is spent. No gameplay change.**
 
 - **GUID:** `com.gumatos.roguelikeskilltreevisualizer`
-- **Version:** 0.3.11
+- **Version:** 0.3.12
 - **Works with:** Stolen Realm 1.4.11 (Roguelike mode only) together with RealmApi 0.1.3. This maintenance update was built and checked offline against the 1.4.11 assembly; the in-game visual flow was not re-run for this version.
 - **Needs:** BepInEx 5 (r2modman installs it for you) **and** the **RealmApi** API
   (`com.gumatos.realmapi`, **0.1.3 or newer**) — see *Requirements* below.
@@ -49,6 +49,12 @@ it comes from the API's `UI` family (`Gumatos.RealmApi.UI`, source `api/` in the
 > **Removed in RSTV-29 (06/10):** there used to be a `Skills` button injected on the
 > **Select Party** screen next to `Choose Powerups`. It is **gone**; the modal button above
 > covers that screen, and the F10 shortcut still works there.
+
+## In-game view
+
+![All Trees tab showing the read-only skill trees](https://raw.githubusercontent.com/DefRuivo/stolenRealmMods/main/docs/img/mods/rstv-all-trees.png)
+
+*Real in-game view: the read-only **All Trees** tab and a native skill tooltip. Captured on an earlier Stolen Realm 1.4.x build; the 1.4.11 update is a dependency/compatibility maintenance update and this visual is unchanged.*
 
 ## What it does not do
 

@@ -2,7 +2,7 @@
 
 Every event reward that pays gold pays ten times as much. If the event would normally hand you 2,500 gold, you get 25,000 instead. The gold amount in the event text is updated to match, so the number you read is the number you receive.
 
-- **Version:** 0.1.1
+- **Version:** 0.1.2
 - **Game:** Stolen Realm, Campaign and Roguelike. Built and tested in game on Steam build 26878331 (1.4.9); public build 27153428 (1.4.11) passed a static/offline compatibility review (build, guard pin and native targets) but has not been exercised in a running game yet.
 - **Requires:** `BepInEx-BepInExPack-5.4.2305`. No other mod is required.
 - **BepInEx GUID:** `com.gumatos.eventgoldrewardsx10`
@@ -13,6 +13,16 @@ Every event reward that pays gold pays ten times as much. If the event would nor
 - Rewrites the dynamic `[gold]` text of the event so the reward button shows the boosted amount.
 - Works in Campaign and in Roguelike, for both the shared party events and the personal gold events.
 - Does nothing else: the game still picks the recipient, validates the reward and leaves the event data itself untouched, so a reloaded save reads the same event it always did.
+
+## In-game
+
+![Event option showing 15,000 gold](https://raw.githubusercontent.com/DefRuivo/stolenRealmMods/main/docs/img/mods/egr-gold-15000.png)
+
+*Real event option: the reward text shows **15,000 gold** after the ten-times rule. Captured on an earlier Stolen Realm 1.4.x build; the event window is unchanged in 1.4.11.*
+
+![Steal option showing 312,000 gold with the 3,000 gold donation cost unchanged](https://raw.githubusercontent.com/DefRuivo/stolenRealmMods/main/docs/img/mods/egr-gold-312000.png)
+
+*Real event option: the steal reward shows **312,000 gold** while the **3,000 gold** donation cost stays native. Captured on an earlier Stolen Realm 1.4.x build; the event window is unchanged in 1.4.11.*
 
 ## Examples measured in game
 

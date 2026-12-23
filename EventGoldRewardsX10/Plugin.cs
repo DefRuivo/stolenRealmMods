@@ -16,7 +16,7 @@ public sealed class Plugin : BaseUnityPlugin
 {
     public const string Id = "com.gumatos.eventgoldrewardsx10";
     public const string DisplayName = "Event Gold Rewards x10";
-    public const string Version = "0.1.1";
+    public const string Version = "0.1.2";
     private static bool ready;
     private static ConfigEntry<bool>? enabledSetting, verbose;
     private static ManualLogSource? log;
